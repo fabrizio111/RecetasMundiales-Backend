@@ -1,4 +1,4 @@
-package co.edu.uniandes.dse.ZZZ.exceptions;
+package co.edu.uniandes.dse.RecetasMundiales.exceptions;
 
 import java.time.LocalDateTime;
 

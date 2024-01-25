@@ -10,9 +10,9 @@
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>co.edu.uniandes.dse</groupId>
-	<artifactId>YYY</artifactId>
+	<artifactId>ISIS2603_202410_S6_E2_RecetasMundiales_Back</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>YYY</name>
+	<name>ISIS2603_202410_S6_E2_RecetasMundiales_Back</name>
 	<description>Course Project for ISIS2603</description>
 	<properties>
 		<java.version>11</java.version>
