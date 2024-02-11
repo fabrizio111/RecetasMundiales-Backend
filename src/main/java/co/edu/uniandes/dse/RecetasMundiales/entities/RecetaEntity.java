@@ -21,5 +21,10 @@ public class RecetaEntity extends BaseEntity {
 
     @PodamExclude
     @ManyToMany
+    private List<IngredienteEntity> ingredientes = new ArrayList<>();
+
+    @PodamExclude
+    @ManyToMany
     private List<CulturaEntity> culturas = new ArrayList<>();
+
 }
