@@ -7,6 +7,7 @@ import java.util.List;
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.Enumerated;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.EnumType;
 import javax.persistence.ManyToMany;
@@ -25,13 +26,16 @@ public class DietaEntity extends BaseEntity {
     private String descripcion;
     private String urlFoto;
 
-    @Id
     @Enumerated(EnumType.STRING)
     private DietType tipo;
     
-    public enum DietType {
+    enum DietType {
         ESTANDAR,
         VEGETARIANA,
         VEGANA
     }
+
+    @PodamExclude
+    @OneToMany(mappedBy = "dieta", fetch = FetchType.LAZY)
+    private List<RecetaEntity> recetas = new ArrayList<>();
 }

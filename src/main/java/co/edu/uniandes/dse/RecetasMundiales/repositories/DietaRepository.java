@@ -8,5 +8,5 @@ import co.edu.uniandes.dse.RecetasMundiales.entities.DietaEntity;
 
 @Repository
 public interface DietaRepository extends JpaRepository<DietaEntity, Long> {
-    List<DietaEntity> findByDiet(String tipo);
+    
 }
