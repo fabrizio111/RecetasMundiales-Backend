@@ -25,5 +25,8 @@ public class CulturaEntity extends BaseEntity{
     private List<PaisEntity> paises = new ArrayList<>();
 
     
-    
+    @PodamExclude
+    @ManyToMany(mappedBy = "culturas")
+    private List<RecetaEntity> recetas = new ArrayList<>();
+
 }
