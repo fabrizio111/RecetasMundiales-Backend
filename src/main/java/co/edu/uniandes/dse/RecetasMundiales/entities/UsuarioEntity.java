@@ -11,6 +11,12 @@ import javax.persistence.OneToMany;
 import lombok.Data;
 import uk.co.jemos.podam.common.PodamExclude;
 
+/**
+ * 
+ *
+ * @author Andrés Gómez 
+ */
+
 @Data
 @Entity
 public class UsuarioEntity extends BaseEntity {
