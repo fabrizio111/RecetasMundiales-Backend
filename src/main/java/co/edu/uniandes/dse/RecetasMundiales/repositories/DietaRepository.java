@@ -5,6 +5,11 @@ import org.springframework.stereotype.Repository;
 
 import co.edu.uniandes.dse.RecetasMundiales.entities.DietaEntity;
 
+/**
+ *
+ * @author Miguel Ariza
+ */
+
 @Repository
 public interface DietaRepository extends JpaRepository<DietaEntity, Long> {
 
