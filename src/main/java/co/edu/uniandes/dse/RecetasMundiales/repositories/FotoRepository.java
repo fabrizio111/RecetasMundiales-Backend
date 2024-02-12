@@ -5,6 +5,13 @@ import org.springframework.stereotype.Repository;
 
 import co.edu.uniandes.dse.RecetasMundiales.entities.FotoEntity;
 
+/**
+ * 
+ * 
+ *
+ * @author Fabrizio Corzo
+ */
+
 @Repository
 public interface FotoRepository extends JpaRepository<FotoEntity, Long> {
 
