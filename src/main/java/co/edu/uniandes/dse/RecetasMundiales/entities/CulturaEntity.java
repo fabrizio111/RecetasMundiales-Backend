@@ -18,13 +18,12 @@ public class CulturaEntity extends BaseEntity{
 
     private String nombre;
     private String descripcion;
-    private String imagen;
+    private String urlFoto;
 
     @PodamExclude
     @ManyToMany
     private List<PaisEntity> paises = new ArrayList<>();
 
-    
     @PodamExclude
     @ManyToMany(mappedBy = "culturas")
     private List<RecetaEntity> recetas = new ArrayList<>();

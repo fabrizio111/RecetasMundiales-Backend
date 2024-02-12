@@ -7,5 +7,5 @@ import co.edu.uniandes.dse.RecetasMundiales.entities.CulturaEntity;
 
 @Repository
 public interface CulturaRepository extends JpaRepository<CulturaEntity, Long> {
-    
+
 }

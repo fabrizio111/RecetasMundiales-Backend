@@ -21,7 +21,7 @@ public class DietaEntity extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
     private DietType tipo;
-    
+
     enum DietType {
         ESTANDAR,
         VEGETARIANA,
