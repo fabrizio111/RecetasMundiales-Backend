@@ -6,6 +6,12 @@ import javax.persistence.ManyToOne;
 import lombok.Data;
 import uk.co.jemos.podam.common.PodamExclude;
 
+/**
+ * 
+ *
+ * @author Fabrizio Corzo
+ */
+
 @Data
 @Entity
 public class FotoEntity extends BaseEntity{
