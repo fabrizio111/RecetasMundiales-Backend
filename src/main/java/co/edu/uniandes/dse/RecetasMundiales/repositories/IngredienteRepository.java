@@ -6,6 +6,11 @@ import org.springframework.stereotype.Repository;
 import co.edu.uniandes.dse.RecetasMundiales.entities.IngredienteEntity;
 
 
+/**
+ *
+ * @author Fabrizio Corzo
+ */
+
 @Repository
 public interface IngredienteRepository extends JpaRepository<IngredienteEntity, Long> {
 
