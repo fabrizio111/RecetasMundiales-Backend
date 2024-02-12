@@ -24,42 +24,30 @@ public class RecetaEntity extends BaseEntity {
     private String urlVideo;
     private Float calificacionPromedio;
 
-    //ManyToOne Association between Recipe and User entities 
     @PodamExclude
     @ManyToOne
-    UsuarioEntity usuario; 
+    UsuarioEntity usuario;
 
-
-    //OneToMany Association between Recipe and Review entities 
     @PodamExclude
     @OneToMany(mappedBy =  "receta",cascade = CascadeType.PERSIST,orphanRemoval = true,fetch = FetchType.LAZY)
-    //ReviewEntity Vector 
-    private List<ComentarioEntity> comentarios = new ArrayList<ComentarioEntity>();
+    private List<ComentarioEntity> comentarios = new ArrayList<>();
 
 
-    //ManyToMany Association between Recipe and Culture entities 
     @PodamExclude
     @ManyToMany
-    //CultureEntity Vector
-    private List<CulturaEntity> culturas = new ArrayList<CulturaEntity>();
+    private List<CulturaEntity> culturas = new ArrayList<>();
 
 
-    //ManyToMany Association between Recipe and Ingredient entities 
     @PodamExclude
     @ManyToMany
-    //IngredientEntity Vector
-    private List<IngredienteEntity> ingredientes = new ArrayList<IngredienteEntity>();
+    private List<IngredienteEntity> ingredientes = new ArrayList<>();
 
 
-    //OneToMany Association between Recipe and Photo entities 
     @PodamExclude
     @OneToMany(mappedBy =  "receta", cascade = CascadeType.PERSIST,orphanRemoval = true,fetch = FetchType.EAGER)
-    //PhotoEntity Vector 
-    private List<FotoEntity> fotos = new ArrayList<FotoEntity>();
+    private List<FotoEntity> fotos = new ArrayList<>();
 
-    //ManyToOne Association between Recipe and Diet entities 
     @PodamExclude
     @ManyToOne
-    DietaEntity dieta; 
-    
+    DietaEntity dieta;
 }

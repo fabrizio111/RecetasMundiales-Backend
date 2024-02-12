@@ -14,7 +14,7 @@ import uk.co.jemos.podam.common.PodamExclude;
 public class IngredienteEntity extends BaseEntity{
 
     private String nombre;
-    private String url;
+    private String urlFoto;
 
     @PodamExclude
     @ManyToMany(mappedBy = "ingredientes")

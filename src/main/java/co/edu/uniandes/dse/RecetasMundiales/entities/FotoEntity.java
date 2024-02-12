@@ -15,5 +15,4 @@ public class FotoEntity extends BaseEntity{
     @PodamExclude
     @ManyToOne
     private RecetaEntity receta;
-    
 }

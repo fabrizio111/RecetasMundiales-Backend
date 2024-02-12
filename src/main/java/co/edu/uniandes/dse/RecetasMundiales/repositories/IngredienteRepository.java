@@ -8,5 +8,5 @@ import co.edu.uniandes.dse.RecetasMundiales.entities.IngredienteEntity;
 
 @Repository
 public interface IngredienteRepository extends JpaRepository<IngredienteEntity, Long> {
-    
+
 }

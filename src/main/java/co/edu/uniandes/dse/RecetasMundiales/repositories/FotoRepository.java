@@ -7,5 +7,5 @@ import co.edu.uniandes.dse.RecetasMundiales.entities.FotoEntity;
 
 @Repository
 public interface FotoRepository extends JpaRepository<FotoEntity, Long> {
-    
+
 }

@@ -14,10 +14,8 @@ public class PaisEntity extends BaseEntity {
 
     private String nombre;
     private String urlFoto;
-    
-    //ManyToMany Association between Country and Culture entities 
+
     @PodamExclude
     @ManyToMany(mappedBy = "paises")
-    //CultureEntity Vector
-    private List<CulturaEntity> culturas = new ArrayList<CulturaEntity>();
+    private List<CulturaEntity> culturas = new ArrayList<>();
 }
