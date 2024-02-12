@@ -12,6 +12,10 @@ import javax.persistence.OneToMany;
 import lombok.Data;
 import uk.co.jemos.podam.common.PodamExclude;
 
+/**
+ *
+ * @author Miguel Ariza
+ */
 
 @Data
 @Entity
