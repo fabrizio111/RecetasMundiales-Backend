@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.persistence.Entity;
+import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import javax.persistence.FetchType;
-import javax.persistence.EnumType;
 import javax.persistence.OneToMany;
 
 import lombok.Data;
@@ -20,17 +20,18 @@ import uk.co.jemos.podam.common.PodamExclude;
 @Data
 @Entity
 public class DietaEntity extends BaseEntity {
-    private String descripcion;
-    private String urlFoto;
 
     @Enumerated(EnumType.STRING)
-    private DietType tipo;
+    private TipoDieta tipo;
 
-    enum DietType {
+    public enum TipoDieta {
         ESTANDAR,
         VEGETARIANA,
         VEGANA
     }
+
+    private String descripcion;
+    private String urlFoto;
 
     @PodamExclude
     @OneToMany(mappedBy = "dieta", fetch = FetchType.LAZY)
