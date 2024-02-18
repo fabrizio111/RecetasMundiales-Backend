@@ -14,5 +14,5 @@ import co.edu.uniandes.dse.RecetasMundiales.entities.PaisEntity;
 
 @Repository
 public interface PaisRepository extends JpaRepository <PaisEntity, Long>{
-    List<PaisEntity> findByPais(String pais);
+    List<PaisEntity> findByNombre(String nombre);
 }
