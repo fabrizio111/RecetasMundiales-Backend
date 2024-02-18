@@ -25,7 +25,6 @@ public class UsuarioEntity extends BaseEntity {
     private String urlFotoPerfil;
     private String bio;
     private String nacionalidad;
-    private String contrasenia;
 
     @PodamExclude
     @OneToMany(mappedBy = "usuario", cascade = CascadeType.PERSIST, orphanRemoval = true, fetch = FetchType.LAZY)
