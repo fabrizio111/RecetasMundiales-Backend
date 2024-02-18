@@ -1,6 +1,7 @@
 package co.edu.uniandes.dse.RecetasMundiales.services;
 
 import java.util.List;
+import java.util.Optional;
 
 import javax.transaction.Transactional;
 
@@ -20,7 +21,7 @@ import co.edu.uniandes.dse.RecetasMundiales.repositories.CulturaRepository;
 public class PaisService {
     
     @Autowired
-    PaisRepository PaisRepository;
+    PaisRepository paisRepository;
 
     @Autowired
     CulturaRepository CulturaRepository;
@@ -32,54 +33,56 @@ public class PaisService {
                 throw new IllegalOperationException("Name is not valid");
         if (paisEntity.getUrlFoto() == null)
                 throw new IllegalOperationException("Photo URL is not valid");
-        if (!PaisRepository.findByPais(paisEntity.getNombre()).isEmpty())
+        if (!paisRepository.findByNombre(paisEntity.getNombre()).isEmpty())
                 throw new IllegalOperationException("Country already exists");
         log.info("Finaliza proceso de creación del pais");
-        return PaisRepository.save(paisEntity);
+        return paisRepository.save(paisEntity);
     }
 
     @Transactional
     public List<PaisEntity> getPaises() {
         log.info("Inicia proceso de consultar todos los libros");
-        return PaisRepository.findAll();
+        return paisRepository.findAll();
     }
 
     @Transactional
-    public PaisEntity getPais(String pais) throws EntityNotFoundException {
-        log.info("Inicia proceso de consultar el pais", pais);
-        PaisEntity paisEntity = (PaisEntity) PaisRepository.findByPais(pais);
-        if (paisEntity == null)
-                throw new EntityNotFoundException("Country not found");
-        log.info("Termina proceso de consultar el pais", pais);
-        return paisEntity;
-    }
+	public PaisEntity getPais(Long paisId) throws EntityNotFoundException {
+		log.info("Inicia proceso de consultar el pais con id = {0}", paisId);
+        Optional<PaisEntity> pais = paisRepository.findById(paisId);
+		if (pais.isEmpty())
+			throw new EntityNotFoundException("country not found");
+		log.info("Termina proceso de consultar el pais con id = {0}", paisId);
+		return pais.get();
+	}
 
     @Transactional
-    public PaisEntity updatePais(PaisEntity Pais, String url)
+    public PaisEntity updatePais(PaisEntity pais, String url)
                         throws EntityNotFoundException, IllegalOperationException {
-        log.info("Inicia proceso de actualizar el pais", Pais.getNombre());
-        PaisEntity paisEntity = (PaisEntity) PaisRepository.findByPais(Pais.getNombre());
+        log.info("Inicia proceso de actualizar el pais", pais.getNombre());
+        PaisEntity paisEntity = (PaisEntity) paisRepository.findByNombre(pais.getNombre());
         if (paisEntity == null)
                 throw new EntityNotFoundException("Country not found");
         paisEntity.setUrlFoto(url);
-        log.info("Termina proceso de actualizar el el pais", Pais.getNombre());
-        return PaisRepository.save(paisEntity);
+        log.info("Termina proceso de actualizar el el pais", pais.getNombre());
+        return paisRepository.save(paisEntity);
     }
 
     @Transactional
-    public void deletePais(String pais) throws EntityNotFoundException, IllegalOperationException {
-        log.info("Inicia proceso de borrar el pais", pais);
-        PaisEntity paisEntity = (PaisEntity) PaisRepository.findByPais(pais);
-        if (paisEntity == null)
+    public void deletePais(Long paisId) throws EntityNotFoundException, IllegalOperationException {
+        log.info("Inicia proceso de borrar el pais", paisId);
+        Optional<PaisEntity> paisEntity = paisRepository.findById(paisId);
+        if (paisEntity.isEmpty()){
                 throw new EntityNotFoundException("Country not found");
+        }
+        PaisEntity pais = paisEntity.get();
 
-        List<CulturaEntity> culturas = paisEntity.getCulturas();
+        List<CulturaEntity> culturas = pais.getCulturas();
 
         if (!culturas.isEmpty())
                 throw new IllegalOperationException("Unable to delete the country because it has associated cultures");
 
-        PaisRepository.delete(paisEntity);
-        log.info("Termina proceso de borrar el pais", pais);
+        paisRepository.delete(pais);
+        log.info("Termina proceso de borrar el pais", paisId);
 }
 
 }
