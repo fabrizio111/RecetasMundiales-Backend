@@ -35,9 +35,6 @@ public class IngredienteRecetaTest {
     @Autowired
     private IngredienteRecetaService ingredienteRecetaService;
 
-    @Autowired
-    private IngredienteService ingredienteService;
-
     private PodamFactory factory = new PodamFactoryImpl();
 
     private List<RecetaEntity> recetasList = new ArrayList<>();
