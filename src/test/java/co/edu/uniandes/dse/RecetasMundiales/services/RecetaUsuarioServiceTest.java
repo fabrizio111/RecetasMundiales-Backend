@@ -20,7 +20,6 @@ import co.edu.uniandes.dse.RecetasMundiales.entities.UsuarioEntity;
 import co.edu.uniandes.dse.RecetasMundiales.entities.RecetaEntity;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
-import co.edu.uniandes.dse.RecetasMundiales.services.RecetaUsuarioService;
 import uk.co.jemos.podam.api.PodamFactory;
 import uk.co.jemos.podam.api.PodamFactoryImpl;
 
