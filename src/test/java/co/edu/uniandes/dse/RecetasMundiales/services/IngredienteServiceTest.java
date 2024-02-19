@@ -75,6 +75,10 @@ public class IngredienteServiceTest {
 			ingredienteList.add(ingredienteEntity);
 		}
 
+		for (int i = 0; i < 3; i++) {
+			
+		}
+
 		RecetaEntity recetaEntity = factory.manufacturePojo(RecetaEntity.class);
 		entityManager.persist(recetaEntity);
 		recetaEntity.getIngredientes().add(ingredienteList.get(0));

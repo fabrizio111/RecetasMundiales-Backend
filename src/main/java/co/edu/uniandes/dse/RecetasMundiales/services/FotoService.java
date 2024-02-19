@@ -81,7 +81,7 @@ public class FotoService {
             throw new EntityNotFoundException("Receta not found");
         }
 
-        if (recetaEntity.get().getFotos().size() <= 1) {
+        if (recetaEntity.get().getFotos().size() < 0) {
             throw new IllegalOperationException("Receta is not valid");
         }
 
