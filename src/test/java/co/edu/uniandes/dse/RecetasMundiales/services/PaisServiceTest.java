@@ -1,0 +1,189 @@
+package co.edu.uniandes.dse.RecetasMundiales.services;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.transaction.Transactional;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Import;
+
+import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+
+import co.edu.uniandes.dse.RecetasMundiales.entities.CulturaEntity;
+import co.edu.uniandes.dse.RecetasMundiales.entities.PaisEntity;
+import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
+import uk.co.jemos.podam.api.PodamFactory;
+import uk.co.jemos.podam.api.PodamFactoryImpl;
+
+@ExtendWith(SpringExtension.class)
+@DataJpaTest
+@Transactional
+@Import(PaisService.class)
+public class PaisServiceTest {
+        @Autowired
+        private PaisService paisService;
+
+        @Autowired
+        private TestEntityManager entityManager;
+
+        private PodamFactory factory = new PodamFactoryImpl();
+
+        private List<PaisEntity> paisList = new ArrayList<>();
+
+        @BeforeEach
+        void setUp() {
+                clearData();
+                insertData();
+        }
+
+        //revisar
+        private void clearData() {
+            entityManager.getEntityManager().createQuery("delete from PaisEntity").executeUpdate();
+            entityManager.getEntityManager().createQuery("delete from CulturaEntity").executeUpdate();
+        }
+
+        private void insertData() {
+            for (int i = 0; i < 3; i++) {
+                PaisEntity paisEntity = factory.manufacturePojo(PaisEntity.class);
+                entityManager.persist(paisEntity);
+                paisList.add(paisEntity);
+            }
+        }
+
+
+        @Test
+	    void testCreatePaisInvalidNombre() {
+		assertThrows(IllegalOperationException.class, ()->{
+			PaisEntity newEntity = factory.manufacturePojo(PaisEntity.class);
+            String nombre = null;
+			newEntity.setNombre(nombre);
+            String url = "www.googleimages.com";
+            newEntity.setUrlFoto(url);
+			paisService.createPais(newEntity);
+		});
+	    }
+
+        @Test
+        void testCreatePaisInvalidUrl() {
+        assertThrows(IllegalOperationException.class, ()->{
+            PaisEntity newEntity = factory.manufacturePojo(PaisEntity.class);
+            String nombre = "Colombia";
+            newEntity.setNombre(nombre);
+            String url = null;
+            newEntity.setUrlFoto(url);
+            paisService.createPais(newEntity);
+        });
+        }
+
+
+        @Test
+        void testGetPaises() {
+            List<PaisEntity> paisesList = paisService.getPaises();
+            assertEquals(paisList.size(), paisesList.size());
+
+            for (PaisEntity paisEntity : paisesList) {
+                boolean found = false;
+                for (PaisEntity storedEntity : paisList) {
+                    if (paisEntity.getId().equals(storedEntity.getId())) {
+                        found = true;
+                    }
+                }
+                assertTrue(found);
+            }
+        }
+
+        @Test
+	    void testGetPais() throws co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException {
+		PaisEntity paisEntity = paisList.get(0);
+
+		PaisEntity resultEntity = paisService.getPais(paisEntity.getId());
+		assertNotNull(resultEntity);
+
+		assertEquals(paisEntity.getId(), resultEntity.getId());
+		assertEquals(paisEntity.getNombre(), resultEntity.getNombre());
+		assertEquals(paisEntity.getUrlFoto(), resultEntity.getUrlFoto());
+	    }
+
+        @Test
+	    void testGetInvalidPais() {
+		assertThrows(co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException.class, ()->{
+			paisService.getPais(0L);
+		});
+	    }
+
+        @Test
+	    void testUpdatePais() throws co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException,
+        co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException {
+		PaisEntity paisEntity = paisList.get(0);
+		PaisEntity pojoEntity = factory.manufacturePojo(PaisEntity.class);
+
+		pojoEntity.setId(paisEntity.getId());
+
+		paisService.updatePais(paisEntity.getId(), pojoEntity);
+
+		PaisEntity response = entityManager.find(PaisEntity.class, paisEntity.getId());
+
+		assertEquals(pojoEntity.getId(), response.getId());
+		assertEquals(pojoEntity.getNombre(), response.getNombre());
+		assertEquals(pojoEntity.getUrlFoto(), response.getUrlFoto());
+	    }
+
+        @Test
+	    void testUpdateInvalidPais()  {
+		assertThrows(co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException.class, ()->{
+			PaisEntity pojoEntity = factory.manufacturePojo(PaisEntity.class);
+			paisService.updatePais(0L, pojoEntity);	
+		});
+	    }
+
+        @Test
+	    void testDeletePais() throws co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException,
+        IllegalOperationException {
+		PaisEntity paisEntity = paisList.get(0);
+		paisService.deletePais(paisEntity.getId());
+		PaisEntity deleted = entityManager.find(PaisEntity.class, paisEntity.getId());
+		assertNull(deleted);
+	    }
+
+        @Test
+	    void testDeleteInvalidPais() {
+		assertThrows(co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException.class, ()->{
+			paisService.deletePais(0L);
+		});
+	    }
+
+        @Test
+        void testDeleteAuthorWithBooks() {
+            assertThrows(IllegalOperationException.class, () -> {
+                PaisEntity paisEntity = paisList.get(2);
+                
+                CulturaEntity culturaEntity = factory.manufacturePojo(CulturaEntity.class);
+                culturaEntity.getPaises().add(paisEntity);
+                entityManager.persist(culturaEntity);
+                paisEntity.getCulturas().add(culturaEntity);
+                
+                paisService.deletePais(paisList.get(2).getId());
+            });
+        }
+
+
+
+
+
+
+
+
+        
+}

@@ -27,7 +27,7 @@ public class PaisService {
     CulturaRepository CulturaRepository;
 
     @Transactional
-    public PaisEntity createPais(PaisEntity paisEntity) throws EntityNotFoundException, IllegalOperationException {
+    public PaisEntity createPais(PaisEntity paisEntity) throws IllegalOperationException {
         log.info("Inicia proceso de creación del pais");
         if (paisEntity.getNombre() == null || paisEntity.getNombre().isEmpty())
                 throw new IllegalOperationException("Name is not valid");
