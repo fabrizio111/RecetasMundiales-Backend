@@ -1,5 +1,6 @@
 package co.edu.uniandes.dse.RecetasMundiales.services;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -31,7 +32,7 @@ public class ComentarioService {
     private UsuarioRepository usuarioRepository;
 
     /**
-	 * Se encarga de crear un Review en la base de datos.
+	 * Se encarga de crear un Comentario en la base de datos.
 	 *
 	 * @param comentarioEntity Objeto de ComentarioEntity con los datos nuevos
 	 * @param recetaId     id de la Receta el cual sera padre del nuevo Review.
@@ -49,6 +50,10 @@ public class ComentarioService {
 		if (comentarioEntity.getContenido() == null || comentarioEntity.getContenido().equals(""))
             throw new IllegalOperationException("Contenido is not valid");
 
+        Date fechaActual = new Date(); // Obtiene la fecha y hora actual del sistema
+        if (comentarioEntity.getFechaPublicacion() != null && comentarioEntity.getFechaPublicacion().after(fechaActual)) {
+            throw new IllegalOperationException("Fecha de publicación is not valid");
+        }
         //Asociacion Usuario
         if (comentarioEntity.getUsuario() == null)
             throw new IllegalOperationException("Usuario is not valid");
@@ -89,7 +94,7 @@ public class ComentarioService {
     }
 
     @Transactional
-    public ComentarioEntity updateResena(Long comentarioId, ComentarioEntity comentario) throws EntityNotFoundException, IllegalOperationException{
+    public ComentarioEntity updateComentario(Long comentarioId, ComentarioEntity comentario) throws EntityNotFoundException, IllegalOperationException{
         log.info("Inicia proceso de actualizar comentario con id = {0}", comentarioId);
         Optional<ComentarioEntity> comentarioEntity = comentarioRepository.findById(comentarioId);
         if (comentarioEntity.isEmpty()) 
@@ -125,12 +130,8 @@ public class ComentarioService {
     }
 
 
-
-
-
-
     @Transactional
-    public void deleteResena(Long comentarioId) throws EntityNotFoundException, IllegalOperationException{
+    public void deleteComentario(Long comentarioId) throws EntityNotFoundException, IllegalOperationException{
         log.info("Inicia proceso de borrar el comentario con id = {0}", comentarioId);
         Optional <ComentarioEntity> comentarioEntity = comentarioRepository.findById(comentarioId);
         if (comentarioEntity.isEmpty())
