@@ -19,7 +19,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @Service
-public class IngredienteServices {
+public class IngredienteService {
 
     @Autowired
 	IngredienteRepository ingredienteRepository;
@@ -34,6 +34,13 @@ public class IngredienteServices {
 	@Transactional
 	public IngredienteEntity createIngrediente(IngredienteEntity ingredienteEntity) throws IllegalOperationException {
 		log.info("Inicia proceso de creación de ingrediente");
+		if (ingredienteEntity.getNombre() == null || ingredienteEntity.getNombre().trim().isEmpty()) {
+			throw new IllegalOperationException("El nombre del ingrediente no puede estar vacío o ser nulo");
+		}
+	
+		if (ingredienteEntity.getUrlFoto() == null || ingredienteEntity.getUrlFoto().trim().isEmpty()) {
+			throw new IllegalOperationException("La URL de la foto del ingrediente no puede estar vacía o ser nula");
+		}
 		if (!ingredienteRepository.findByNombre(ingredienteEntity.getNombre()).isEmpty()) {
 			throw new IllegalOperationException("Ingrediente name already exists");
 		}
