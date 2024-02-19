@@ -42,10 +42,6 @@ public class RecetaService {
             throw new IllegalOperationException("Culturas is not valid");
         }
 
-        if (recetaEntity.getDieta() == null) {
-            throw new IllegalOperationException("Dieta is not valid");
-        }
-
         if (recetaEntity.getUsuario() == null) {
             throw new IllegalOperationException("Usuario is not valid");
         }
