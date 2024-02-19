@@ -87,7 +87,7 @@ public class RecetaIngredienteService {
 
         for (IngredienteEntity ingrediente : list) {
             Optional<IngredienteEntity> ingredienteEntity = ingredienteRepository.findById(ingrediente.getId());
-            if (ingredienteEntity.isPresent()) {
+            if (ingredienteEntity.isEmpty()) {
                 throw new EntityNotFoundException("Ingrediente not found");
             }
 
