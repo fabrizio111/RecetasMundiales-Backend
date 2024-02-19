@@ -40,9 +40,6 @@ public class UsuarioRecetaServiceTest {
 	private UsuarioRecetaService usuarioRecetaService;
 
 	@Autowired
-	private RecetaService recetaService;
-
-	@Autowired
 	private TestEntityManager entityManager;
 
 	private PodamFactory factory = new PodamFactoryImpl();
