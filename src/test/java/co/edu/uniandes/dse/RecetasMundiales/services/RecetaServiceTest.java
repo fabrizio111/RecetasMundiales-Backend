@@ -19,8 +19,6 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
 
-import co.edu.uniandes.dse.RecetasMundiales.entities.CulturaEntity;
-import co.edu.uniandes.dse.RecetasMundiales.entities.DietaEntity;
 import co.edu.uniandes.dse.RecetasMundiales.entities.RecetaEntity;
 import co.edu.uniandes.dse.RecetasMundiales.entities.UsuarioEntity;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
@@ -44,7 +42,6 @@ public class RecetaServiceTest {
 
     private List<RecetaEntity> recetaList = new ArrayList<>();
     private UsuarioEntity usuarioEntity;
-    private DietaEntity dietaEntity;
 
     @BeforeEach
     void setUp() {
@@ -53,17 +50,14 @@ public class RecetaServiceTest {
     }
 
     private void clearData() {
-        entityManager.getEntityManager().createQuery("delete from RecetaEntity");
-        entityManager.getEntityManager().createQuery("delete from UsuarioEntity");
+        entityManager.getEntityManager().createQuery("delete from RecetaEntity").executeUpdate();
+        entityManager.getEntityManager().createQuery("delete from UsuarioEntity").executeUpdate();
     }
 
     private void insertData() {
         usuarioEntity = factory.manufacturePojo(UsuarioEntity.class);
         entityManager.persist(usuarioEntity);
-
-        DietaEntity dietaEntity = factory.manufacturePojo(DietaEntity.class);
-        entityManager.persist(dietaEntity);
-
+    
         for (int i = 0; i < 3; i++) {
             RecetaEntity recetaEntity = factory.manufacturePojo(RecetaEntity.class);
             entityManager.persist(recetaEntity);
@@ -75,7 +69,6 @@ public class RecetaServiceTest {
     void testCreateReceta() throws EntityNotFoundException, IllegalOperationException {
         RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
         newEntity.setUsuario(usuarioEntity);
-        newEntity.setDieta(dietaEntity);
         RecetaEntity result = recetaService.createReceta(newEntity);
         assertNotNull(result);
         RecetaEntity entity = entityManager.find(RecetaEntity.class, result.getId());
