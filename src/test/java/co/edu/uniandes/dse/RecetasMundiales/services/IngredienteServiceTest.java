@@ -17,11 +17,9 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import co.edu.uniandes.dse.RecetasMundiales.entities.RecetaEntity;
-import co.edu.uniandes.dse.RecetasMundiales.entities.UsuarioEntity;
 import co.edu.uniandes.dse.RecetasMundiales.entities.IngredienteEntity;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
-import co.edu.uniandes.dse.RecetasMundiales.services.IngredienteService;
 import uk.co.jemos.podam.api.PodamFactory;
 import uk.co.jemos.podam.api.PodamFactoryImpl;
 
