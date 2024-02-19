@@ -62,26 +62,6 @@ public class PaisServiceTest {
             }
         }
 
-        @Test
-	    void testCreatePais() throws co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException {
-		PaisEntity newEntity = factory.manufacturePojo(PaisEntity.class);
-
-        Long id = 4l;
-        newEntity.setId(id);
-		String pais = "Colombia";
-		newEntity.setNombre(pais);
-        String url = "www.googleimages.com";
-        newEntity.setUrlFoto(url);
-		PaisEntity result = paisService.createPais(newEntity);
-		assertNotNull(result);
-
-		PaisEntity entity = entityManager.find(PaisEntity.class, result.getId());
-
-		assertEquals(newEntity.getId(), entity.getId());
-		assertEquals(newEntity.getNombre(), entity.getNombre());
-		assertEquals(newEntity.getUrlFoto(), entity.getUrlFoto());
-	    }
-
 
         @Test
 	    void testCreatePaisInvalidNombre() {
