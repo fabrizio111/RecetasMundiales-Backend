@@ -68,21 +68,19 @@ public class IngredienteServiceTest {
 	 * Inserta los datos iniciales para el correcto funcionamiento de las pruebas.
 	 */
 	private void insertData() {
-		
 
+		for (int i = 0; i < 3; i++) {
+			IngredienteEntity ingredienteEntity = factory.manufacturePojo(IngredienteEntity.class);
+			entityManager.persist(ingredienteEntity);
+			ingredienteList.add(ingredienteEntity);
+		}
 
-    RecetaEntity recetaEntity = factory.manufacturePojo(RecetaEntity.class);
-    entityManager.persist(recetaEntity);
-    recetaEntity.getIngredientes().add(ingredienteList.get(0));
-    ingredienteList.get(0).getRecetas().add(recetaEntity);
-
-    List<RecetaEntity> recetasList = factory.manufacturePojo(ArrayList.class, RecetaEntity.class);
-    for (RecetaEntity receta : recetasList) {
-        entityManager.persist(receta);
-        receta.getIngredientes().add(ingredienteList.get(0));
-        ingredienteList.get(0).getRecetas().add(receta);
-    }
+		RecetaEntity recetaEntity = factory.manufacturePojo(RecetaEntity.class);
+		entityManager.persist(recetaEntity);
+		recetaEntity.getIngredientes().add(ingredienteList.get(0));
+		ingredienteList.get(0).getRecetas().add(recetaEntity);
 	}
+	
 
 	/**
 	 * Prueba para crear un Ingrediente
@@ -103,7 +101,7 @@ public class IngredienteServiceTest {
 	 * Prueba para crear un Ingrediente con un Nombre en null.
 	 */
 	@Test
-	void testCreateUserWithNullNombre() {
+	void testCreateIngredienteWithNullNombre() {
 		assertThrows(IllegalOperationException.class, () -> {
 			IngredienteEntity newEntity = factory.manufacturePojo(IngredienteEntity.class);
 			newEntity.setNombre(null);
@@ -116,7 +114,7 @@ public class IngredienteServiceTest {
 	 * Prueba para crear un Ingrediente con un Url en null.
 	 */
 	@Test
-	void testCreateUserWithNullUrl() {
+	void testCreateIngredienteWithNullUrl() {
 		assertThrows(IllegalOperationException.class, () -> {
 			IngredienteEntity newEntity = factory.manufacturePojo(IngredienteEntity.class);
 			newEntity.setNombre("Papa");
