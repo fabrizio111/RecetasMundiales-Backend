@@ -44,7 +44,6 @@ public class IngredienteServiceTest {
 	private PodamFactory factory = new PodamFactoryImpl();
 
 	private List<IngredienteEntity> ingredienteList = new ArrayList<>();
-	private RecetaEntity recetaEntity;
     private List<RecetaEntity> recetasList = new ArrayList<>();
 
 	/**
