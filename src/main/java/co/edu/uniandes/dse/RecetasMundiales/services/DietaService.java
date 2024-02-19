@@ -74,6 +74,7 @@ public class DietaService {
 	 *
 	 * @param dietaId: id de la dieta para ser buscada.
 	 * @return la dieta solicitada por medio de su id.
+     * @throws EntityNotFoundException si la dieta no existe.
 	 */
     @Transactional
     public DietaEntity getDieta(Long dietaId) throws EntityNotFoundException {
@@ -92,6 +93,9 @@ public class DietaService {
 	 *                        datos.
 	 * @param dieta:   dieta con los cambios para ser actualizada.
 	 * @return la dieta con los cambios actualizados en la base de datos.
+     * @throws EntityNotFoundException si la dieta no existe.
+     * @throws IllegalOperationException si el tipo es nulo,  la descripción es nula o vacía o
+     *                                  la URL de la foto es nula o vacía
 	 */
     @Transactional
     public DietaEntity updateDieta(Long dietaId, DietaEntity dieta)
