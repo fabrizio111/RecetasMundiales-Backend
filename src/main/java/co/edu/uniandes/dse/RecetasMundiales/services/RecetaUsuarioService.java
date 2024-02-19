@@ -1,9 +1,7 @@
 package co.edu.uniandes.dse.RecetasMundiales.services;
 
-
-
+import java.util.List;
 import java.util.Optional;
-
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -36,7 +34,7 @@ public class RecetaUsuarioService {
 	private UsuarioRepository usuarioRepository;
 	
 	/**
-	 * Asocia un Author existente a un Book
+	 * Asocia un Usuario existente a una Receta
 	 *
 	 * @param recetaId   Identificador de la instancia de Receta
 	 * @param usuarioId Identificador de la instancia de Usuario
@@ -63,7 +61,7 @@ public class RecetaUsuarioService {
 	 *
 	 * @param recetaId   Identificador de la instancia de Receta
 	 * @param usuarioId Identificador de la instancia de Usuario
-	 * @return La entidad del Usuario asociada al libro
+	 * @return La entidad del Usuario asociada a la receta
 	 */
 	@Transactional
 	public UsuarioEntity getUsuario(Long recetaId, Long usuarioId)
@@ -82,6 +80,25 @@ public class RecetaUsuarioService {
 			throw new IllegalOperationException("The user is not associated to the recipe");
 		
 		return usuarioEntity.get();
+	}
+
+	/**
+	 * Obtiene una colección de instancias de RecetaEntity asociadas a una instancia
+	 * de Usuario
+	 *
+	 * @param usuarioId Identificador de la instancia de Usuario
+	 * @return Colección de instancias de RecetaEntity asociadas a la instancia de
+	 *         Usuario
+	 */
+	@Transactional
+	public List<RecetaEntity> getRecetas(Long usuarioId) throws EntityNotFoundException {
+		log.info("Inicia proceso de consultar todos las recetas del usuario con id = {0}", usuarioId);
+		Optional<UsuarioEntity> usuarioEntity = usuarioRepository.findById(usuarioId);
+		if (usuarioEntity.isEmpty())
+			throw new EntityNotFoundException("The user not exists");
+
+		log.info("Termina proceso de consultar todos los libros del autor con id = {0}", usuarioId);
+		return usuarioEntity.get().getRecetas();
 	}
 
     @Transactional

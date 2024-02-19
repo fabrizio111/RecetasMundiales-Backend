@@ -72,8 +72,9 @@ public class UsuarioRecetaService {
 			throw new EntityNotFoundException("The recipe not exists");
 
 		log.info("Termina proceso de consultar la receta con id = {0} del usuario con id = " + usuarioId, recetaId);
-		if (!recetaEntity.get().getUsuario().equals(usuarioEntity.get()))
-			throw new IllegalOperationException("The recipe is not associated to the user");
+		if (recetaEntity.get().getUsuario() == null || !recetaEntity.get().getUsuario().equals(usuarioEntity.get()))
+    		throw new IllegalOperationException("The recipe is not associated to the user");
+
 		
 		return recetaEntity.get();
 	}
