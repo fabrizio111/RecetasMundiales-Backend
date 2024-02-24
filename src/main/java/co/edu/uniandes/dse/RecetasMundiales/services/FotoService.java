@@ -1,6 +1,5 @@
 package co.edu.uniandes.dse.RecetasMundiales.services;
 
-
 import java.util.List;
 import java.util.Optional;
 
@@ -19,7 +18,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @Service
 public class FotoService {
-    
+
     @Autowired
     FotoRepository fotoRepository;
 
@@ -33,7 +32,7 @@ public class FotoService {
         if (fotoEntity.getUrl() == null || fotoEntity.getUrl().isEmpty()) {
             throw new IllegalOperationException("URL is not valid");
         }
-        
+
         log.info("Termina proceso de creación de foto");
         return fotoRepository.save(fotoEntity);
     }
@@ -56,7 +55,8 @@ public class FotoService {
     }
 
     @Transactional
-    public FotoEntity updateFoto(Long fotoId, FotoEntity foto) throws EntityNotFoundException, IllegalOperationException {
+    public FotoEntity updateFoto(Long fotoId, FotoEntity foto)
+            throws EntityNotFoundException, IllegalOperationException {
         log.info("Inicia proceso de actualizar la foto con id = {0}", fotoId);
         Optional<FotoEntity> fotoEntity = fotoRepository.findById(fotoId);
         if (fotoEntity.isEmpty()) {
@@ -81,7 +81,7 @@ public class FotoService {
             throw new EntityNotFoundException("Receta not found");
         }
 
-        if (recetaEntity.get().getFotos().size() < 0) {
+        if (!recetaEntity.get().getFotos().isEmpty()) {
             throw new IllegalOperationException("Receta is not valid");
         }
 

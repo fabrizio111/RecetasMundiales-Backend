@@ -17,7 +17,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @Service
 public class FotoRecetaService {
-    
+
     @Autowired
     private RecetaRepository recetaRepository;
 
@@ -37,13 +37,14 @@ public class FotoRecetaService {
         if (recetaEntity.isEmpty()) {
             throw new EntityNotFoundException("Receta not found");
         }
-        recetaEntity.get().getFotos().add(fotoEntity.get());
+        fotoEntity.get().setReceta(recetaEntity.get());
         log.info("Termina proceso de asociarle una receta a la foto con id = {0}", fotoId);
         return recetaEntity.get();
     }
 
     @Transactional
-    public RecetaEntity getReceta(Long fotoId, Long recetaId) throws EntityNotFoundException, IllegalOperationException {
+    public RecetaEntity getReceta(Long fotoId, Long recetaId)
+            throws EntityNotFoundException, IllegalOperationException {
         log.info("Inicia el proceso de consultar una receta de una foto con id = {0}", fotoId);
         Optional<RecetaEntity> recetaEntity = recetaRepository.findById(recetaId);
         Optional<FotoEntity> fotoEntity = fotoRepository.findById(fotoId);
@@ -56,7 +57,7 @@ public class FotoRecetaService {
             throw new EntityNotFoundException("Foto not found");
         }
         log.info("Termina el proceso de consultar una receta de la foto con id = {0}", fotoId);
-        if (!fotoEntity.get().getReceta().equals(recetaEntity.get())) {
+        if (!(fotoEntity.get().getReceta() == recetaEntity.get())) {
             throw new IllegalOperationException("La receta no está asociada a la foto");
         }
         return recetaEntity.get();
@@ -74,7 +75,7 @@ public class FotoRecetaService {
         if (recetaEntity.isEmpty()) {
             throw new EntityNotFoundException("Receta not found");
         }
-        
+
         fotoEntity.get().setReceta(recetaEntity.get());
         log.info("Termina proceso de actualizar foto con id = {0}", fotoId);
 
@@ -85,12 +86,14 @@ public class FotoRecetaService {
     public void removeReceta(Long fotoId) throws EntityNotFoundException {
         log.info("Inicia proceso de borrar la receta de la foto con id = {0}", fotoId);
         Optional<FotoEntity> fotoEntity = fotoRepository.findById(fotoId);
+        Optional<RecetaEntity> recetaEntity = recetaRepository.findById(fotoEntity.get().getReceta().getId());
         if (fotoEntity.isEmpty()) {
             throw new EntityNotFoundException("Foto not found");
         }
 
-        Optional<RecetaEntity> recetaEntity = recetaRepository.findById(fotoEntity.get().getReceta().getId());
-        recetaEntity.ifPresent(receta -> receta.getFotos().remove(fotoEntity.get()));
+        if (recetaEntity.isEmpty()) {
+            throw new EntityNotFoundException("Receta not found");
+        }
 
         fotoEntity.get().setReceta(null);
         log.info("Termina proceso de borrar la receta de la foto con id = {0}", fotoId);

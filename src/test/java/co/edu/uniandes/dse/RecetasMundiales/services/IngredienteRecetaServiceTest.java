@@ -26,12 +26,12 @@ import uk.co.jemos.podam.api.PodamFactoryImpl;
 @ExtendWith(SpringExtension.class)
 @DataJpaTest
 @Transactional
-@Import({IngredienteService.class, IngredienteRecetaService.class})
-public class IngredienteRecetaTest {
-    
+@Import({ IngredienteService.class, IngredienteRecetaService.class })
+public class IngredienteRecetaServiceTest {
+
     @Autowired
     private TestEntityManager entityManager;
-    
+
     @Autowired
     private IngredienteRecetaService ingredienteRecetaService;
 
@@ -45,7 +45,7 @@ public class IngredienteRecetaTest {
         clearData();
         insertData();
     }
-    
+
     private void clearData() {
         entityManager.getEntityManager().createQuery("delete from IngredienteEntity").executeUpdate();
         entityManager.getEntityManager().createQuery(("delete from RecetaEntity")).executeUpdate();
@@ -76,7 +76,7 @@ public class IngredienteRecetaTest {
 
     @Test
     void testGetRecetasInvalidIngrediente() {
-        assertThrows(EntityNotFoundException.class, ()->{
+        assertThrows(EntityNotFoundException.class, () -> {
             ingredienteRecetaService.getRecetas(0L);
         });
     }
@@ -96,7 +96,7 @@ public class IngredienteRecetaTest {
 
     @Test
     void testGetRecetaInvalidIngrediente() {
-        assertThrows(EntityNotFoundException.class, ()->{
+        assertThrows(EntityNotFoundException.class, () -> {
             RecetaEntity recetaEntity = recetasList.get(0);
             ingredienteRecetaService.getReceta(0L, recetaEntity.getId());
         });
