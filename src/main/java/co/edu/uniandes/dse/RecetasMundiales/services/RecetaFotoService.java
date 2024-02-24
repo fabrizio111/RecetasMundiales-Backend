@@ -38,10 +38,12 @@ public class RecetaFotoService {
             throw new EntityNotFoundException("Foto not found");
         }
 
-        log.info("Termina proceso de consultar la foto con id = {0} de la receta con id = " + recetaId, fotoId);
-        if (!fotoEntity.get().getReceta().equals(recetaEntity.get())) {
+        if (fotoEntity.get().getReceta() != recetaEntity.get()) {
             throw new IllegalOperationException("La foto no está asociada a la receta");
         }
+        
+        log.info("Termina proceso de consultar la foto con id = {0} de la receta con id = " + recetaId, fotoId);
+        
 
         return fotoEntity.get();
     }

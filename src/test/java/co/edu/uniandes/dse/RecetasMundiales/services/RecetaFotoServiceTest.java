@@ -81,6 +81,13 @@ public class RecetaFotoServiceTest {
     }
 
     @Test
+    void testGetInvalidFoto() {
+        assertThrows(EntityNotFoundException.class, ()->{
+            recetaFotoService.getFoto(recetasList.get(0).getId(), 0L);
+        });
+    }
+
+    @Test
     void testGetFotoInvalidReceta() {
         assertThrows(EntityNotFoundException.class, () -> {
             FotoEntity fotoEntity = fotosList.get(0);

@@ -197,4 +197,11 @@ public class FotoRecetaServiceTest {
         assertNull(response.getReceta());
     }
 
+    @Test
+    void testRemoveRecetaInvalidFoto() {
+        assertThrows(EntityNotFoundException.class, ()->{
+            fotoRecetaService.removeReceta(0L);
+        });
+    }
+
 }

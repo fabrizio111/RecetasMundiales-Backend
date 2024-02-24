@@ -16,7 +16,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 import org.springframework.context.annotation.Import;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -82,11 +81,20 @@ public class FotoServiceTest {
 
     @Test
     void testCreateFotoWithInvalidReceta() {
-        assertThrows(DataIntegrityViolationException.class, () -> {
+        assertThrows(IllegalOperationException.class, () -> {
             FotoEntity newEntity = factory.manufacturePojo(FotoEntity.class);
             RecetaEntity recetaEntity = new RecetaEntity();
             recetaEntity.setId(0L);
             newEntity.setReceta(recetaEntity);
+            fotoService.createFoto(newEntity);
+        });
+    }
+
+    @Test
+    void testCreateFotoWithInvalidUrl() {
+        assertThrows(IllegalOperationException.class, ()-> {
+            FotoEntity newEntity = factory.manufacturePojo(FotoEntity.class);
+            newEntity.setUrl(null);
             fotoService.createFoto(newEntity);
         });
     }
