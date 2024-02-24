@@ -29,7 +29,7 @@ public class CulturaPaisService {
 
 
     @Transactional
-	public PaisEntity addPais(Long paisId, Long culturaId) throws EntityNotFoundException {
+	public PaisEntity addPais(Long culturaId, Long paisId) throws EntityNotFoundException {
 		log.info("Inicia proceso de asociarle un pais a la cultura", culturaId);
 		Optional<PaisEntity> paisEntity = paisRepository.findById(paisId);
         if (paisEntity.isEmpty())
@@ -55,7 +55,7 @@ public class CulturaPaisService {
 	}
 
     @Transactional
-	public PaisEntity getPais(Long paisId, Long culturaId)
+	public PaisEntity getPais(Long culturaId, Long paisId)
 			throws EntityNotFoundException, IllegalOperationException {
 		log.info("Inicia proceso de consultar un pais de la cultura", culturaId);
         Optional<CulturaEntity> culturaEntity = culturaRepository.findById(culturaId);
@@ -93,7 +93,7 @@ public class CulturaPaisService {
 	}
 
     @Transactional
-	public void removePais(Long paisId, Long culturaId) throws EntityNotFoundException {
+	public void removePais(Long culturaId, Long paisId) throws EntityNotFoundException {
 		log.info("Inicia proceso de borrar un pais de la cultura", culturaId);
 		Optional<CulturaEntity> culturaEntity = culturaRepository.findById(culturaId);
 		Optional<PaisEntity> paisEntity = paisRepository.findById(paisId);
