@@ -38,13 +38,16 @@ class RecetaUsuarioServiceTest {
 	private RecetaUsuarioService recetaUsuarioService;
 	
 	@Autowired
-	private TestEntityManager entityManager;
+    private TestEntityManager entityManager;
+
 
 	private PodamFactory factory = new PodamFactoryImpl();
 
 	private UsuarioEntity usuario = new UsuarioEntity();
     private RecetaEntity receta = new RecetaEntity();
 	private List<RecetaEntity> recetaList = new ArrayList<>();
+
+	
 
 	
 	@BeforeEach
@@ -164,5 +167,117 @@ class RecetaUsuarioServiceTest {
 			recetaUsuarioService.getUsuario(receta.getId(), 0L);
 		});
 	}
+
+	/**
+	 * Prueba para obtener una colección de instancias de recetas asociadas a una
+	 * instancia Usuario.
+	 * 
+	 * @throws EntityNotFoundException
+	 */
+
+	 @Test
+	 void testGetRecipes() throws EntityNotFoundException {
+		 List<RecetaEntity> list = recetaUsuarioService.getRecetas(usuario.getId());
+		 assertEquals(3, list.size());
+	 }
+
+	 /**
+	 * Prueba para obtener una colección de instancias de Recetas asociadas a una
+	 * instancia Usuario que no existe.
+	 * 
+	 * @throws EntityNotFoundException
+	 */
+
+	@Test
+	void testGetRecipesInvalidUser() {
+		assertThrows(EntityNotFoundException.class,()->{
+			recetaUsuarioService.getRecetas(0L);
+		});
+	}
+
+	/**
+     * Prueba para reemplazar las instancias de Recetas asociadas a una instancia de Usuario.
+     */
+    @Test
+    void testReplaceUsuario() throws EntityNotFoundException, IllegalOperationException {
+        UsuarioEntity nuevoUsuario = new UsuarioEntity();
+        entityManager.persist(nuevoUsuario);
+
+        RecetaEntity receta = new RecetaEntity();
+        receta.setUsuario(usuario); 
+        receta = entityManager.persistAndFlush(receta);
+
+        recetaUsuarioService.replaceUsuarios(receta.getId(), nuevoUsuario.getId());
+
+        RecetaEntity recetaActualizada = entityManager.find(RecetaEntity.class, receta.getId());
+        assertEquals(nuevoUsuario.getId(), recetaActualizada.getUsuario().getId(), "El usuario asociado a la receta no se actualizó correctamente.");
+    }
+	
+	/**
+	 * Prueba para remplazar las instancias de Recetas asociadas a una instancia de
+	 * Usuario con una receta que no existe
+	 * 
+	 * @throws EntityNotFoundException
+	 */
+	@Test
+	void testReplaceUsuarioInvalidRecipe() {
+		assertThrows(EntityNotFoundException.class, ()->{
+			recetaUsuarioService.replaceUsuarios(0L, usuario.getId());
+		});
+	}
+	
+	/**
+	 * Prueba para remplazar las instancias de Recetas asociadas a una instancia de
+	 * Usuario que no existe.
+	 * 
+	 * @throws EntityNotFoundException
+	 */
+	@Test
+	void testReplaceInvalidUsuario() {
+		assertThrows(EntityNotFoundException.class, ()->{
+			RecetaEntity entity = recetaList.get(0);
+			recetaUsuarioService.replaceUsuarios(entity.getId(), 0L);
+		});
+	}
+
+	 /**
+     * Prueba para desasociar una receta existente de un usuario existente.
+     */
+	@Test
+	void testRemoveUsuario() throws EntityNotFoundException {
+		UsuarioEntity usuarioPersistido = entityManager.persist(new UsuarioEntity());
+		RecetaEntity recetaPersistida = new RecetaEntity();
+		recetaPersistida.setUsuario(usuarioPersistido);
+		recetaPersistida = entityManager.persistAndFlush(recetaPersistida);
+
+		usuarioPersistido.getRecetas().add(recetaPersistida);
+		entityManager.persistAndFlush(usuarioPersistido);
+		
+		
+		recetaUsuarioService.removeRecetaFromUsuario(usuarioPersistido.getId(), recetaPersistida.getId());
+		
+		entityManager.refresh(usuarioPersistido);
+		RecetaEntity recetaDesasociada = entityManager.find(RecetaEntity.class, recetaPersistida.getId());
+		
+		assertNull(recetaDesasociada.getUsuario(), "La receta aún está asociada al usuario.");
+	}
+
+
+
+	
+	/**
+	 * Prueba para desasociar una Receta que no existe de un Usuario
+	 * 
+	 * @throws EntityNotFoundException
+	 *
+	 * @throws co.edu.uniandes.csw.bookstore.exceptions.BusinessLogicException
+	 */
+	@Test
+	void testRemoveEditorialInvalidBook() throws EntityNotFoundException {
+		assertThrows(EntityNotFoundException.class, ()->{
+			recetaUsuarioService.removeRecetaFromUsuario(usuario.getId(), 0L);
+		});
+	}
+
 
 }
