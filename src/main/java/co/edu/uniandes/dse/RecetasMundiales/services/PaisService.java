@@ -33,7 +33,7 @@ public class PaisService {
                 throw new IllegalOperationException("Name is not valid");
         if (paisEntity.getUrlFoto() == null || paisEntity.getUrlFoto().isEmpty())
                 throw new IllegalOperationException("Photo URL is not valid");
-        if (!PaisRepository.findById(paisEntity.getId()).isEmpty())
+        if (!PaisRepository.findByNombre(paisEntity.getNombre()).isEmpty())
                 throw new IllegalOperationException("Country already exists");
         log.info("Finaliza proceso de creación del pais");
         return PaisRepository.save(paisEntity);
