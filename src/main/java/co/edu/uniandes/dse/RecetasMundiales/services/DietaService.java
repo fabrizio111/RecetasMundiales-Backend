@@ -58,6 +58,7 @@ public class DietaService {
         log.info("Termina proceso de creación de la dieta");
         return dietaRepository.save(dietaEntity);
     }
+
     /**
 	 * Obtener todas las dietas existentes en la base de datos.
 	 *
