@@ -24,11 +24,12 @@ public class RecetaDietaService {
     private DietaRepository dietaRepository;
 
     /**
-	 * Asocia a una receta una dieta
+	 * Asocia una receta y una dieta.
 	 *
-	 * @param recetaId   Identificador de la instancia de Receta
-	 * @param dietaId Identificador de la instancia de Dieta
-	 * @return Instancia de DietaEntity que fue asociada a Book
+	 * @param recetaId   Id de la receta.
+	 * @param dietaId Id de la dieta.
+	 * @return Dieta que fue asociada a la receta.
+	 * @throws EntityNotFoundException Si no existe la dieta o la receta.
 	 */
 	@Transactional
 	public DietaEntity addDieta(Long recetaId, Long dietaId) throws EntityNotFoundException {
@@ -50,9 +51,9 @@ public class RecetaDietaService {
 	 *
 	 * Retorna la dieta asociada a una receta.
 	 *
-	 * @param recetaId id de la receta a ser buscada.
-	 * @return la dieta asociada a la receta.
-	 * @throws EntityNotFoundException cuando la receta no existe o cuando la dieta de la receta es nula.
+	 * @param recetaId Id de la receta a ser buscada.
+	 * @return La dieta asociada a la receta.
+	 * @throws EntityNotFoundException Si la receta no existe o cuando la dieta de la receta es nula.
 	 */
 
 	@Transactional
@@ -72,16 +73,16 @@ public class RecetaDietaService {
     }
 
     /**
-	 * Remplazar la dieta de una receta
+	 * Remplazar la dieta de una receta.
 	 *
-	 * @param recetaId  el id de la receta que se quiere actualizar.
-	 * @param dietaId el id de la nueva dieta para asociar a la receta.
-	 * @return la nueva dieta asociada.
-	 * @throws EntityNotFoundException cuando la ideta no existe o la receta no existe.
+	 * @param recetaId  Id de la receta que se quiere actualizar.
+	 * @param dietaId Id de la nueva dieta para asociar a la receta.
+	 * @return La nueva dieta asociada.
+	 * @throws EntityNotFoundException Si la dieta no existe o la receta no existe.
 	 */
 
 	@Transactional
-	public DietaEntity replaceAuthor(Long recetaId, Long dietaId) throws EntityNotFoundException {
+	public DietaEntity replaceDieta(Long recetaId, Long dietaId) throws EntityNotFoundException {
 		log.info("Inicia proceso de asociar la nueva dieta con la receta de id = {0}", recetaId);
 		Optional<DietaEntity> dietaEntity = dietaRepository.findById(dietaId);
 		if (dietaEntity.isEmpty())
@@ -97,10 +98,10 @@ public class RecetaDietaService {
 	}
 
     /**
-	 * Desasociar la dieta de una receta
+	 * Desasociar la dieta de una receta.
 	 *
-	 * @param recetaId La receta a la cual se le quiere desasociar la dieta.
-	 * @throws EntityNotFoundException si la receta no existe o si no tiene una dieta asociada.
+	 * @param recetaId Id de la receta a la cual se le quiere desasociar la dieta.
+	 * @throws EntityNotFoundException Si la receta no existe o si no tiene una dieta asociada.
 	 */
     @Transactional
 	public void removeDieta(Long recetaId) throws EntityNotFoundException {
