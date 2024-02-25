@@ -106,25 +106,7 @@ public class ComentarioService {
         if (comentario.getContenido() == null || comentario.getContenido().equals(""))
             throw new IllegalOperationException("Descripcion is not valid");
 
-        // Asociación Usuario
-        if(comentario.getUsuario() == null)
-            throw new IllegalOperationException("Usuario is not valid");
-
-        Optional<UsuarioEntity> usuarioEntity = usuarioRepository.findById(comentario.getUsuario().getId());
-        if (usuarioEntity.isEmpty()) 
-            throw new EntityNotFoundException("Usuario is not found");
-        
-        // Asociación Receta
-        if(comentario.getReceta() == null)
-            throw new IllegalOperationException("Receta is not valid");
-        
-        Optional<RecetaEntity> recetaEntity = recetaRepository.findById(comentario.getReceta().getId());
-        if (recetaEntity.isEmpty()) 
-            throw new EntityNotFoundException("Receta is not found");
-
         comentario.setId(comentarioId);
-        comentario.setUsuario(usuarioEntity.get());
-        comentario.setReceta(recetaEntity.get());
         log.info("Termina proceso de actualizar comentario con id = {0}", comentarioId);
         return comentarioRepository.save(comentario);
     }

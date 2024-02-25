@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import co.edu.uniandes.dse.RecetasMundiales.entities.ComentarioEntity;
 import co.edu.uniandes.dse.RecetasMundiales.entities.RecetaEntity;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
+import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
 import uk.co.jemos.podam.api.PodamFactory;
 import uk.co.jemos.podam.api.PodamFactoryImpl;
 
@@ -35,6 +36,7 @@ class ComentarioRecetaServiceTest {
     private ComentarioRecetaService comentarioRecetaService;
 
     private PodamFactory factory = new PodamFactoryImpl();
+	private ComentarioEntity comentario = new ComentarioEntity();
     private List<RecetaEntity> recetasList = new ArrayList<>();
 	private List<ComentarioEntity> comentariosList = new ArrayList<>();
 
@@ -50,87 +52,150 @@ class ComentarioRecetaServiceTest {
 	}
 
     private void insertData() {
+		comentario = factory.manufacturePojo(ComentarioEntity.class);
+		entityManager.persist(comentario);
 		for (int i = 0; i < 3; i++) {
-			ComentarioEntity comentario = factory.manufacturePojo(ComentarioEntity.class);
-			entityManager.persist(comentario);
-			comentariosList.add(comentario);
+			ComentarioEntity comentarios = factory.manufacturePojo(ComentarioEntity.class);
+			entityManager.persist(comentarios);
+			comentariosList.add(comentarios);
 		}
         for (int i = 0; i < 3; i++) {
-			RecetaEntity entity = factory.manufacturePojo(RecetaEntity.class);
-			entityManager.persist(entity);
-			recetasList.add(entity);
-			if (i == 0) {
-				comentariosList.get(i).setReceta(entity);
-				entity.getComentarios().add(comentariosList.get(i));
-			}
+			RecetaEntity receta = factory.manufacturePojo(RecetaEntity.class);
+			entityManager.persist(receta);
+			receta.getComentarios().add(comentario);
+			recetasList.add(receta);
+			
 		}
     }
 
     @Test
-	void testAddComentario() throws EntityNotFoundException {
-		RecetaEntity entity = recetasList.get(0);
+	void testAddReceta() throws EntityNotFoundException {
+		RecetaEntity recetaEntity = recetasList.get(0);
 		ComentarioEntity comentarioEntity = comentariosList.get(1);
-		ComentarioEntity response = comentarioRecetaService.addComentario(comentarioEntity.getId(), entity.getId());
+		RecetaEntity response = comentarioRecetaService.addReceta(comentarioEntity.getId(), recetaEntity.getId());
 
 		assertNotNull(response);
-		assertEquals(comentarioEntity.getId(), response.getId());
+		assertEquals(recetaEntity.getId(), response.getId());
+		assertEquals(recetaEntity.getCalificacionPromedio(), response.getCalificacionPromedio());
+		assertEquals(recetaEntity.getUrlVideo(), response.getUrlVideo());
+		assertEquals(recetaEntity.getProcesoPreparacion(), response.getProcesoPreparacion());
+		assertEquals(recetaEntity.getNombre(), response.getNombre());
+		assertEquals(recetaEntity.getComentarios(), response.getComentarios());
+		assertEquals(recetaEntity.getIngredientes(), response.getIngredientes());
+		assertEquals(recetaEntity.getCulturas(), response.getCulturas());
+		assertEquals(recetaEntity.getFotos(), response.getFotos());
+		assertEquals(recetaEntity.getDescripcion(), response.getDescripcion());
+		assertEquals(recetaEntity.getUsuario(), response.getUsuario());
 	}
 
     @Test
-	void testAddInvalidComentario() {
+	void testAddInvalidReceta() {
 		assertThrows(EntityNotFoundException.class, ()->{
-			RecetaEntity entity = recetasList.get(0);
-			comentarioRecetaService.addComentario(0L, entity.getId());
+			ComentarioEntity comentario = comentariosList.get(1);
+			comentarioRecetaService.addReceta(comentario.getId(),0L );
 		});
 	}
 
     @Test
-	void testAddComentarioInvalidReceta() {
+	void testAddRecetaInvalidComentario() {
 		assertThrows(EntityNotFoundException.class, ()->{
-			ComentarioEntity comentarioEntity = comentariosList.get(1);
-			comentarioRecetaService.addComentario(comentarioEntity.getId(), 0L);
+			RecetaEntity receta = recetasList.get(0);
+			comentarioRecetaService.addReceta(0L, receta.getId());
 		});
 	}
 
     @Test
-	void testGetReceta() throws EntityNotFoundException {
-        ComentarioEntity entity = comentariosList.get(0);
+	void testGetReceta() throws EntityNotFoundException, IllegalOperationException {
         RecetaEntity recetaEntity = recetasList.get(0);
-        RecetaEntity response = comentarioRecetaService.getReceta(entity.getId());
+		comentario.setReceta(recetaEntity);
+        RecetaEntity response = comentarioRecetaService.getReceta(comentario.getId(), recetaEntity.getId());
+		assertNotNull(response);
         assertEquals(recetaEntity.getId(), response.getId());
-        assertEquals(recetaEntity.getIngredientes(), response.getIngredientes());
-        assertEquals(recetaEntity.getNombre(), response.getNombre());
+		assertEquals(recetaEntity.getCalificacionPromedio(), response.getCalificacionPromedio());
+		assertEquals(recetaEntity.getUrlVideo(), response.getUrlVideo());
+		assertEquals(recetaEntity.getProcesoPreparacion(), response.getProcesoPreparacion());
+		assertEquals(recetaEntity.getNombre(), response.getNombre());
+		assertEquals(recetaEntity.getComentarios(), response.getComentarios());
+		assertEquals(recetaEntity.getIngredientes(), response.getIngredientes());
+		assertEquals(recetaEntity.getCulturas(), response.getCulturas());
+		assertEquals(recetaEntity.getFotos(), response.getFotos());
+		assertEquals(recetaEntity.getDescripcion(), response.getDescripcion());
+		assertEquals(recetaEntity.getUsuario(), response.getUsuario());
+	}
+
+	@Test
+	void testGetInvalidReceta() {
+		assertThrows(EntityNotFoundException.class, () -> {
+            comentarioRecetaService.getReceta(comentario.getId(), 0L);
+        });
 	}
 
     @Test
 	void testGetRecetaInvalidComentario()  {
 		assertThrows(EntityNotFoundException.class, ()->{
-			//UsuarioEntity usuarioEntity = usuariosList.get(0);
-			comentarioRecetaService.getReceta(0L);
+			RecetaEntity recetaEntity = recetasList.get(0);
+			comentarioRecetaService.getReceta(0L, recetaEntity.getId());
+		});
+	}
+
+	@Test
+	void testGetNotAsociatedReceta() {
+		assertThrows(IllegalOperationException.class, () -> {
+			ComentarioEntity comentario = factory.manufacturePojo(ComentarioEntity.class);
+			entityManager.persist(comentario);
+			RecetaEntity recetaEntity = factory.manufacturePojo(RecetaEntity.class);
+			entityManager.persist(recetaEntity);
+			comentarioRecetaService.getReceta(comentario.getId(), recetaEntity.getId());
 		});
 	}
 
     @Test
-	void testReplaceRecetas() throws EntityNotFoundException {
-		ComentarioEntity comentario = comentariosList.get(0);
-		RecetaEntity usuario = recetasList.get(0);
-		ComentarioEntity response = comentarioRecetaService.replaceReceta(comentario.getId(), usuario.getId());
-        assertEquals(usuario.getId(), response.getReceta().getId());
+	void testReplaceReceta() throws EntityNotFoundException {
+		RecetaEntity recetaEntity = recetasList.get(0);
+		comentarioRecetaService.replaceReceta(comentariosList.get(1).getId(), recetaEntity.getId());
+
+		ComentarioEntity comentario = entityManager.find(ComentarioEntity.class, comentariosList.get(1).getId());
+		assertTrue(comentario.getReceta().equals(recetaEntity));
 		
 	}
 
     @Test
-	void testReplaceInvalidRecetas() {
+	void testReplaceInvalidReceta() {
 		assertThrows(EntityNotFoundException.class, ()->{
-			ComentarioEntity entity = comentariosList.get(0);
-			
-			List<RecetaEntity> recetas = new ArrayList<>();
-			RecetaEntity newReceta = factory.manufacturePojo(RecetaEntity.class);
-			newReceta.setId(0L);
-			recetas.add(newReceta);
-			
-			comentarioRecetaService.replaceReceta(entity.getId(), 0L);
+			comentarioRecetaService.replaceReceta(comentariosList.get(1).getId(), 0L);
 		});
+	}
+
+	@Test 
+	void testReplaceRecetaInvalidComentario() {
+		assertThrows(EntityNotFoundException.class, ()->{
+			RecetaEntity recetaEntity = recetasList.get(0);
+			comentarioRecetaService.replaceReceta(0L, recetaEntity.getId());
+		});
+	}
+
+	@Test
+	void testRemoveReceta() throws EntityNotFoundException {
+		RecetaEntity recetaEntity = recetasList.get(0);
+		comentario.setReceta(recetaEntity);
+		comentarioRecetaService.removeReceta(comentario.getId());
+		ComentarioEntity comentario = entityManager.find(ComentarioEntity.class, this.comentario.getId());
+		assertNull(comentario.getReceta());
+	}
+
+	@Test
+	void testRemoveInvalidReceta() {
+		assertThrows(EntityNotFoundException.class, ()->{
+			comentarioRecetaService.removeReceta(0L);
+		});
+	}
+
+	@Test 
+	void testRemoveComentario() {
+		assertThrows(EntityNotFoundException.class, () -> {
+			comentarioRecetaService.removeReceta(comentariosList.get(1).getId());
+		});
+		
 	}
 
 }

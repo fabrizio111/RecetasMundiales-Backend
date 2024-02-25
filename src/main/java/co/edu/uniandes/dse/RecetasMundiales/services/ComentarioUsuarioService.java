@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import co.edu.uniandes.dse.RecetasMundiales.entities.ComentarioEntity;
 import co.edu.uniandes.dse.RecetasMundiales.entities.UsuarioEntity;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
+import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
 import co.edu.uniandes.dse.RecetasMundiales.repositories.ComentarioRepository;
 import co.edu.uniandes.dse.RecetasMundiales.repositories.UsuarioRepository;
 import lombok.extern.slf4j.Slf4j;
@@ -19,15 +20,15 @@ import lombok.extern.slf4j.Slf4j;
 public class ComentarioUsuarioService {
 
     @Autowired
-    UsuarioRepository usuarioRepository;
+    private UsuarioRepository usuarioRepository;
 
     @Autowired
-    ComentarioRepository comentarioRepository;
+    private ComentarioRepository comentarioRepository;
 
-    //Agregar un comentario a un usuario
+    //Agregar a un comentario un usuario
     @Transactional
-    public ComentarioEntity addComentario(Long comentarioId, Long usuarioId) throws EntityNotFoundException{
-        log.info("Inicia proceso de asociar un comentario a el usuario con id = " + usuarioId);
+    public UsuarioEntity addUsuario(Long comentarioId, Long usuarioId) throws EntityNotFoundException{
+        log.info("Inicia proceso de asociar un usuario a el comentario con id = {0}" + comentarioId);
         Optional<ComentarioEntity> comentarioEntity = comentarioRepository.findById(comentarioId);
         if (comentarioEntity.isEmpty()){
             throw new EntityNotFoundException("Comentario is not found");
@@ -36,34 +37,37 @@ public class ComentarioUsuarioService {
         if (usuarioEntity.isEmpty()){
             throw new EntityNotFoundException("Usuario is not found");
         }
-        usuarioEntity.get().getComentarios().add(comentarioEntity.get());
-        log.info("Termina proceso de asociar un comentario a el usuario con id = {0}", usuarioId);
-		return comentarioEntity.get();
+        comentarioEntity.get().setUsuario(usuarioEntity.get());
+        log.info("Termina proceso de asociar un usuario a el comentario con id = {0}", comentarioId);
+		return usuarioEntity.get();
     }
 
     //Consultar el usuario de un comentario.
     @Transactional
-    public UsuarioEntity getUsuario(Long comentarioId) throws EntityNotFoundException {
+    public UsuarioEntity getUsuario(Long comentarioId, Long usuarioId) throws EntityNotFoundException, IllegalOperationException {
         log.info("Inicia proceso de consultar un usuario del comentario con id = {0}", comentarioId);
 
         Optional<ComentarioEntity> comentarioEntity = comentarioRepository.findById(comentarioId);
         if (comentarioEntity.isEmpty())
             throw new EntityNotFoundException("Comentario is not found");
 
-        UsuarioEntity usuarioEntity = comentarioEntity.get().getUsuario();
+        Optional<UsuarioEntity> usuarioEntity = usuarioRepository.findById(usuarioId);
 
-        if(usuarioEntity == null){
+        if(usuarioEntity.isEmpty()){
             throw new EntityNotFoundException("Usuario is not found");
         }
 
         log.info("Termina proceso de consultar un usuario del comentario con id = {0}", comentarioId);
-        return usuarioEntity;
+        if(!(comentarioEntity.get().getUsuario() == (usuarioEntity.get())))
+			throw new IllegalOperationException("El usuario no está asociada al comentario");
+		
+        return usuarioEntity.get();
     }
 
     //Reemplazar el usuario de un comentario.
 	@Transactional
-	public ComentarioEntity replaceUsuario(Long comentarioId, Long usuarioId) throws EntityNotFoundException {
-		log.info("Inicia proceso de actualizar comentario con id = {0}", comentarioId);
+	public UsuarioEntity replaceUsuario(Long comentarioId, Long usuarioId) throws EntityNotFoundException {
+		log.info("Inicia proceso de actualizar el usuario del comentario con id = {0}", comentarioId);
 		Optional<ComentarioEntity> comentarioEntity = comentarioRepository.findById(comentarioId);
 		if (comentarioEntity.isEmpty())
 			throw new EntityNotFoundException("Comentario is not found");
@@ -73,23 +77,28 @@ public class ComentarioUsuarioService {
 			throw new EntityNotFoundException("Usuario is not found");
 
 		comentarioEntity.get().setUsuario(usuarioEntity.get());
-		log.info("Termina proceso de actualizar comentario con id = {0}", comentarioId);
+		log.info("Termina proceso de actualizar el usuario del comentario con id = {0}", comentarioId);
 
-		return comentarioEntity.get();
+		return usuarioEntity.get();
 	}
 
     //Desasociar el usuario de un comentario.
 	@Transactional
-	public void removeUsuario(Long comentarioId, Long usuarioId) throws EntityNotFoundException {
+	public void removeUsuario(Long comentarioId) throws EntityNotFoundException {
 		log.info("Inicia proceso de borrar un usuario del comentario con id = {0}", comentarioId);
 		Optional<ComentarioEntity> comentarioEntity = comentarioRepository.findById(comentarioId);
 		if (comentarioEntity.isEmpty())
 			throw new EntityNotFoundException("Comentario is not found");
 
-		Optional<UsuarioEntity> usuarioEntity = usuarioRepository.findById(usuarioId);
-		usuarioEntity.ifPresent(usuario -> usuario.getComentarios().remove(comentarioEntity.get()));
+        if (comentarioEntity.get().getUsuario() == null)
+            throw new EntityNotFoundException("El comentario no tiene un usuario asociado");
 
-		comentarioEntity.get().setUsuario(null);
+		Optional<UsuarioEntity> usuarioEntity = usuarioRepository.findById(comentarioEntity.get().getUsuario().getId());
+		usuarioEntity.ifPresent(usuario -> {
+                comentarioEntity.get().setUsuario(null);
+                usuario.getComentarios().remove(comentarioEntity.get());
+        });
+
 		log.info("Termina proceso de borrar el usuario del comentario con id = {0}", comentarioId);
 	}
 

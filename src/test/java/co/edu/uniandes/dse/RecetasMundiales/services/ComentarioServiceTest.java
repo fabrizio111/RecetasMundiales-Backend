@@ -90,13 +90,22 @@ public class ComentarioServiceTest {
     }
 
     @Test
-    void testCreateComentarioInvalidCalificacion(){
+    void testCreateComentarioInvalidCalificacionBelowRange(){
     assertThrows(IllegalOperationException.class, () -> {
         ComentarioEntity newEntity = factory.manufacturePojo(ComentarioEntity.class);
         newEntity.setCalificacion(-1);
         comentarioService.createComentario(newEntity);
     });
     }
+
+    @Test
+    void testCreateComentarioInvalidCalificacionAboveRange() {
+    assertThrows(IllegalOperationException.class, () -> {
+        ComentarioEntity newEntity = factory.manufacturePojo(ComentarioEntity.class);
+        newEntity.setCalificacion(6);
+        comentarioService.createComentario(newEntity);
+    });
+}
 
     @Test
     void testGetComentarios(){
