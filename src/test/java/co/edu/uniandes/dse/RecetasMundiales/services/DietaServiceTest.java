@@ -75,7 +75,7 @@ public class DietaServiceTest {
 	}
 
     /**
-	 * Prueba para crear una dieta
+	 * Prueba para crear una dieta.
 	 */
 	@Test
 	void testCreateDieta() throws EntityNotFoundException, IllegalOperationException {
@@ -303,7 +303,7 @@ public class DietaServiceTest {
 	}
 
 	/**
-	 * Prueba para actualizar una dieta con URL de foto vacío.
+	 * Prueba para actualizar una dieta con URL de foto vacía.
 	 */
 	@Test
 	void testUpdateDietaWithEmptyUrlFoto() {
@@ -338,7 +338,7 @@ public class DietaServiceTest {
 	}
 
 	/**
-	 * Prueba para eliminar una dieta con un recetas asociadas.
+	 * Prueba para eliminar una dieta con recetas asociadas.
 	 */
 	@Test
 	void testDeleteDietaWithRecetas() {
