@@ -26,14 +26,20 @@ public class FotoService {
     RecetaRepository recetaRepository;
 
     @Transactional
-    public FotoEntity createFoto(FotoEntity fotoEntity) throws EntityNotFoundException, IllegalOperationException {
-        log.info("Inicia proceso de creación del libro");
+    public FotoEntity createFoto(FotoEntity fotoEntity) throws IllegalOperationException {
+        log.info("Inicia proceso de creación de la foto");
 
         if (fotoEntity.getUrl() == null || fotoEntity.getUrl().isEmpty()) {
             throw new IllegalOperationException("URL is not valid");
         }
 
-        log.info("Termina proceso de creación de foto");
+        Optional<RecetaEntity> recetaEntity = recetaRepository.findById(fotoEntity.getReceta().getId());
+        if (recetaEntity.isEmpty()) {
+            throw new IllegalOperationException("Receta is not valid");
+        }
+
+        fotoEntity.setReceta(recetaEntity.get());
+        log.info("Termina proceso de creación de la foto");
         return fotoRepository.save(fotoEntity);
     }
 

@@ -80,12 +80,66 @@ public class RecetaServiceTest {
     }
 
     @Test
-    void testCreateRecetaWithInValidUsuario() {
+    void testCreateRecetaWithInvalidUsuario() {
         assertThrows(IllegalOperationException.class, () -> {
             RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
             UsuarioEntity usuarioEntity = new UsuarioEntity();
             usuarioEntity.setId(0L);
             newEntity.setUsuario(usuarioEntity);
+            recetaService.createReceta(newEntity);
+        });
+    }
+
+    @Test
+    void testCreateRecetaWithInvalidFotos() {
+        assertThrows(IllegalOperationException.class, ()-> {
+            RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
+            newEntity.setFotos(null);
+            recetaService.createReceta(newEntity);
+        });
+    }
+
+    @Test
+    void testCreateRecetaWithInvalidIngredientes() {
+        assertThrows(IllegalOperationException.class, ()-> {
+            RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
+            newEntity.setIngredientes(null);
+            recetaService.createReceta(newEntity);
+        });
+    }
+
+    @Test
+    void testCreateRecetaWithInvalidCulturas() {
+        assertThrows(IllegalOperationException.class, ()-> {
+            RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
+            newEntity.setCulturas(null);
+            recetaService.createReceta(newEntity);
+        });
+    }
+
+    @Test
+    void testCreateRecetaWithInvalidNombre() {
+        assertThrows(IllegalOperationException.class, ()-> {
+            RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
+            newEntity.setNombre("");
+            recetaService.createReceta(newEntity);
+        });
+    }
+
+    @Test
+    void testCreateRecetaWithInvalidDescripcion() {
+        assertThrows(IllegalOperationException.class, ()-> {
+            RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
+            newEntity.setDescripcion("");
+            recetaService.createReceta(newEntity);
+        });
+    }
+
+    @Test
+    void testCreateRecetaWithInvalidProcesoPreparacion() {
+        assertThrows(IllegalOperationException.class, ()-> {
+            RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
+            newEntity.setProcesoPreparacion("");
             recetaService.createReceta(newEntity);
         });
     }
