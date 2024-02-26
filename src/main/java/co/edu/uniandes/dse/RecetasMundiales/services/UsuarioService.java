@@ -38,11 +38,7 @@ public class UsuarioService {
 
         if (usuario.getLogin() == null || usuario.getLogin().isEmpty()) {
             throw new IllegalOperationException("El login no puede estar vacío");
-        }  
-		
-		if (usuario.getNacionalidad() == null || usuario.getNacionalidad().isEmpty()) {
-			throw new IllegalOperationException("La nacionalidad no puede estar vacía");
-		}		
+        }  		
 
 		if (!usuarioRepository.findByLogin(usuario.getLogin()).isEmpty())
 			throw new IllegalOperationException("Login already exists");

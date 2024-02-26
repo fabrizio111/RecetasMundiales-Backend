@@ -145,6 +145,9 @@ public class RecetaUsuarioService {
         if (!removed) {
             throw new EntityNotFoundException("La receta con id = " + recetaId + " no está asociada con el usuario con id = " + usuarioId);
         }
+		receta.setUsuario(null);
+    	usuarioRepository.save(usuario);
+    	recetaRepository.save(receta);
         
         log.info("Termina proceso de borrar la receta del usuario con id = {}", usuarioId);
     }
