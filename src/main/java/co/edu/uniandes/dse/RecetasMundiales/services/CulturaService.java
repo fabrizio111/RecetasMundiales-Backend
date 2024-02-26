@@ -46,12 +46,16 @@ public class CulturaService {
         String errName = "El nombre de la cultura no es valido";
         String errDescription = "La descripción de la cultura no es valida"; 
         String errDuplicated = "Ya existe una receta con ese nombre"; 
+        String errUrl = "La Url de la foto de la cultura no es valida";
 
         if(!this.validateStringAttribute(culturaEntity.getNombre()) || culturaEntity.getNombre().isEmpty()){
             throw new IllegalOperationException(errName);
         }
         if(!this.validateStringAttribute(culturaEntity.getDescripcion()) || culturaEntity.getDescripcion().isEmpty()){
             throw new IllegalOperationException(errDescription); 
+        }
+        if(!this.validateStringAttribute(culturaEntity.getUrlFoto()) || culturaEntity.getUrlFoto().isEmpty()){
+            throw new IllegalOperationException(errUrl); 
         }
         if (!repository.findByNombre(culturaEntity.getNombre()).isEmpty()) {
 			throw new IllegalOperationException(errDuplicated);
@@ -166,7 +170,7 @@ public class CulturaService {
 	 * @return true if the attribute is valid
 	 */
     private boolean validateStringAttribute(String pAttribute) {
-		return !(pAttribute == null || pAttribute.isEmpty());
+		return !(pAttribute == null || pAttribute.equals(" "));
 	}
 
 }
