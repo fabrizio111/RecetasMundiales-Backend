@@ -55,7 +55,7 @@ public class CulturaService {
             throw new IllegalOperationException(errDescription); 
         }
         if(!this.validateStringAttribute(culturaEntity.getUrlFoto()) || culturaEntity.getUrlFoto().isEmpty()){
-            throw new IllegalOperationException(errDescription); 
+            throw new IllegalOperationException(errUrl); 
         }
         if (!repository.findByNombre(culturaEntity.getNombre()).isEmpty()) {
 			throw new IllegalOperationException(errDuplicated);
