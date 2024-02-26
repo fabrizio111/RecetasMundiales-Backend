@@ -21,10 +21,10 @@ public class DietaService {
     DietaRepository dietaRepository;
 
     /**
-	 * Verifica que el atributo de tipo String no sea nulo ni vacío
+	 * Verifica que el atributo de tipo String no sea nulo ni vacío.
 	 *
-	 * @param atributo a verificar
-	 * @return true si el atributo es valido.
+	 * @param atributo Atributo de tipo String a verificar.
+	 * @return True si el atributo es válido.
 	 */
     private boolean validateStringAttribute(String atributo) {
 		return !(atributo == null || atributo.isEmpty());
@@ -34,7 +34,7 @@ public class DietaService {
 	 * Guardar una nueva dieta en la persistencia.
 	 *
 	 * @param dietaEntity La entidad de tipo dieta de la nueva dieta a persistir.
-	 * @return La entidad luego de persistirla
+	 * @return La entidad luego de persistirla.
 	 * @throws IllegalOperationException Si el tipo es nulo,  la descripción es nula o vacía,
 	 *                                   la URL de la foto es nula o vacía
      *                                   o ya existe una dieta con el mismo tipo.
@@ -58,10 +58,11 @@ public class DietaService {
         log.info("Termina proceso de creación de la dieta");
         return dietaRepository.save(dietaEntity);
     }
+
     /**
 	 * Obtener todas las dietas existentes en la base de datos.
 	 *
-	 * @return una lista de dietas.
+	 * @return Una lista de dietas.
 	 */
     @Transactional
     public List<DietaEntity> getDietas() {
@@ -72,9 +73,9 @@ public class DietaService {
     /**
 	 * Obtener una dieta por medio de su id.
 	 *
-	 * @param dietaId: id de la dieta para ser buscada.
-	 * @return la dieta solicitada por medio de su id.
-     * @throws EntityNotFoundException si la dieta no existe.
+	 * @param dietaId Id de la dieta que se quiere buscar.
+	 * @return La dieta solicitada por medio de su id.
+     * @throws EntityNotFoundException Si la dieta no existe.
 	 */
     @Transactional
     public DietaEntity getDieta(Long dietaId) throws EntityNotFoundException {
@@ -89,13 +90,12 @@ public class DietaService {
     /**
 	 * Actualizar una dieta.
 	 *
-	 * @param dietaId: id de la dieta para buscarla en la base de
-	 *                        datos.
-	 * @param dieta:   dieta con los cambios para ser actualizada.
-	 * @return la dieta con los cambios actualizados en la base de datos.
-     * @throws EntityNotFoundException si la dieta no existe.
-     * @throws IllegalOperationException si el tipo es nulo,  la descripción es nula o vacía o
-     *                                  la URL de la foto es nula o vacía
+	 * @param dietaId Id de la dieta que se quiere actualizar.
+	 * @param dieta   Dieta con los cambios para ser actualizada.
+	 * @return La dieta con los cambios actualizados en la base de datos.
+     * @throws EntityNotFoundException Si la dieta no existe.
+     * @throws IllegalOperationException Si el tipo es nulo,  la descripción es nula o vacía o
+     *                                  la URL de la foto es nula o vacía.
 	 */
     @Transactional
     public DietaEntity updateDieta(Long dietaId, DietaEntity dieta)
@@ -120,11 +120,11 @@ public class DietaService {
     }
 
     /**
-	 * Borrar un dieta
+	 * Borrar un dieta.
 	 *
-	 * @param dietaId: id de la dieta a borrar
-     * @throws IllegalOperationException si la dieta tiene recetas asociadas.
-	 * @throws EntityNotFoundException si la dieta no existe.
+	 * @param dietaId Id de la dieta a borrar
+     * @throws IllegalOperationException Si la dieta tiene recetas asociadas.
+	 * @throws EntityNotFoundException Si la dieta no existe.
 	 */
     @Transactional
     public void deleteDieta(Long dietaId) throws EntityNotFoundException, IllegalOperationException {

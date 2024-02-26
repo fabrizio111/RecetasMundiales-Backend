@@ -2,6 +2,7 @@ package co.edu.uniandes.dse.RecetasMundiales.services;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -20,6 +21,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import co.edu.uniandes.dse.RecetasMundiales.entities.DietaEntity;
+import co.edu.uniandes.dse.RecetasMundiales.entities.RecetaEntity;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
 import uk.co.jemos.podam.api.PodamFactory;
@@ -73,7 +75,7 @@ public class DietaServiceTest {
 	}
 
     /**
-	 * Prueba para crear una dieta
+	 * Prueba para crear una dieta.
 	 */
 	@Test
 	void testCreateDieta() throws EntityNotFoundException, IllegalOperationException {
@@ -230,6 +232,122 @@ public class DietaServiceTest {
 		assertEquals(pojoEntity.getTipo(), resp.getTipo());
 		assertEquals(pojoEntity.getDescripcion(), resp.getDescripcion());
 		assertEquals(pojoEntity.getUrlFoto(), resp.getUrlFoto());
+	}
+
+	/**
+	 * Prueba para actualizar una dieta que no existe.
+	 */
+	@Test
+	void testUpdateInvalidDieta() {
+		assertThrows(EntityNotFoundException.class, () -> {
+			DietaEntity pojoEntity = factory.manufacturePojo(DietaEntity.class);
+			pojoEntity.setId(0L);
+			dietaService.updateDieta(0L, pojoEntity);
+		});
+	}
+
+	/**
+	 * Prueba para actualizar una dieta con tipo nulo.
+	 */
+	@Test
+	void testUpdateDietaWithNullTipo() {
+		assertThrows(IllegalOperationException.class, () -> {
+			DietaEntity entity = dietaList.get(0);
+			DietaEntity pojoEntity = factory.manufacturePojo(DietaEntity.class);
+			pojoEntity.setTipo(null);
+			pojoEntity.setId(entity.getId());
+			dietaService.updateDieta(entity.getId(), pojoEntity);
+		});
+	}
+
+	/**
+	 * Prueba para actualizar una dieta con descripción nula.
+	 */
+	@Test
+	void testUpdateDietaWithNullDescripcion() {
+		assertThrows(IllegalOperationException.class, () -> {
+			DietaEntity entity = dietaList.get(0);
+			DietaEntity pojoEntity = factory.manufacturePojo(DietaEntity.class);
+			pojoEntity.setDescripcion(null);
+			pojoEntity.setId(entity.getId());
+			dietaService.updateDieta(entity.getId(), pojoEntity);
+		});
+	}
+
+	/**
+	 * Prueba para actualizar una dieta con descripción vacía.
+	 */
+	@Test
+	void testUpdateDietaWithEmptyDescripcion() {
+		assertThrows(IllegalOperationException.class, () -> {
+			DietaEntity entity = dietaList.get(0);
+			DietaEntity pojoEntity = factory.manufacturePojo(DietaEntity.class);
+			pojoEntity.setDescripcion("");
+			pojoEntity.setId(entity.getId());
+			dietaService.updateDieta(entity.getId(), pojoEntity);
+		});
+	}
+
+	/**
+	 * Prueba para actualizar una dieta con URL de foto nula.
+	 */
+	@Test
+	void testUpdateDietaWithNullUrlFoto() {
+		assertThrows(IllegalOperationException.class, () -> {
+			DietaEntity entity = dietaList.get(0);
+			DietaEntity pojoEntity = factory.manufacturePojo(DietaEntity.class);
+			pojoEntity.setUrlFoto(null);
+			pojoEntity.setId(entity.getId());
+			dietaService.updateDieta(entity.getId(), pojoEntity);
+		});
+	}
+
+	/**
+	 * Prueba para actualizar una dieta con URL de foto vacía.
+	 */
+	@Test
+	void testUpdateDietaWithEmptyUrlFoto() {
+		assertThrows(IllegalOperationException.class, () -> {
+			DietaEntity entity = dietaList.get(0);
+			DietaEntity pojoEntity = factory.manufacturePojo(DietaEntity.class);
+			pojoEntity.setUrlFoto("");
+			pojoEntity.setId(entity.getId());
+			dietaService.updateDieta(entity.getId(), pojoEntity);
+		});
+	}
+
+	/**
+	 * Prueba para eliminar una dieta.
+	 */
+	@Test
+	void testDeleteDieta() throws EntityNotFoundException, IllegalOperationException {
+		DietaEntity entity = dietaList.get(1);
+		dietaService.deleteDieta(entity.getId());
+		DietaEntity deleted = entityManager.find(DietaEntity.class, entity.getId());
+		assertNull(deleted);
+	}
+
+	/**
+	 * Prueba para eliminar una dieta que no existe.
+	 */
+	@Test
+	void testDeleteInvalidDieta() {
+		assertThrows(EntityNotFoundException.class, ()->{
+			dietaService.deleteDieta(0L);
+		});
+	}
+
+	/**
+	 * Prueba para eliminar una dieta con recetas asociadas.
+	 */
+	@Test
+	void testDeleteDietaWithRecetas() {
+		assertThrows(IllegalOperationException.class, () -> {
+			DietaEntity dietaEntity = dietaList.get(0);
+			RecetaEntity recetaEntity = factory.manufacturePojo(RecetaEntity.class);
+			dietaEntity.getRecetas().add(recetaEntity);
+			dietaService.deleteDieta(dietaEntity.getId());
+		});
 	}
 
 }
