@@ -1,0 +1,565 @@
+{
+	"info": {
+		"_postman_id": "86ac7620-31f8-490b-8b7e-b9dc310fde26",
+		"name": "ComentarioReceta",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "33335560"
+	},
+	"item": [
+		{
+			"name": "Agregar un comentario a una receta",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/recetas/1/comentarios/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"recetas",
+						"1",
+						"comentarios",
+						"1"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Agregar un comentario a una receta",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"contenido\": \"Hola\",\r\n    \"fechaPublicacion\": \"2000-08-20\",\r\n    \"calificacion\": 5,\r\n    \"receta\": {},\r\n    \"usuario\": {}\r\n    \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/recetas/1/comentarios/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"recetas",
+								"1",
+								"comentarios",
+								"1"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Agregar un comentario que no existe a una receta",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/recetas/1/comentarios/0",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"recetas",
+						"1",
+						"comentarios",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Agregar un comentario que no existe a una receta",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:15:29\",\r\n        \"message\": \"The review with the given id was not found\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/recetas/1/comentarios/0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"recetas",
+								"1",
+								"comentarios",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Agregar un comentario a una receta que no existe",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/recetas/0/comentarios/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"recetas",
+						"0",
+						"comentarios",
+						"1"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Agregar un comentario a una receta que no existe",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:15:29\",\r\n        \"message\": \"The recipe with the given id was not found\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/recetas/0/comentarios/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"recetas",
+								"0",
+								"comentarios",
+								"1"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Obtener la receta a un comentario",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/comentarios/1/recetas",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"comentarios",
+						"1",
+						"recetas"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener la receta a un comentario",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n                \r\n    \"id\": 1,\r\n    \"nombre\": \"Helado de chocolate\",\r\n    \"descripcion\": \"de gran sabor\",\r\n    \"procesoPreparacion\": \"\",\r\n    \"urlVideo\": \"\",\r\n    \"calificacionPromedio\": \"\",\r\n    \"usuario\": {},\r\n    \"comentarios\": [\r\n        {\"id\": 1,\r\n    \"contenido\": \"Hola\",\r\n    \"fechaPublicacion\": \"2000-08-20\",\r\n    \"calificacion\": 5,\r\n    \"receta\": \r\n        {\r\n    \"id\": 1,\r\n    \"nombre\": \"Helado de chocolate\",\r\n    \"descripcion\": \"de gran sabor\",\r\n    \"procesoPreparacion\": \"\",\r\n    \"urlVideo\": \"\",\r\n    \"calificacionPromedio\": \"\"\r\n    },\r\n    \"usuario\": {}\r\n    }\r\n    ],\r\n    \"culturas\": [],\r\n    \"ingredientes\": [],\r\n    \"fotos\": [],\r\n    \"dieta\": {}\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/comentarios/1/recetas",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"comentarios",
+								"1",
+								"recetas"
+							]
+						}
+					},
+					"status": "Ok",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Asociar comentarios a una receta",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n    {\r\n        \"id\": 1,\r\n        \"contenido\": \"Hola\",\r\n        \"fechaPublicacion\": \"2000-08-20\",\r\n        \"calificacion\": 5\r\n    },\r\n    {\r\n        \"id\": 2,\r\n        \"contenido\": \"Rico\",\r\n        \"fechaPublicacion\": \"2000-08-20\",\r\n        \"calificacion\": 4\r\n    }\r\n    \r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/recetas/1/comentarios",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"recetas",
+						"1",
+						"comentarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Asociar comentarios a una receta",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\r\n    {\r\n        \"id\": 1,\r\n        \"contenido\": \"Hola\",\r\n        \"fechaPublicacion\": \"2000-08-20\",\r\n        \"calificacion\": 5,\r\n        \"receta\": {},\r\n        \"usuario\": {}\r\n    },\r\n    {\r\n        \"id\": 2,\r\n        \"contenido\": \"Rico\",\r\n        \"fechaPublicacion\": \"2000-08-20\",\r\n        \"calificacion\": 4,\r\n        \"receta\": {},\r\n        \"usuario\": {}\r\n    }\r\n    \r\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/recetas/1/comentarios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"recetas",
+								"1",
+								"comentarios"
+							]
+						}
+					},
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Asociar comentario a una receta que no existe",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n    {\r\n        \"id\": 1,\r\n        \"contenido\": \"Hola\",\r\n        \"fechaPublicacion\": \"2000-08-20\",\r\n        \"calificacion\": 5\r\n    }\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/recetas/0/comentarios",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"recetas",
+						"0",
+						"comentarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Asociar comentario a una receta que no existe",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:25:21\",\r\n        \"message\": \"The recipe with the given id was not found\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/recetas/0/comentarios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"recetas",
+								"0",
+								"comentarios"
+							]
+						}
+					},
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar un comentario de una receta",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/recetas/1/comentarios/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"recetas",
+						"1",
+						"comentarios",
+						"1"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un comentario de una receta",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/recetas/1/comentarios/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"recetas",
+								"1",
+								"comentarios",
+								"1"
+							]
+						}
+					},
+					"code": 204,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar un comentario a una receta que no existe",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/recetas/0/comentarios/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"recetas",
+						"0",
+						"comentarios",
+						"1"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un comentario a una receta que no existe",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/recetas/0/comentarios/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"recetas",
+								"0",
+								"comentarios",
+								"1"
+							]
+						}
+					},
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar un comentario que no existe a una receta",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/recetas/0/comentarios/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"recetas",
+						"0",
+						"comentarios",
+						"1"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un comentario que no existe a una receta",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/recetas/0/comentarios/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"recetas",
+								"0",
+								"comentarios",
+								"1"
+							]
+						}
+					},
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		}
+	]
+}
