@@ -1,0 +1,506 @@
+{
+	"info": {
+		"_postman_id": "1fd90bf4-9822-47dd-80a6-32c24479ac7b",
+		"name": "Cultura",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32740004"
+	},
+	"item": [
+		{
+			"name": "Crear una Cultura",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"la cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear una Cultura",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\" : 1,\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/culturas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Obtener todas las Culturas",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n    {\r\n        \"nombre\": \"Cultura Mediterranea\",\r\n        \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n        \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\",\r\n        \"recetas\": [],\r\n        \"paises\": []\r\n    }\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener todas las Culturas",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\r\n    {\r\n        \"id\": 1,\r\n        \"nombre\": \"Cultura Mediterranea\",\r\n        \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n        \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\",\r\n        \"recetas\": [],\r\n        \"paises\": []\r\n    }\r\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/culturas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Obtener una Cultura",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n    {\r\n        \"nombre\": \"Cultura Mediterranea\",\r\n        \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n        \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\",\r\n        \"recetas\": [],\r\n        \"paises\": []\r\n    }\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas",
+						"{{cultura_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener una Cultura",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\r\n    {\r\n        \"id\" : 1,\r\n        \"nombre\": \"Cultura Mediterranea\",\r\n        \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n        \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\",\r\n        \"recetas\": [],\r\n        \"paises\": []\r\n    }\r\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas",
+								"{{cultura_id_1}}"
+							]
+						}
+					},
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Obtener una Cultura que no existe",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n    {\r\n        \"nombre\": \"Cultura Mediterranea\",\r\n        \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n        \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\",\r\n        \"recetas\": [],\r\n        \"paises\": []\r\n    }\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener una Cultura que no existe",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:01:09\",\r\n        \"message\": \"The culture with the given Id wasn't found\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/culturas/0",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Actualizar una Cultura",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas",
+						"{{cultura_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Actualizar una Cultura",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\" : 1,\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas",
+								"{{cultura_id_1}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Actualizar una Cultura que no existe",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Actualizar una Cultura que no existe",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:04:10\",\r\n        \"message\": \"The Culture with the given Id was not found\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/culturas/0",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar una Cultura",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas",
+						"{{cultura_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar una Cultura",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\" : 1,\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas",
+								"{{cultura_id_1}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 202,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar una Cultura que no existe",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar una Cultura que no existe",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:05:19\",\r\n        \"message\": \"The Culture with the given Id was not found\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/culturas/0",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas",
+								"0"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		}
+	]
+}
