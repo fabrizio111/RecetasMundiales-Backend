@@ -1,0 +1,366 @@
+{
+	"info": {
+		"_postman_id": "74f9577e-0022-4e30-b4f6-50b36d4f5539",
+		"name": "Dieta",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32582857"
+	},
+	"item": [
+		{
+			"name": "Crear una dieta",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"tipo\": \"ESTANDAR\",\r\n    \"descripcion\": \"Es aquel estándar de alimentación que no impone restricciones sobre los ingredientes a utilizar.\",\r\n    \"foto\": \"https://i.ibb.co/m5YTR29/Indian-non-veg-diet-plan-for-weight-loss.jpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/dietas",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"dietas"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear una dieta",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"tipo\": \"ESTANDAR\",\r\n    \"descripcion\": \"Es aquel estándar de alimentación que no impone restricciones sobre los ingredientes a utilizar.\",\r\n    \"foto\": \"https://i.ibb.co/m5YTR29/Indian-non-veg-diet-plan-for-weight-loss.jpg\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/dieta",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"dieta"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"id\": 1,\r\n    \"tipo\": \"ESTANDAR\",\r\n    \"descripcion\": \"Es aquel estándar de alimentación que no impone restricciones sobre los ingredientes a utilizar.\",\r\n    \"foto\": \"https://i.ibb.co/m5YTR29/Indian-non-veg-diet-plan-for-weight-loss.jpg\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Obtener todas las dietas",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/dietas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"dietas"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener todas las dietas",
+					"originalRequest": {
+						"method": "GET",
+						"header": []
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "[\r\n    {\r\n        \"id\": 1,\r\n        \"tipo\": \"ESTANDAR\",\r\n        \"descripcion\": \"Es aquel estándar de alimentación que no impone restricciones sobre los ingredientes a utilizar.\",\r\n        \"foto\": \"https://i.ibb.co/m5YTR29/Indian-non-veg-diet-plan-for-weight-loss.jpg\"\r\n    }\r\n]"
+				}
+			]
+		},
+		{
+			"name": "Obtener una dieta",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/dietas/{{dieta_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"dietas",
+						"{{dieta_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener una dieta",
+					"originalRequest": {
+						"method": "GET",
+						"header": []
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"id\": 1,\r\n    \"tipo\": \"ESTANDAR\",\r\n    \"descripcion\": \"Es aquel estándar de alimentación que no impone restricciones sobre los ingredientes a utilizar.\",\r\n    \"foto\": \"https://i.ibb.co/m5YTR29/Indian-non-veg-diet-plan-for-weight-loss.jpg\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Obtener una dieta que no existe",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/dietas/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"dietas",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener una dieta que no existe",
+					"originalRequest": {
+						"method": "GET",
+						"header": []
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:01:09\",\r\n        \"message\": \"The dieta with the given id was not found\"\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Editar una dieta",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"tipo\": \"ESTANDAR\",\r\n    \"descripcion\": \"Es aquel protocolo de alimentación que permite usar cualquiera ingrediente.\",\r\n    \"foto\": \"https://i.ibb.co/m5YTR29/Indian-non-veg-diet-plan-for-weight-loss.jpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/dietas/{{dieta_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"dietas",
+						"{{dieta_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Editar una dieta",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"tipo\": \"ESTANDAR\",\r\n    \"descripcion\": \"Es aquel protocolo de alimentación que permite usar cualquiera ingrediente.\",\r\n    \"foto\": \"https://i.ibb.co/m5YTR29/Indian-non-veg-diet-plan-for-weight-loss.jpg\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/dietas/{{dieta_id_1}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"dietas",
+								"{{dieta_id_1}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"id\": 1,\r\n    \"tipo\": \"ESTANDAR\",\r\n    \"descripcion\": \"Es aquel protocolo de alimentación que permite usar cualquiera ingrediente.\",\r\n    \"foto\": \"https://i.ibb.co/m5YTR29/Indian-non-veg-diet-plan-for-weight-loss.jpg\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Editar una dieta que no existe",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"tipo\": \"ESTANDAR\",\r\n    \"descripcion\": \"Es aquel protocolo de alimentación que permite usar cualquiera ingrediente.\",\r\n    \"foto\": \"https://i.ibb.co/m5YTR29/Indian-non-veg-diet-plan-for-weight-loss.jpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/dietas/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"dietas",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Editar una dieta que no existe",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"tipo\": \"ESTANDAR\",\r\n    \"descripcion\": \"Es aquel protocolo de alimentación que permite usar cualquiera ingrediente.\",\r\n    \"foto\": \"https://i.ibb.co/m5YTR29/Indian-non-veg-diet-plan-for-weight-loss.jpg\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/dietas/0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"dietas",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:04:10\",\r\n        \"message\": \"The dieta with the given id was not found\"\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Borrar una dieta",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/dietas/{{dieta_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"dietas",
+						"{{dieta_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar una dieta",
+					"originalRequest": {
+						"method": "GET",
+						"header": []
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar una dieta que no existe",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/dietas/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"dietas",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar una dieta que no existe",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/dietas/0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"dietas",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:05:19\",\r\n        \"message\": \"The dieta with the given id was not found\"\r\n    }\r\n}"
+				}
+			]
+		}
+	]
+}
