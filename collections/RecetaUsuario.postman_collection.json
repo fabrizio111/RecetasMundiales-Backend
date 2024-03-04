@@ -1,0 +1,505 @@
+{
+	"info": {
+		"_postman_id": "2eb8d31b-7788-453d-8d26-22990baa1fa2",
+		"name": "RecetaUsuario",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "33335560"
+	},
+	"item": [
+		{
+			"name": "Agregar una receta a un usuario",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/usuarios/1/recetas/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"usuarios",
+						"1",
+						"recetas",
+						"1"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Agregar una receta a un usuario",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"nombre\": \"Helado de chocolate\",\r\n    \"descripcion\": \"de gran sabor\",\r\n    \"procesoPreparacion\": \"\",\r\n    \"urlVideo\": \"\",\r\n    \"calificacionPromedio\": \"\",\r\n    \"usuario\": \r\n        {\r\n    \"login\": \"usuario@prueba.com\",\r\n    \"urlFotoPerfil\": \"https://www.shutterstock.com/image-photo/handsome-hispanic-millennial-man-sit-on-2174725871\",\r\n    \"bio\": \"\",\r\n    \"nacionalidad\": \"Colombia\"\r\n    },\r\n    \"comentarios\": [],\r\n    \"culturas\": [],\r\n    \"ingredientes\": [],\r\n    \"fotos\": [],\r\n    \"dieta\": {}\r\n    \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/usuarios/1/recetas/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"usuarios",
+								"1",
+								"recetas",
+								"1"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"id\": 1,\r\n    \"nombre\": \"Helado de chocolate\",\r\n    \"descripcion\": \"de gran sabor\",\r\n    \"procesoPreparacion\": \"\",\r\n    \"urlVideo\": \"\",\r\n    \"calificacionPromedio\": \"\",\r\n    \"usuario\": \r\n        {\r\n    \"login\": \"usuario@prueba.com\",\r\n    \"urlFotoPerfil\": \"https://www.shutterstock.com/image-photo/handsome-hispanic-millennial-man-sit-on-2174725871\",\r\n    \"bio\": \"\",\r\n    \"nacionalidad\": \"Colombia\"\r\n    },\r\n    \"comentarios\": [],\r\n    \"culturas\": [],\r\n    \"ingredientes\": [],\r\n    \"fotos\": [],\r\n    \"dieta\": {}\r\n    \r\n}"
+				}
+			]
+		},
+		{
+			"name": "Agregar una receta que no existe a un usuario",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/usuarios/1/recetas/0",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"usuarios",
+						"1",
+						"recetas",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Agregar una receta que no existe a un usuario",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:15:29\",\r\n        \"message\": \"The recipe with the given id was not found\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/usuarios/1/recetas/0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"usuarios",
+								"1",
+								"recetas",
+								"0"
+							]
+						}
+					},
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:15:29\",\r\n        \"message\": \"The recipe with the given id was not found\"\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Obtener un usuario de una receta",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/receta/1/usuarios",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"receta",
+						"1",
+						"usuarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener un usuario de una receta",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"login\": \"usuario@prueba.com\",\r\n    \"urlFotoPerfil\": \"https://www.shutterstock.com/image-photo/handsome-hispanic-millennial-man-sit-on-2174725871\",\r\n    \"bio\": \"\",\r\n    \"nacionalidad\": \"Colombia\",\r\n    \"recetas\": [\r\n                    {\r\n                \"id\": 1,\r\n                \"nombre\": \"Helado de chocolate\",\r\n                \"descripcion\": \"de gran sabor\",\r\n                \"procesoPreparacion\": \"\",\r\n                \"urlVideo\": \"\",\r\n                \"calificacionPromedio\": \"\",\r\n                \"usuario\": \r\n                    {\r\n                \"login\": \"usuario@prueba.com\",\r\n                \"urlFotoPerfil\": \"https://www.shutterstock.com/image-photo/handsome-hispanic-millennial-man-sit-on-2174725871\",\r\n                \"bio\": \"\",\r\n                \"nacionalidad\": \"Colombia\"\r\n                },\r\n                \"comentarios\": [],\r\n                \"culturas\": [],\r\n                \"ingredientes\": [],\r\n                \"fotos\": [],\r\n                \"dieta\": {}\r\n                \r\n            }\r\n    ],\r\n    \"comentarios\": []\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/receta/1/usuarios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"receta",
+								"1",
+								"usuarios"
+							]
+						}
+					},
+					"status": "Ok",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"id\": 1,\r\n    \"login\": \"usuario@prueba.com\",\r\n    \"urlFotoPerfil\": \"https://www.shutterstock.com/image-photo/handsome-hispanic-millennial-man-sit-on-2174725871\",\r\n    \"bio\": \"\",\r\n    \"nacionalidad\": \"Colombia\",\r\n    \"recetas\": [\r\n                    {\r\n                \"id\": 1,\r\n                \"nombre\": \"Helado de chocolate\",\r\n                \"descripcion\": \"de gran sabor\",\r\n                \"procesoPreparacion\": \"\",\r\n                \"urlVideo\": \"\",\r\n                \"calificacionPromedio\": \"\",\r\n                \"usuario\": \r\n                    {\r\n                \"login\": \"usuario@prueba.com\",\r\n                \"urlFotoPerfil\": \"https://www.shutterstock.com/image-photo/handsome-hispanic-millennial-man-sit-on-2174725871\",\r\n                \"bio\": \"\",\r\n                \"nacionalidad\": \"Colombia\"\r\n                },\r\n                \"comentarios\": [],\r\n                \"culturas\": [],\r\n                \"ingredientes\": [],\r\n                \"fotos\": [],\r\n                \"dieta\": {}\r\n                \r\n            }\r\n    ],\r\n    \"comentarios\": []\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Asociar recetas a un usuario",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n    {\r\n    \"id\": 1,\r\n    \"nombre\": \"Helado de chocolate\",\r\n    \"descripcion\": \"de gran sabor\",\r\n    \"procesoPreparacion\": \"\",\r\n    \"urlVideo\": \"\",\r\n    \"calificacionPromedio\": \"\"\r\n    },\r\n    {\r\n    \"id\": 2,\r\n    \"nombre\": \"Arroz con coco\",\r\n    \"descripcion\": \"de gran sabor\",\r\n    \"procesoPreparacion\": \"\",\r\n    \"urlVideo\": \"\",\r\n    \"calificacionPromedio\": \"\"\r\n    }\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/usuarios/1/recetas",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"usuarios",
+						"1",
+						"recetas"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Asociar recetas a un usuario",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\r\n    {\r\n    \"id\": 1,\r\n    \"nombre\": \"Helado de chocolate\",\r\n    \"descripcion\": \"de gran sabor\",\r\n    \"procesoPreparacion\": \"\",\r\n    \"urlVideo\": \"\",\r\n    \"calificacionPromedio\": \"\",\r\n    \"usuario\": {},\r\n    \"comentarios\": [],\r\n    \"culturas\": [],\r\n    \"ingredientes\": [],\r\n    \"fotos\": [],\r\n    \"dieta\": {}\r\n    },\r\n    {\r\n    \"id\": 2,\r\n    \"nombre\": \"Arroz con coco\",\r\n    \"descripcion\": \"de gran sabor\",\r\n    \"procesoPreparacion\": \"\",\r\n    \"urlVideo\": \"\",\r\n    \"calificacionPromedio\": \"\",\r\n    \"usuario\": {},\r\n    \"comentarios\": [],\r\n    \"culturas\": [],\r\n    \"ingredientes\": [],\r\n    \"fotos\": [],\r\n    \"dieta\": {}\r\n    }\r\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/usuarios/1/recetas",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"usuarios",
+								"1",
+								"recetas"
+							]
+						}
+					},
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Asociar recetas que no existen a un usuario",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n    {\"id\": 0,\r\n    \"nombre\": \"Helado de chocolate\",\r\n    \"descripcion\": \"de gran sabor\",\r\n    \"procesoPreparacion\": \"\",\r\n    \"urlVideo\": \"\",\r\n    \"calificacionPromedio\": \"\"\r\n    }\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/usuarios/1/recetas",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"usuarios",
+						"1",
+						"recetas"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Asociar recetas que no existen a un usuario",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:25:21\",\r\n        \"message\": \"The recipe with the given id was not found\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/usuarios/1/recetas",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"usuarios",
+								"1",
+								"recetas"
+							]
+						}
+					},
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar una receta de un usuario",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/usuarios/1/recetas/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"usuarios",
+						"1",
+						"recetas",
+						"1"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar una receta de un usuario",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/usuarios/1/recetas/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"usuarios",
+								"1",
+								"recetas",
+								"1"
+							]
+						}
+					},
+					"status": "204",
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar una receta a un usuario que no existe",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/usuarios/0/recetas/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"usuarios",
+						"0",
+						"recetas",
+						"1"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar una receta a un usuario que no existe",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8080/api/usuarios/0/recetas/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"usuarios",
+								"0",
+								"recetas",
+								"1"
+							]
+						}
+					},
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar una receta que no existe de un usuario",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/usuarios/1/recetas/0",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"usuarios",
+						"1",
+						"recetas",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar una receta que no existe de un usuario",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/usuarios/1/recetas/0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"usuarios",
+								"1",
+								"recetas",
+								"0"
+							]
+						}
+					},
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		}
+	]
+}
