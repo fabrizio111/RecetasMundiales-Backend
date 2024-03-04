@@ -1,0 +1,615 @@
+{
+	"info": {
+		"_postman_id": "0eca9907-7a64-4e70-b140-9bc7b72737de",
+		"name": "RecetaIngrediente",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32581827"
+	},
+	"item": [
+		{
+			"name": "Agregar un ingrediente a una receta",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes/{{ingrediente_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"ingredientes",
+						"{{ingrediente_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Agregar un ingrediente a una receta",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes/{{ingrediente_id_1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"ingredientes",
+								"{{ingrediente_id_1}}"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\r\n    \"id\": 1,\r\n    \"nombre\": \"pollo\",\r\n    \"urlFoto\": \"https://avinews.com/wp-content/uploads/2023/07/EEUU-precio-pollo-de-engorde.png\",\r\n    \"recetas\":[]\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Agregar un ingrediente que no existe a una receta",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"ingredientes",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Agregar un ingrediente que no existe a una receta",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes/0",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"ingredientes",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"apierror\": {\n        \"status\": \"NOT_FOUND\",\n        \"timestamp\": \"21-02-2023 10:15:29\",\n        \"message\": \"The ingrediente with the given id was not found\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Obtener un ingrediente de una receta",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes/{{ingrediente_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"ingredientes",
+						"{{ingrediente_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener un ingrediente de una receta",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes/{{ingrediente_id_1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"ingredientes",
+								"{{ingrediente_id_1}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n    \"nombre\": \"pollo\",\n    \"urlFoto\": \"https://avinews.com/wp-content/uploads/2023/07/EEUU-precio-pollo-de-engorde.png\",\n    \"recetas\": []\n}"
+				}
+			]
+		},
+		{
+			"name": "Obtener un ingrediente que no existe de una receta",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"ingredientes",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener un ingrediente que no existe de una receta",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes/0",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"ingredientes",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"apierror\": {\n        \"status\": \"NOT_FOUND\",\n        \"timestamp\": \"21-02-2023 10:17:39\",\n        \"message\": \"The ingrediente with the given id was not found\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Obtener un ingrediente que no está asociado a una receta",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes/{{ingrediente_id_2}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"ingredientes",
+						"{{ingrediente_id_2}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener un ingrediente que no está asociado a una receta",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes/{{ingrediente_id_2}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"ingredientes",
+								"{{ingrediente_id_2}}"
+							]
+						}
+					},
+					"status": "Precondition Failed",
+					"code": 412,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"apierror\": {\n        \"status\": \"PRECONDITION_FAILED\",\n        \"timestamp\": \"21-02-2023 10:19:03\",\n        \"message\": \"The ingrediente is not associated to the receta\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Obtener los ingredientes de una receta",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{author_id}}/ingredientes",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{author_id}}",
+						"ingredientes"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener los ingredientes de una receta",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{author_id}}/ingredientes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{author_id}}",
+								"ingredientes"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n    \"id\": 1,\n    \"nombre\": \"pollo\",\n    \"urlFoto\": \"https://avinews.com/wp-content/uploads/2023/07/EEUU-precio-pollo-de-engorde.png\",\n    \"recetas\": []\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "Asociar ingredientes a una receta",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n    {\r\n    \"nombre\": \"pollo\",\r\n    \"urlFoto\": \"https://avinews.com/wp-content/uploads/2023/07/EEUU-precio-pollo-de-engorde.png\"\r\n    },\r\n    {\r\n    \"nombre\": \"harina\",\r\n    \"urlFoto\": \"https://imag.bonviveur.com/harina-para-pan.jpg\"\r\n    }\r\n\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"ingredientes"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Asociar ingredientes a una receta",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"ingredientes"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "[\r\n    {\r\n    \"id\": 1,\r\n    \"nombre\": \"pollo\",\r\n    \"urlFoto\": \"https://avinews.com/wp-content/uploads/2023/07/EEUU-precio-pollo-de-engorde.png\",\r\n    \"recetas\": []\r\n    },\r\n    {\r\n    \"id\": 2,\r\n    \"nombre\": \"harina\",\r\n    \"urlFoto\": \"https://imag.bonviveur.com/harina-para-pan.jpg\",\r\n    \"recetas\": []\r\n    }\r\n]"
+				}
+			]
+		},
+		{
+			"name": "Asociar ingredientes que no existen a receta",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n    {\r\n    \"id\": 0,\r\n    \"nombre\": \"pollo\",\r\n    \"urlFoto\": \"https://avinews.com/wp-content/uploads/2023/07/EEUU-precio-pollo-de-engorde.png\"\r\n    },\r\n    {\r\n    \"id\": 0,\r\n    \"nombre\": \"harina\",\r\n    \"urlFoto\": \"https://imag.bonviveur.com/harina-para-pan.jpg\"\r\n    }\r\n\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"ingredientes"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Asociar ingredientes que no existen a receta",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\r\n    {\r\n    \"id\": 0,\r\n    \"nombre\": \"pollo\",\r\n    \"urlFoto\": \"https://avinews.com/wp-content/uploads/2023/07/EEUU-precio-pollo-de-engorde.png\"\r\n    },\r\n    {\r\n    \"id\": 0,\r\n    \"nombre\": \"harina\",\r\n    \"urlFoto\": \"https://imag.bonviveur.com/harina-para-pan.jpg\"\r\n    }\r\n\r\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"ingredientes"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"apierror\": {\n        \"status\": \"NOT_FOUND\",\n        \"timestamp\": \"21-02-2023 10:25:21\",\n        \"message\": \"The ingredientes with the given id was not found\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Borrar un ingrediente de una receta",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes{{ingrediente_id_2}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"ingredientes{{ingrediente_id_2}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un ingrediente de una receta",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes{{ingrediente_id_2}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"ingredientes{{ingrediente_id_2}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar un ingrediente de una receta que no existe",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/recetas/0/ingredientes/{{ingrediente_id_2}}.",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"0",
+						"ingredientes",
+						"{{ingrediente_id_2}}."
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un ingrediente de una receta que no existe",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/0/ingredientes/{{ingrediente_id_2}}.",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"0",
+								"ingredientes",
+								"{{ingrediente_id_2}}."
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"apierror\": {\n        \"status\": \"NOT_FOUND\",\n        \"timestamp\": \"21-02-2023 10:25:21\",\n        \"message\": \"The receta with the given id was not found\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Borrar un ingrediente que no existe de una receta",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"ingredientes",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un ingrediente que no existe de una receta",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/ingredientes/0",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"ingredientes",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"apierror\": {\n        \"status\": \"NOT_FOUND\",\n        \"timestamp\": \"21-02-2023 10:25:21\",\n        \"message\": \"The ingrediente with the given id was not found\"\n    }\n}"
+				}
+			]
+		}
+	]
+}
