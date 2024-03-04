@@ -41,7 +41,7 @@ public class PaisService {
 
     @Transactional
     public List<PaisEntity> getPaises() {
-        log.info("Inicia proceso de consultar todos los libros");
+        log.info("Inicia proceso de consultar todos los paises");
         return PaisRepository.findAll();
     }
 
