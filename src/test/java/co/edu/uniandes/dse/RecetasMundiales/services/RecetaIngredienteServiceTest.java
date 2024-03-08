@@ -52,20 +52,20 @@ public class RecetaIngredienteServiceTest {
     }
 
     private void insertData() {
-        for (int i = 0; i < 3; i++) {
-            IngredienteEntity ingrediente = factory.manufacturePojo(IngredienteEntity.class);
-            entityManager.persist(ingrediente);
-            ingredientesList.add(ingrediente);
-        }
+
         for (int i = 0; i < 3; i++) {
             RecetaEntity entity = factory.manufacturePojo(RecetaEntity.class);
             entityManager.persist(entity);
             recetasList.add(entity);
-            if (i == 0) {
-                ingredientesList.get(i).setRecetas(recetasList);
-                entity.getIngredientes().add(ingredientesList.get(i));
-            }
         }
+
+        for (int i = 0; i < 3; i++) {
+            IngredienteEntity ingrediente = factory.manufacturePojo(IngredienteEntity.class);
+            entityManager.persist(ingrediente);
+            ingrediente.getRecetas().add(recetasList.get(i));
+            ingredientesList.add(ingrediente);
+        }
+
     }
 
     @Test
@@ -99,5 +99,23 @@ public class RecetaIngredienteServiceTest {
             IngredienteEntity ingredienteEntity = ingredientesList.get(0);
             recetaIngredienteService.getIngrediente(0L, ingredienteEntity.getId());
         });
+    }
+
+    @Test
+    void testAddIngrediente() throws EntityNotFoundException, IllegalOperationException {
+        RecetaEntity newReceta = factory.manufacturePojo(RecetaEntity.class);
+        entityManager.persist(newReceta);
+
+        IngredienteEntity ingrediente = factory.manufacturePojo(IngredienteEntity.class);
+        entityManager.persist(ingrediente);
+
+        recetaIngredienteService.addIngrediente(newReceta.getId(), ingrediente.getId());
+
+        IngredienteEntity lastIngrediente = recetaIngredienteService.getIngrediente(newReceta.getId(),
+                ingrediente.getId());
+        assertEquals(ingrediente.getId(), lastIngrediente.getId());
+        assertEquals(ingrediente.getNombre(), lastIngrediente.getNombre());
+        assertEquals(ingrediente.getRecetas(), lastIngrediente.getRecetas());
+        assertEquals(ingrediente.getUrlFoto(), lastIngrediente.getUrlFoto());
     }
 }
