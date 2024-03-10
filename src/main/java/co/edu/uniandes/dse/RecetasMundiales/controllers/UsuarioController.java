@@ -26,7 +26,6 @@ import co.edu.uniandes.dse.RecetasMundiales.services.UsuarioService;
 /**
  * Clase que implementa el recurso "usuario".
  *
- * @author ISIS2603
  */
 @RestController
 @RequestMapping("/usuarios")
@@ -57,7 +56,7 @@ public class UsuarioController {
 	 *
 	 * @param id Identificador del usuario que se esta buscando. Este debe ser una
 	 *           cadena de dígitos.
-	 * @return JSON {@link AuthorDetailDTO} - El usuario buscado
+	 * @return JSON {@link UsuarioDetailDTO} - El usuario buscado
 	 */
 	@GetMapping(value = "/{id}")
 	@ResponseStatus(code = HttpStatus.OK)

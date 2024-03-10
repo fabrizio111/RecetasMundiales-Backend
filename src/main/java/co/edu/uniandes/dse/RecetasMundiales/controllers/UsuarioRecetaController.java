@@ -22,7 +22,6 @@ import co.edu.uniandes.dse.RecetasMundiales.services.UsuarioRecetaService;
 /**
  * Clase que implementa el recurso "usuarios/{id}/recetas".
  *
- * @author ISIS2603
  */
 @RestController
 @RequestMapping("/usuarios")
@@ -52,11 +51,11 @@ public class UsuarioRecetaController {
 	/**
 	 * Busca y devuelve todos las recetas que existen en un usuario.
 	 *
-	 * @param authorsId El ID del usuario del cual se buscan las recetas
-	 * @return JSONArray {@link BookDetailDTO} - Las recetas encontradas en el usuario.
+	 * @param usuarioId El ID del usuario del cual se buscan las recetas
+	 * @return JSONArray {@link RecetaDetailDTO} - Las recetas encontradas en el usuario.
 	 *         Si no hay ninguno retorna una lista vacía.
 	 */
-	@GetMapping(value = "/{authorId}/books")
+	@GetMapping(value = "/{usuarioId}/recetas")
 	@ResponseStatus(code = HttpStatus.OK)
 	public List<RecetaDetailDTO> getRecetas(@PathVariable("usuarioId") Long usuarioId) throws EntityNotFoundException {
 		List<RecetaEntity> recetaEntity = usuarioRecetaService.getRecetas(usuarioId);

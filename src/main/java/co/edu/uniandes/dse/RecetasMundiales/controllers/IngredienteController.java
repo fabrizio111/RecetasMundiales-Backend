@@ -23,11 +23,6 @@ import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
 import co.edu.uniandes.dse.RecetasMundiales.services.IngredienteService;
 
-/**
- * Clase que implementa el recurso "ingrediente".
- *
- * @author ISIS2603
- */
 @RestController
 @RequestMapping("/usarios")
 public class IngredienteController {
@@ -57,7 +52,7 @@ public class IngredienteController {
 	 *
 	 * @param id Identificador del ingrediente que se esta buscando. Este debe ser una
 	 *           cadena de dígitos.
-	 * @return JSON {@link AuthorDetailDTO} - El ingrediente buscado
+	 * @return JSON {@link IngredienteDetailDTO} - El ingrediente buscado
 	 */
 	@GetMapping(value = "/{id}")
 	@ResponseStatus(code = HttpStatus.OK)

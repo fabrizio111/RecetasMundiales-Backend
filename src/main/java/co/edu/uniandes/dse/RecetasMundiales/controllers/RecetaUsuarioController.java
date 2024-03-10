@@ -28,7 +28,6 @@ import co.edu.uniandes.dse.RecetasMundiales.services.RecetaUsuarioService;
 /**
  * Clase que implementa el recurso "recetas/{id}/usuario".
  *
- * @author ISIS2603
  */
 @RestController
 @RequestMapping("/recetas")
@@ -96,10 +95,10 @@ public class RecetaUsuarioController {
      */
     @PutMapping(value = "/{recetaId}/usuario")
     @ResponseStatus(code = HttpStatus.OK)
-    public UsuarioEntity replaceUsuario(@PathVariable("recetaId") Long recetaId, @RequestBody UsuarioDTO usuarioDTO)
+    public UsuarioDTO replaceUsuario(@PathVariable("recetaId") Long recetaId, @RequestBody UsuarioDTO usuarioDTO)
             throws EntityNotFoundException, IllegalOperationException {
         UsuarioEntity usuarioEntity = recetaUsuarioService.replaceUsuarios(recetaId, usuarioDTO.getId());
-        return usuarioEntity;
+        return modelMapper.map(usuarioEntity, UsuarioDTO.class);
     }
 
 
