@@ -2,12 +2,11 @@ package co.edu.uniandes.dse.RecetasMundiales.dto;
 
 import java.util.Date;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
 
-@Getter
-@Setter
+@Data
 public class ComentarioDTO {
+    private Long id;
     private String contenido;
     private Date fechaPublicacion;
     private Integer calificacion;
