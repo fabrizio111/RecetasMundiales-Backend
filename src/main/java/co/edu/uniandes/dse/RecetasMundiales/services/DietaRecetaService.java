@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import co.edu.uniandes.dse.RecetasMundiales.entities.DietaEntity;
 import co.edu.uniandes.dse.RecetasMundiales.entities.RecetaEntity;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
+import co.edu.uniandes.dse.RecetasMundiales.exceptions.ErrorMessage;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
 import co.edu.uniandes.dse.RecetasMundiales.repositories.DietaRepository;
 import co.edu.uniandes.dse.RecetasMundiales.repositories.RecetaRepository;
@@ -26,20 +27,20 @@ public class DietaRecetaService {
     private RecetaRepository recetaRepository;
 
     /**
-	 * Retorna todas las recetas asociadas a una dieta
+	 * Retorna todas las recetas asociadas a una dieta.
 	 *
-	 * @param dietaId El ID de la dieta a buscar
-	 * @return La lista de recetas de la dieta
-	 * @throws EntityNotFoundException si la dieta no existe
+	 * @param dietaId El ID de la dieta a buscar.
+	 * @return La lista de recetas de la dieta.
+	 * @throws EntityNotFoundException Si la dieta no existe.
 	 */
 	@Transactional
 	public List<RecetaEntity> getRecetas(Long dietaId) throws EntityNotFoundException {
-		log.info("Inicia proceso de consultar las recetas asociadas a la dieta con id = {0}", dietaId);
+		log.info("Inicia el proceso de consultar las recetas asociadas a la dieta con id = {0}.", dietaId);
 		Optional<DietaEntity> dietaEntity = dietaRepository.findById(dietaId);
 		if(dietaEntity.isEmpty())
-			throw new EntityNotFoundException("La dieta con id = " + dietaId + " no existe");
+			throw new EntityNotFoundException(ErrorMessage.DIETA_NO_ENCONTRADA);
 
-        log.info("Termina proceso de consultar las recetas asociadas a la dieta con id = " + dietaId);
+        log.info("Termina el proceso de consultar las recetas asociadas a la dieta con id = {0}.", dietaId);
 		return dietaEntity.get().getRecetas();
 	}
 
@@ -54,20 +55,20 @@ public class DietaRecetaService {
 	 */
 	@Transactional
 	public RecetaEntity getReceta(Long dietaId, Long recetaId) throws EntityNotFoundException, IllegalOperationException {
-		log.info("Inicia proceso de consultar la receta con id = {0} de la dieta con id = " + dietaId, recetaId);
+		log.info("Inicia el proceso de consultar la receta con id = {0} de la dieta con id = {1}.", recetaId, dietaId);
 
 		Optional<DietaEntity> dietaEntity = dietaRepository.findById(dietaId);
 		if(dietaEntity.isEmpty())
-			throw new EntityNotFoundException("La dieta con id = " + dietaId + " no existe");
+			throw new EntityNotFoundException(ErrorMessage.DIETA_NO_ENCONTRADA);
 
 		Optional<RecetaEntity> recetaEntity = recetaRepository.findById(recetaId);
 		if(recetaEntity.isEmpty())
-			throw new EntityNotFoundException("La receta con id = " + recetaId + " no existe");
+			throw new EntityNotFoundException(ErrorMessage.RECETA_NO_ENCONTRADA);
 
 		if(!dietaEntity.get().getRecetas().contains(recetaEntity.get()))
-			throw new IllegalOperationException("La receta con id = " + recetaId + " no está asociada a la dieta con id = " + dietaId);
+			throw new IllegalOperationException("La receta no está asociada a la dieta.");
 
-        log.info("Termina proceso de consultar la receta con id = {0} de la dieta con id = " + dietaId, recetaId);
+        log.info("Termina el proceso de consultar la receta con id = {0} de la dieta con id = {1}.", recetaId, dietaId);
 		return recetaEntity.get();
 	}
 }
