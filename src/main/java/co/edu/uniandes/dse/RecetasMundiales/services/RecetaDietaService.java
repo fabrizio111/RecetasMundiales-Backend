@@ -25,7 +25,7 @@ public class RecetaDietaService {
     private DietaRepository dietaRepository;
 
     /**
-	 * Asocia una receta y una dieta.
+	 * Asocia una receta y una dieta. Si se llama a este método con una receta que ya tiene una dieta asociada, la dieta anterior se reemplaza por la nueva.
 	 *
 	 * @param recetaId Id de la receta.
 	 * @param dietaId Id de la dieta.
@@ -72,31 +72,6 @@ public class RecetaDietaService {
 		log.info("Termina el proceso de consultar la dieta de la receta con id = {0}.", recetaId);
 		return dietaEntity;
     }
-
-    /**
-	 * Remplazar la dieta de una receta.
-	 *
-	 * @param recetaId Id de la receta que se quiere actualizar.
-	 * @param dietaId Id de la nueva dieta para asociar a la receta.
-	 * @return La nueva dieta asociada.
-	 * @throws EntityNotFoundException Si la dieta no existe o la receta no existe.
-	 */
-
-	@Transactional
-	public DietaEntity replaceDieta(Long recetaId, Long dietaId) throws EntityNotFoundException {
-		log.info("Inicia el proceso de asociar la nueva dieta de id = {0} a la receta de id = {1}.", dietaId, recetaId);
-		Optional<DietaEntity> dietaEntity = dietaRepository.findById(dietaId);
-		if (dietaEntity.isEmpty())
-			throw new EntityNotFoundException(ErrorMessage.DIETA_NO_ENCONTRADA);
-
-		Optional<RecetaEntity> recetaEntity = recetaRepository.findById(recetaId);
-		if (recetaEntity.isEmpty())
-			throw new EntityNotFoundException(ErrorMessage.RECETA_NO_ENCONTRADA);
-
-		recetaEntity.get().setDieta(dietaEntity.get());
-		log.info("Termina el proceso de asociar la nueva dieta con id = {0} a la receta con id = {1}.", dietaId, recetaId);
-		return dietaEntity.get();
-	}
 
     /**
 	 * Desasociar la dieta de una receta.
