@@ -10,5 +10,7 @@ public class ComentarioDTO {
     private String contenido;
     private Date fechaPublicacion;
     private Integer calificacion;
+    private UsuarioDTO usuario;
+    private RecetaDTO receta;
     
 }
