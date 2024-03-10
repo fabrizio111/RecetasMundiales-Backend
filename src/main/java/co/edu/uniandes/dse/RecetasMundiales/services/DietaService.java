@@ -51,7 +51,7 @@ public class DietaService {
             throw new IllegalOperationException("La descripción de la dieta no es válida.");
 
         if (!validateStringAttribute(dietaEntity.getUrlFoto()))
-            throw new IllegalOperationException("El URL de la foto de la dieta no es válida.");
+            throw new IllegalOperationException("El URL de la foto de la dieta no es válido.");
 
         if (!dietaRepository.findByTipo(dietaEntity.getTipo()).isEmpty())
             throw new IllegalOperationException("Ya existe una dieta con el mismo tipo.");
