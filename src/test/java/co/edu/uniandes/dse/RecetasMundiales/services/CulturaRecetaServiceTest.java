@@ -26,7 +26,7 @@ import uk.co.jemos.podam.api.PodamFactoryImpl;
 @DataJpaTest
 @Transactional
 @Import(RecetaCulturaService.class)
-public class CulturaRecetaTest {
+public class CulturaRecetaServiceTest {
     @Autowired
     private TestEntityManager entityManager;
 
