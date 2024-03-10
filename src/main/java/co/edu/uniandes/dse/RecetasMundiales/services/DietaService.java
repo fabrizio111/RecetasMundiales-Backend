@@ -45,7 +45,7 @@ public class DietaService {
         log.info("Inicia el proceso de creación de la dieta.");
 
         if (dietaEntity.getTipo() == null)
-            throw new IllegalOperationException("Eñ tipo de dieta es nulo.");
+            throw new IllegalOperationException("El tipo de dieta es nulo.");
 
         if (!validateStringAttribute(dietaEntity.getDescripcion()))
             throw new IllegalOperationException("La descripción de la dieta no es válida.");
