@@ -121,8 +121,8 @@
 							]
 						}
 					},
-					"status": "Bad Request",
-					"code": 400,
+					"status": "Precondition Failed",
+					"code": 412,
 					"_postman_previewlanguage": "json",
 					"header": [
 						{
@@ -134,7 +134,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"apierror\": {\n        \"status\": \"BAD_REQUEST\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"El tipo de dieta es nulo.\"\n    }\n}"
+					"body": "{\n    \"apierror\": {\n        \"status\": \"PRECONDITION_FAILED\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"El tipo de dieta es nulo.\"\n    }\n}"
 				}
 			]
 		},
@@ -187,8 +187,8 @@
 							]
 						}
 					},
-					"status": "Bad Request",
-					"code": 400,
+					"status": "Precondition Failed",
+					"code": 412,
 					"_postman_previewlanguage": "json",
 					"header": [
 						{
@@ -200,7 +200,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"apierror\": {\n        \"status\": \"BAD_REQUEST\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"La descripción de la dieta no es válida.\"\n    }\n}"
+					"body": "{\n    \"apierror\": {\n        \"status\": \"PRECONDITION_FAILED\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"La descripción de la dieta no es válida.\"\n    }\n}"
 				}
 			]
 		},
@@ -253,8 +253,8 @@
 							]
 						}
 					},
-					"status": "Bad Request",
-					"code": 400,
+					"status": "Precondition Failed",
+					"code": 412,
 					"_postman_previewlanguage": "json",
 					"header": [
 						{
@@ -266,7 +266,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"apierror\": {\n        \"status\": \"BAD_REQUEST\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"La descripción de la dieta no es válida.\"\n    }\n}"
+					"body": "{\n    \"apierror\": {\n        \"status\": \"PRECONDITION_FAILED\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"La descripción de la dieta no es válida.\"\n    }\n}"
 				}
 			]
 		},
@@ -319,8 +319,8 @@
 							]
 						}
 					},
-					"status": "Bad Request",
-					"code": 400,
+					"status": "Precondition Failed",
+					"code": 412,
 					"_postman_previewlanguage": "json",
 					"header": [
 						{
@@ -332,7 +332,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"apierror\": {\n        \"status\": \"BAD_REQUEST\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"El URL de la foto de la dieta no es válido.\"\n    }\n}"
+					"body": "{\n    \"apierror\": {\n        \"status\": \"PRECONDITION_FAILED\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"El URL de la foto de la dieta no es válido.\"\n    }\n}"
 				}
 			]
 		},
@@ -385,8 +385,8 @@
 							]
 						}
 					},
-					"status": "Bad Request",
-					"code": 400,
+					"status": "Precondition Failed",
+					"code": 412,
 					"_postman_previewlanguage": "json",
 					"header": [
 						{
@@ -398,7 +398,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"apierror\": {\n        \"status\": \"BAD_REQUEST\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"El URL de la foto de la dieta no es válido.\"\n    }\n}"
+					"body": "{\n    \"apierror\": {\n        \"status\": \"PRECONDITION_FAILED\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"El URL de la foto de la dieta no es válido.\"\n    }\n}"
 				}
 			]
 		},
@@ -451,8 +451,8 @@
 							]
 						}
 					},
-					"status": "Conflict",
-					"code": 409,
+					"status": "Precondition Failed",
+					"code": 412,
 					"_postman_previewlanguage": "json",
 					"header": [
 						{
@@ -464,7 +464,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"apierror\": {\n        \"status\": \"CONFLICT\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"Ya existe una dieta con el mismo tipo.\"\n    }\n}"
+					"body": "{\n    \"apierror\": {\n        \"status\": \"PRECONDITION_FAILED\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"Ya existe una dieta con el mismo tipo.\"\n    }\n}"
 				}
 			]
 		},
@@ -803,8 +803,8 @@
 							]
 						}
 					},
-					"status": "Bad Request",
-					"code": 400,
+					"status": "Precondition Failed",
+					"code": 412,
 					"_postman_previewlanguage": "json",
 					"header": [
 						{
@@ -816,7 +816,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"apierror\": {\n        \"status\": \"BAD_REQUEST\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"El tipo de dieta es nulo.\"\n    }\n}"
+					"body": "{\n    \"apierror\": {\n        \"status\": \"PRECONDITION_FAILED\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"El tipo de dieta es nulo.\"\n    }\n}"
 				}
 			]
 		},
@@ -871,8 +871,8 @@
 							]
 						}
 					},
-					"status": "Bad Request",
-					"code": 400,
+					"status": "Precondition Failed",
+					"code": 412,
 					"_postman_previewlanguage": "json",
 					"header": [
 						{
@@ -884,7 +884,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"apierror\": {\n        \"status\": \"BAD_REQUEST\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"La descripción de la dieta no es válida.\"\n    }\n}"
+					"body": "{\n    \"apierror\": {\n        \"status\": \"PRECONDITION_FAILED\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"La descripción de la dieta no es válida.\"\n    }\n}"
 				}
 			]
 		},
@@ -939,8 +939,8 @@
 							]
 						}
 					},
-					"status": "Bad Request",
-					"code": 400,
+					"status": "Precondition Failed",
+					"code": 412,
 					"_postman_previewlanguage": "json",
 					"header": [
 						{
@@ -952,7 +952,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"apierror\": {\n        \"status\": \"BAD_REQUEST\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"La descripción de la dieta no es válida.\"\n    }\n}"
+					"body": "{\n    \"apierror\": {\n        \"status\": \"PRECONDITION_FAILED\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"La descripción de la dieta no es válida.\"\n    }\n}"
 				}
 			]
 		},
@@ -1007,8 +1007,8 @@
 							]
 						}
 					},
-					"status": "Bad Request",
-					"code": 400,
+					"status": "Precondition Failed",
+					"code": 412,
 					"_postman_previewlanguage": "json",
 					"header": [
 						{
@@ -1020,7 +1020,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\n    \"apierror\": {\n        \"status\": \"BAD_REQUEST\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"El URL de la foto de la dieta no es válido..\"\n    }\n}"
+					"body": "{\n    \"apierror\": {\n        \"status\": \"PRECONDITION_FAILED\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"El URL de la foto de la dieta no es válido..\"\n    }\n}"
 				}
 			]
 		},
@@ -1075,8 +1075,8 @@
 							]
 						}
 					},
-					"status": "Bad Request",
-					"code": 400,
+					"status": "Precondition Failed",
+					"code": 412,
 					"_postman_previewlanguage": "json",
 					"header": [
 						{
@@ -1088,7 +1088,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\r\n    \"apierror\": {\r\n        \"status\": \"BAD_REQUEST\",\r\n        \"timestamp\": \"21-02-2023 10:01:09\",\r\n        \"message\": \"El URL de la foto de la dieta no es válido.\"\r\n    }\r\n}"
+					"body": "{\r\n    \"apierror\": {\r\n        \"status\": \"PRECONDITION_FAILED\",\r\n        \"timestamp\": \"21-02-2023 10:01:09\",\r\n        \"message\": \"El URL de la foto de la dieta no es válido.\"\r\n    }\r\n}"
 				}
 			]
 		},
@@ -1217,8 +1217,8 @@
 							]
 						}
 					},
-					"status": "Conflict",
-					"code": 409,
+					"status": "Precondition Failed",
+					"code": 412,
 					"_postman_previewlanguage": "json",
 					"header": [
 						{
@@ -1230,7 +1230,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\r\n    \"apierror\": {\r\n        \"status\": \"CONFLICT\",\r\n        \"timestamp\": \"21-02-2023 10:01:09\",\r\n        \"message\": \"No se puede borrar la dieta porque tiene recetas asociadas.\"\r\n    }\r\n}"
+					"body": "{\r\n    \"apierror\": {\r\n        \"status\": \"PRECONDITION_FAILED\",\r\n        \"timestamp\": \"21-02-2023 10:01:09\",\r\n        \"message\": \"No se puede borrar la dieta porque tiene recetas asociadas.\"\r\n    }\r\n}"
 				}
 			]
 		}
