@@ -66,7 +66,7 @@ public class DietaRecetaService {
 			throw new EntityNotFoundException(ErrorMessage.RECETA_NO_ENCONTRADA);
 
 		if(!dietaEntity.get().getRecetas().contains(recetaEntity.get()))
-			throw new IllegalOperationException("La receta con id = " + recetaId + " no está asociada a la dieta con id = " + dietaId + ".");
+			throw new IllegalOperationException("La receta no está asociada a la dieta.");
 
         log.info("Termina el proceso de consultar la receta con id = {0} de la dieta con id = {1}.", recetaId, dietaId);
 		return recetaEntity.get();

@@ -37,7 +37,7 @@ public class DietaService {
 	 * @param dietaEntity La entidad de tipo dieta de la nueva dieta a persistir.
 	 * @return La entidad luego de persistirla.
 	 * @throws IllegalOperationException Si el tipo es nulo, la descripción es nula o vacía,
-	 *                                   el URL de la foto es nula o vacía
+	 *                                   el URL de la foto es nulo o vacío
      *                                   o ya existe una dieta con el mismo tipo.
 	 */
     @Transactional
@@ -96,7 +96,7 @@ public class DietaService {
 	 * @return La dieta con los cambios actualizados en la base de datos.
      * @throws EntityNotFoundException Si la dieta no existe.
      * @throws IllegalOperationException Si el tipo es nulo, la descripción es nula o vacía o
-     *                                  el URL de la foto es nula o vacía.
+     *                                  el URL de la foto es nulo o vacío.
 	 */
     @Transactional
     public DietaEntity updateDieta(Long dietaId, DietaEntity dieta)
@@ -137,7 +137,7 @@ public class DietaService {
         List<RecetaEntity> recetas = dietaEntity.get().getRecetas();
 
         if (!recetas.isEmpty())
-                throw new IllegalOperationException("No se puede borrar la dieta con id = " + dietaId + " porque tiene recetas asociadas.");
+                throw new IllegalOperationException("No se puede borrar la dieta porque tiene recetas asociadas.");
 
         dietaRepository.deleteById(dietaId);
         log.info("Termina el proceso de borrar la dieta con id = {0}.", dietaId);
