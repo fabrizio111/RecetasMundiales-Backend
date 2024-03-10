@@ -31,7 +31,7 @@ import uk.co.jemos.podam.api.PodamFactoryImpl;
 @Transactional
 @Import(FotoService.class)
 public class FotoServiceTest {
-    
+
     @Autowired
     private FotoService fotoService;
 
@@ -50,8 +50,8 @@ public class FotoServiceTest {
     }
 
     private void clearData() {
-        entityManager.getEntityManager().createQuery("delete from FotoEntity");
-        entityManager.getEntityManager().createQuery("delete from RecetaEntity");
+        entityManager.getEntityManager().createQuery("delete from FotoEntity").executeUpdate();
+        entityManager.getEntityManager().createQuery("delete from RecetaEntity").executeUpdate();
     }
 
     private void insertData() {
@@ -65,13 +65,14 @@ public class FotoServiceTest {
             fotoList.add(fotoEntity);
         }
 
+        recetaEntity.setFotos(fotoList);
     }
 
     @Test
     void testCreateFoto() throws EntityNotFoundException, IllegalOperationException {
         FotoEntity newEntity = factory.manufacturePojo(FotoEntity.class);
-        newEntity.setReceta(recetaEntity);
-        FotoEntity result = fotoService.createFoto(newEntity);
+
+        FotoEntity result = fotoService.createFoto(recetaEntity.getId(), newEntity);
         assertNotNull(result);
         FotoEntity entity = entityManager.find(FotoEntity.class, result.getId());
         assertEquals(newEntity.getId(), entity.getId());
@@ -81,27 +82,24 @@ public class FotoServiceTest {
 
     @Test
     void testCreateFotoWithInvalidReceta() {
-        assertThrows(IllegalOperationException.class, () -> {
+        assertThrows(EntityNotFoundException.class, () -> {
             FotoEntity newEntity = factory.manufacturePojo(FotoEntity.class);
-            RecetaEntity recetaEntity = new RecetaEntity();
-            recetaEntity.setId(0L);
-            newEntity.setReceta(recetaEntity);
-            fotoService.createFoto(newEntity);
+            fotoService.createFoto(0L, newEntity);
         });
     }
 
     @Test
     void testCreateFotoWithInvalidUrl() {
-        assertThrows(IllegalOperationException.class, ()-> {
+        assertThrows(IllegalOperationException.class, () -> {
             FotoEntity newEntity = factory.manufacturePojo(FotoEntity.class);
             newEntity.setUrl(null);
-            fotoService.createFoto(newEntity);
+            fotoService.createFoto(recetaEntity.getId(), newEntity);
         });
     }
 
     @Test
-    void testGetFotos() {
-        List<FotoEntity> list = fotoService.getFotos();
+    void testGetFotos() throws EntityNotFoundException {
+        List<FotoEntity> list = fotoService.getFotos(recetaEntity.getId());
         assertEquals(fotoList.size(), list.size());
         for (FotoEntity entity : list) {
             boolean found = false;
@@ -115,9 +113,16 @@ public class FotoServiceTest {
     }
 
     @Test
+    void testGetFotosInvalidReceta() {
+        assertThrows(EntityNotFoundException.class, () -> {
+            fotoService.getFotos(0L);
+        });
+    }
+
+    @Test
     void testGetFoto() throws EntityNotFoundException {
         FotoEntity entity = fotoList.get(0);
-        FotoEntity resultEntity = fotoService.getFoto(entity.getId());
+        FotoEntity resultEntity = fotoService.getFoto(recetaEntity.getId(), entity.getId());
         assertNotNull(resultEntity);
         assertEquals(entity.getId(), resultEntity.getId());
         assertEquals(entity.getReceta(), resultEntity.getReceta());
@@ -126,45 +131,78 @@ public class FotoServiceTest {
 
     @Test
     void testGetInvalidFoto() {
-        assertThrows(EntityNotFoundException.class, ()->{
-            fotoService.getFoto(0L);
+        assertThrows(EntityNotFoundException.class, () -> {
+            fotoService.getFoto(recetaEntity.getId(), 0L);
         });
     }
 
     @Test
-    void testUpdateFoto() throws EntityNotFoundException, IllegalOperationException {
+    void testGetFotoInvalidReceta() {
+        assertThrows(EntityNotFoundException.class, () -> {
+            FotoEntity entity = fotoList.get(0);
+            fotoService.getFoto(0L, entity.getId());
+        });
+    }
+
+    @Test
+    void testUpdateFoto() throws EntityNotFoundException {
         FotoEntity entity = fotoList.get(0);
         FotoEntity pojoEntity = factory.manufacturePojo(FotoEntity.class);
+
         pojoEntity.setId(entity.getId());
-        fotoService.updateFoto(entity.getId(), pojoEntity);
+
+        fotoService.updateFoto(recetaEntity.getId(), entity.getId(), pojoEntity);
 
         FotoEntity resp = entityManager.find(FotoEntity.class, entity.getId());
+
         assertEquals(pojoEntity.getId(), resp.getId());
         assertEquals(pojoEntity.getReceta(), resp.getReceta());
         assertEquals(pojoEntity.getUrl(), resp.getUrl());
     }
 
     @Test
-    void testUpdateFotoInvalid() {
-        assertThrows(EntityNotFoundException.class, ()->{
+    void testUpdateFotoInvalidReceta() throws EntityNotFoundException {
+        assertThrows(EntityNotFoundException.class, () -> {
+            FotoEntity entity = fotoList.get(0);
             FotoEntity pojoEntity = factory.manufacturePojo(FotoEntity.class);
-            pojoEntity.setId(0L);
-            fotoService.updateFoto(0L, pojoEntity);
+            pojoEntity.setId(entity.getId());
+            fotoService.updateFoto(0L, entity.getId(), pojoEntity);
+        });
+    }
+
+    @Test
+    void testUpdateFotoInvalid() {
+        assertThrows(EntityNotFoundException.class, () -> {
+            FotoEntity pojoEntity = factory.manufacturePojo(FotoEntity.class);
+            fotoService.updateFoto(recetaEntity.getId(), 0L, pojoEntity);
         });
     }
 
     @Test
     void testDeleteFoto() throws EntityNotFoundException, IllegalOperationException {
-        FotoEntity entity = fotoList.get(1);
-        fotoService.deleteFoto(entity.getId());
+        FotoEntity entity = fotoList.get(0);
+        fotoService.deleteFoto(recetaEntity.getId(), entity.getId());
         FotoEntity deleted = entityManager.find(FotoEntity.class, entity.getId());
         assertNull(deleted);
     }
 
     @Test
-    void testDeleteInvalidReceta() {
-        assertThrows(EntityNotFoundException.class, ()->{
-            fotoService.deleteFoto(0L);
+    void testDeleteFotoInvalidReceta() {
+        assertThrows(EntityNotFoundException.class, () -> {
+            FotoEntity entity = fotoList.get(0);
+            fotoService.deleteFoto(0l, entity.getId());
+        });
+    }
+
+    @Test
+    void testDeleteFotoWithNoAssociatedReceta() {
+        assertThrows(EntityNotFoundException.class, () -> {
+
+            RecetaEntity newReceta = factory.manufacturePojo(RecetaEntity.class);
+            entityManager.persist(newReceta);
+
+            FotoEntity entity = fotoList.get(0);
+            fotoService.deleteFoto(newReceta.getId(), entity.getId());
         });
     }
 }

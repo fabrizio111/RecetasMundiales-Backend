@@ -6,10 +6,10 @@ import java.util.List;
 import lombok.Data;
 
 @Data
-public class RecetaDetailDTO extends RecetaDTO{
+public class RecetaDetailDTO extends RecetaDTO {
 
-    private List<ComentarioDTO> comentarios = new ArrayList<>();
     private List<IngredienteDTO> ingredientes = new ArrayList<>();
     private List<FotoDTO> fotos = new ArrayList<>();
-    
+    private List<ComentarioDTO> comentarios = new ArrayList<>();
+    private List<CulturaDTO> culturas = new ArrayList<>();
 }
