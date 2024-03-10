@@ -39,6 +39,10 @@ public class ComentarioServiceTest {
     private PodamFactory factory = new PodamFactoryImpl();
 
     private List<ComentarioEntity> comentarioList = new ArrayList<>();
+    private List<ComentarioEntity> comentarioRecipeList = new ArrayList<>();
+    private List<ComentarioEntity> comentarioUserList = new ArrayList<>();
+    private RecetaEntity recetaEntity;
+    private UsuarioEntity usuarioEntity;
 
     @BeforeEach
     void setUp(){
@@ -47,15 +51,28 @@ public class ComentarioServiceTest {
     }
 
     private void clearData(){
-        entityManager.getEntityManager().createQuery("delete from ComentarioEntity");
+        entityManager.getEntityManager().createQuery("delete from ComentarioEntity").executeUpdate();
+        entityManager.getEntityManager().createQuery("delete from RecetaEntity").executeUpdate();
+        entityManager.getEntityManager().createQuery("delete from UsuarioEntity").executeUpdate();
     }
 
     private void insertData(){
-        for (int i = 0; i < 3; i++) {
-            ComentarioEntity comentario = factory.manufacturePojo(ComentarioEntity.class);
-            entityManager.persist(comentario);
-            comentarioList.add(comentario);
-        }
+        recetaEntity = factory.manufacturePojo(RecetaEntity.class);
+		entityManager.persist(recetaEntity);
+
+        usuarioEntity = factory.manufacturePojo(UsuarioEntity.class);
+		entityManager.persist(usuarioEntity);
+		
+		for (int i = 0; i < 3; i++) {
+			ComentarioEntity entity = factory.manufacturePojo(ComentarioEntity.class);
+			entity.setReceta(recetaEntity);
+            entity.setUsuario(usuarioEntity);
+			entityManager.persist(entity);
+			comentarioList.add(entity);
+		}
+		
+		recetaEntity.setComentarios(comentarioRecipeList);
+        usuarioEntity.setComentarios(comentarioUserList);
     }
 
     @Test
@@ -107,20 +124,62 @@ public class ComentarioServiceTest {
     });
 }
 
-    /**@Test
-    void testGetComentarios(){
-        List<ComentarioEntity> list = comentarioService.getComentarios();
-        assertEquals(comentarioList.size(), list.size());
-        for (ComentarioEntity entity : list) {
-            boolean found = false;
-            for (ComentarioEntity storedEntity : comentarioList) {
-                if (entity.getId().equals(storedEntity.getId())) {
-                    found = true;
-                }
-            }
-            assertTrue(found);
-        }
-    }*/
+    /**
+	 * Prueba para consultar la lista de Comentarios de una receta.
+	 */
+	@Test
+	void testGetReviewsofRecipe() throws EntityNotFoundException {
+		List<ComentarioEntity> list = comentarioService.getComentariosOfReceta(recetaEntity.getId());
+		assertEquals(comentarioRecipeList.size(), list.size());
+		for (ComentarioEntity entity : list) {
+			boolean found = false;
+			for (ComentarioEntity storedEntity : comentarioRecipeList) {
+				if (entity.getId().equals(storedEntity.getId())) {
+					found = true;
+				}
+			}
+			assertTrue(found);
+		}
+	}
+
+	/**
+	 * Prueba para consultar la lista de Comentarios de una Receta que no existe.
+	 */
+	@Test
+	void testGetComentariosInvalidRecipe() {
+		assertThrows(EntityNotFoundException.class, () -> {
+			comentarioService.getComentariosOfReceta(0L);
+		});
+	}
+
+
+    /**
+	 * Prueba para consultar la lista de Comentarios de un usuario.
+	 */
+	@Test
+	void testGetReviewsofUser() throws EntityNotFoundException {
+		List<ComentarioEntity> list = comentarioService.getComentariosOfUser(usuarioEntity.getId());
+		assertEquals(comentarioUserList.size(), list.size());
+		for (ComentarioEntity entity : list) {
+			boolean found = false;
+			for (ComentarioEntity storedEntity : comentarioUserList) {
+				if (entity.getId().equals(storedEntity.getId())) {
+					found = true;
+				}
+			}
+			assertTrue(found);
+		}
+	}
+
+	/**
+	 * Prueba para consultar la lista de Comentarios de un Usuario que no existe.
+	 */
+	@Test
+	void testGetComentariosInvalidUser() {
+		assertThrows(EntityNotFoundException.class, () -> {
+			comentarioService.getComentariosOfUser(0L);
+		});
+	}
 
     @Test
     void testGetComentario() throws EntityNotFoundException{
@@ -139,43 +198,70 @@ public class ComentarioServiceTest {
         });
     }
     
-    
-    /**@Test
-    void testUpdateComentario() throws EntityNotFoundException, IllegalOperationException{
-        ComentarioEntity entity = comentarioList.get(0);
-        ComentarioEntity pojoEntity = factory.manufacturePojo(ComentarioEntity.class);
-        
-        RecetaEntity recetaentity = factory.manufacturePojo(RecetaEntity.class);
-        entityManager.persist(recetaentity);
-        UsuarioEntity usuarioEntity = factory.manufacturePojo(UsuarioEntity.class);
-        entityManager.persist(usuarioEntity);
-        pojoEntity.setUsuario(usuarioEntity);
-        pojoEntity.setCalificacion(4);
-        pojoEntity.setReceta(recetaentity);
-        entity.setUsuario(usuarioEntity);
-        entity.setCalificacion(4);
-        entity.setReceta(recetaentity);
-        entityManager.persist(pojoEntity);
 
-        comentarioService.updateComentario(pojoEntity.getId(), entity);
+    /**
+	 * Prueba para actualizar un Comentario.
+     * @throws IllegalOperationException 
+	 */
+	@Test
+	void testUpdateComentario() throws EntityNotFoundException, IllegalOperationException {
+		ComentarioEntity entity = comentarioList.get(0);
+		ComentarioEntity pojoEntity = factory.manufacturePojo(ComentarioEntity.class);
 
-        ComentarioEntity resp = entityManager.find(ComentarioEntity.class, entity.getId());
+		pojoEntity.setId(entity.getId());
+        pojoEntity.setCalificacion(3);
+        pojoEntity.setContenido("Contenido actualizado");
 
-        assertEquals(pojoEntity.getId(), resp.getId());
-        assertEquals(pojoEntity.getCalificacion(), resp.getCalificacion());
-        assertEquals(pojoEntity.getContenido(), resp.getContenido());
+		comentarioService.updateComentario(recetaEntity.getId(), usuarioEntity.getId(), entity.getId(), pojoEntity);
+
+		ComentarioEntity resp = entityManager.find(ComentarioEntity.class, entity.getId());
+
+		assertEquals(pojoEntity.getId(), resp.getId());
+		assertEquals(pojoEntity.getCalificacion(), resp.getCalificacion());
+		assertEquals(pojoEntity.getContenido(), resp.getContenido());
         assertEquals(pojoEntity.getReceta().getId(), resp.getReceta().getId());
         assertEquals(pojoEntity.getUsuario().getId(), resp.getUsuario().getId());
-    }*/
+	}
+    
 
-    /*@Test
-    void testUpdateComentarioInvalidId(){
-        assertThrows(EntityNotFoundException.class, () -> {
-            ComentarioEntity pojoEntity = factory.manufacturePojo(ComentarioEntity.class);
-            comentarioService.updateComentario(1000L, pojoEntity);
-        });
+    /**
+	 * Prueba para actualizar un Comentario de una receta que no existe.
+	 */
+	@Test
+	void testUpdateComentarioInvalidRecipe() throws EntityNotFoundException {
+		assertThrows(EntityNotFoundException.class, ()->{
+			ComentarioEntity entity = comentarioList.get(0);
+			ComentarioEntity pojoEntity = factory.manufacturePojo(ComentarioEntity.class);
+			pojoEntity.setId(entity.getId());
+			comentarioService.updateComentario(0L, usuarioEntity.getId(), entity.getId(), pojoEntity);
+		});
+		
+	}
 
-    }*/
+    /**
+	 * Prueba para actualizar un Comentario de una receta que no existe.
+	 */
+	@Test
+	void testUpdateComentarioInvalidUser() throws EntityNotFoundException {
+		assertThrows(EntityNotFoundException.class, ()->{
+			ComentarioEntity entity = comentarioList.get(0);
+			ComentarioEntity pojoEntity = factory.manufacturePojo(ComentarioEntity.class);
+			pojoEntity.setId(entity.getId());
+			comentarioService.updateComentario(recetaEntity.getId(), 0L, entity.getId(), pojoEntity);
+		});
+		
+	}
+	
+	/**
+	 * Prueba para actualizar un Comentario que no existe de una receta.
+	 */
+	@Test
+	void testUpdateInvalidComentario(){
+		assertThrows(EntityNotFoundException.class, ()->{
+			ComentarioEntity pojoEntity = factory.manufacturePojo(ComentarioEntity.class);
+			comentarioService.updateComentario(recetaEntity.getId(), usuarioEntity.getId(), 0L, pojoEntity);
+		});
+	}
 
     @Test
     void testDeleteResena() throws EntityNotFoundException, IllegalOperationException{
