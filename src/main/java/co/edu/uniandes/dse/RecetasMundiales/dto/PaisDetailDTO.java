@@ -1,10 +1,8 @@
 package co.edu.uniandes.dse.RecetasMundiales.dto;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
 
-@Getter
-@Setter
+@Data
 public class PaisDetailDTO extends PaisDTO{
     
 }
