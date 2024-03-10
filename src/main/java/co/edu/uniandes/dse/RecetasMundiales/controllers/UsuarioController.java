@@ -29,7 +29,7 @@ import co.edu.uniandes.dse.RecetasMundiales.services.UsuarioService;
  * @author ISIS2603
  */
 @RestController
-@RequestMapping("/usarios")
+@RequestMapping("/usuarios")
 public class UsuarioController {
 
 	@Autowired
