@@ -77,10 +77,27 @@ public class ComentarioService {
 	}
 
     @Transactional
-    public List<ComentarioEntity> getComentarios(){
-        log.info("Inicia proceso de consultar todos los comentarios");
-        return comentarioRepository.findAll();
-    }
+    public List<ComentarioEntity> getComentariosOfReceta(Long recetaId)throws EntityNotFoundException{
+        log.info("Inicia proceso de consultar los comentarios asociados a la receta con id = {0}", recetaId);
+		Optional<RecetaEntity> recetaEntity = recetaRepository.findById(recetaId);
+		if (recetaEntity.isEmpty())
+			throw new EntityNotFoundException("Recipe is not fount");
+
+		log.info("Termina proceso de consultar los reviews asociados al book con id = {0}", recetaId);
+		return recetaEntity.get().getComentarios();
+	}
+
+    @Transactional
+    public List<ComentarioEntity> getComentariosOfUser(Long usuarioId)throws EntityNotFoundException{
+        log.info("Inicia proceso de consultar los comentarios asociados al usuario con id = {0}", usuarioId);
+		Optional<UsuarioEntity> usuarioEntity = usuarioRepository.findById(usuarioId);
+		if (usuarioEntity.isEmpty())
+			throw new EntityNotFoundException("User is not fount");
+
+		log.info("Termina proceso de consultar los reviews asociados al book con id = {0}", usuarioId);
+		return usuarioEntity.get().getComentarios();
+	}
+    
 
     @Transactional
     public ComentarioEntity getComentario(Long id) throws EntityNotFoundException{
@@ -94,11 +111,20 @@ public class ComentarioService {
     }
 
     @Transactional
-    public ComentarioEntity updateComentario(Long comentarioId, ComentarioEntity comentario) throws EntityNotFoundException, IllegalOperationException{
+    public ComentarioEntity updateComentario(Long recetaId, Long usuarioId, Long comentarioId, ComentarioEntity comentario) throws EntityNotFoundException, IllegalOperationException{
         log.info("Inicia proceso de actualizar comentario con id = {0}", comentarioId);
+        Optional<RecetaEntity> recetaEntity = recetaRepository.findById(recetaId);
+        if (recetaEntity.isEmpty()) 
+            throw new EntityNotFoundException("Receta is not found");
+
+        Optional<UsuarioEntity> usuarioEntity = usuarioRepository.findById(usuarioId);
+        if (usuarioEntity.isEmpty())
+            throw new EntityNotFoundException("User is not found");
+
         Optional<ComentarioEntity> comentarioEntity = comentarioRepository.findById(comentarioId);
-        if (comentarioEntity.isEmpty()) 
+        if (comentarioEntity.isEmpty())
             throw new EntityNotFoundException("Comentario is not found");
+
 
         if (comentario.getCalificacion() == null || comentario.getCalificacion() > 5 || comentario.getCalificacion() < 1)
             throw new IllegalOperationException("Calificacion is not valid");
@@ -106,7 +132,10 @@ public class ComentarioService {
         if (comentario.getContenido() == null || comentario.getContenido().equals(""))
             throw new IllegalOperationException("Descripcion is not valid");
 
+            
         comentario.setId(comentarioId);
+        comentario.setReceta(recetaEntity.get());
+        comentario.setUsuario(usuarioEntity.get());
         log.info("Termina proceso de actualizar comentario con id = {0}", comentarioId);
         return comentarioRepository.save(comentario);
     }
