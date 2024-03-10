@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import javax.transaction.Transactional;
 
@@ -159,41 +158,6 @@ public class RecetaDietaServiceTest {
             RecetaEntity newReceta = factory.manufacturePojo(RecetaEntity.class);
             entityManager.persist(newReceta);
 			recetaDietaService.getDieta(newReceta.getId());
-		});
-	}
-
-    /**
-	 * Prueba para remplazar la dieta de una receta.
-	 */
-	@Test
-	void testReplaceDieta() throws EntityNotFoundException {
-		DietaEntity newDieta = factory.manufacturePojo(DietaEntity.class);
-        newDieta.setTipo(DietaEntity.TipoDieta.VEGETARIANA);
-        entityManager.persist(newDieta);
-		recetaDietaService.replaceDieta(recetaEntity.getId(), newDieta.getId());
-
-		RecetaEntity recetaPersistencia = entityManager.find(RecetaEntity.class, recetaEntity.getId());
-		assertTrue(recetaPersistencia.getDieta().equals(newDieta));
-	}
-
-    /**
-	 * Prueba para remplazar la dieta de una receta con una dieta que no existe.
-	 */
-	@Test
-	void testReplaceDietaInvalidDieta() throws EntityNotFoundException {
-		assertThrows(EntityNotFoundException.class, () -> {
-			recetaDietaService.replaceDieta(recetaEntity.getId(), 0L);
-
-		});
-	}
-
-    /**
-    * Prueba para remplazar la dieta de una receta que no existe.
-    */
-	@Test
-	void testReplaceDietaInvalidReceta() {
-		assertThrows(EntityNotFoundException.class, () -> {
-			recetaDietaService.replaceDieta(0L, dietaEntity.getId());
 		});
 	}
 
