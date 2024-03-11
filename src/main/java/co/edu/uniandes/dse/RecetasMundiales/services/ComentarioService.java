@@ -41,10 +41,25 @@ public class ComentarioService {
 	 *
 	 */
 	@Transactional
-	public ComentarioEntity createComentario(ComentarioEntity comentarioEntity) throws EntityNotFoundException, IllegalOperationException {
+	public ComentarioEntity createComentario(Long recetaId, Long usuarioId, ComentarioEntity comentarioEntity) throws EntityNotFoundException, IllegalOperationException {
 		log.info("Inicia proceso de crear comentario");
+        // Verificación y obtención de la entidad Usuario
+        Optional<UsuarioEntity> usuarioEntityOptional = usuarioRepository.findById(usuarioId);
+        if (usuarioEntityOptional.isEmpty()) {
+            throw new EntityNotFoundException("Usuario is not found");
+        }
+        
+        // Verificación y obtención de la entidad Receta
+        Optional<RecetaEntity> recetaEntityOptional = recetaRepository.findById(recetaId);
+        if (recetaEntityOptional.isEmpty()) {
+            throw new EntityNotFoundException("Receta is not found");
+        }
 
-		if (comentarioEntity.getCalificacion() == null || comentarioEntity.getCalificacion() > 5 || comentarioEntity.getCalificacion() < 1 )
+        // Estableciendo las entidades encontradas en el comentario
+        comentarioEntity.setUsuario(usuarioEntityOptional.get());
+        comentarioEntity.setReceta(recetaEntityOptional.get());
+
+        if (comentarioEntity.getCalificacion() == null || comentarioEntity.getCalificacion() > 5 || comentarioEntity.getCalificacion() < 1 )
 			throw new IllegalOperationException("Comentario is not valid");
 
 		if (comentarioEntity.getContenido() == null || comentarioEntity.getContenido().equals(""))
@@ -54,24 +69,6 @@ public class ComentarioService {
         if (comentarioEntity.getFechaPublicacion() != null && comentarioEntity.getFechaPublicacion().after(fechaActual)) {
             throw new IllegalOperationException("Fecha de publicación is not valid");
         }
-        //Asociacion Usuario
-        if (comentarioEntity.getUsuario() == null)
-            throw new IllegalOperationException("Usuario is not valid");
-    
-        Optional<UsuarioEntity> usuarioEntity = usuarioRepository.findById(comentarioEntity.getUsuario().getId());
-        if (usuarioEntity.isEmpty())
-            throw new EntityNotFoundException("Usuario is not found");
-		
-        // Asociación Receta
-        if(comentarioEntity.getReceta() == null)
-            throw new IllegalOperationException("Receta is not valid");
-        
-        Optional<RecetaEntity> recetaEntity = recetaRepository.findById(comentarioEntity.getReceta().getId());
-        if (recetaEntity.isEmpty()) 
-            throw new EntityNotFoundException("Receta is not found");
-
-        comentarioEntity.setUsuario(usuarioEntity.get());
-        comentarioEntity.setReceta(recetaEntity.get());
         log.info("Termina proceso de crear comentario");
         return comentarioRepository.save(comentarioEntity);
 	}
