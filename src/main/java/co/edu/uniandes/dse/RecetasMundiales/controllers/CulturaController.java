@@ -34,9 +34,9 @@ public class CulturaController {
     private ModelMapper modelMapper; 
     
     /**
-	 * Find all service method controller  
+	 * Retrieves all cultural entities and maps them to DTOs for the client.
 	 *
-	 * @return Mapped DTOs instances list  from DB to the client
+	 * @return List<CulturaDetailDTO> - A list of DTO instances representing cultural entities.
 	 */
     @GetMapping
     @ResponseStatus(code = HttpStatus.OK)
@@ -48,10 +48,11 @@ public class CulturaController {
 
 
     /**
-	 * Find one service method controller  
-	 * 
-     * @param id of the Entity instance to fetch 
-	 * @return Mapped DTO instance attributes from DB to the client
+	 * Retrieves a single cultural entity by its ID and maps it to a DTO for the client.
+	 *
+	 * @param id The ID of the cultural entity to fetch.
+	 * @return CulturaDetailDTO - A DTO representing the cultural entity.
+	 * @throws EntityNotFoundException If the cultural entity with the provided ID is not found.
 	 */
     @GetMapping(value = "/{id}")
     @ResponseStatus(code = HttpStatus.OK)
@@ -61,10 +62,12 @@ public class CulturaController {
     }
 
     /**
-	 * Create service method controller  
+	 * Creates a new cultural entity based on the provided DTO attributes.
 	 *
-     * @param Entity DTO with the instance attributes 
-	 * @return Mapped DTO instance entity from DB to the client
+	 * @param culturaDTO The DTO containing the attributes of the cultural entity to create.
+	 * @return CulturaDTO - A DTO representing the created cultural entity.
+	 * @throws IllegalOperationException If the operation is not permitted.
+	 * @throws EntityNotFoundException If related entities are not found.
 	 */
     public CulturaDTO create(@RequestBody CulturaDTO culturaDTO) throws IllegalOperationException, EntityNotFoundException{
         CulturaEntity culturaEntity = culturaService.createCultura(modelMapper.map(culturaDTO, CulturaEntity.class));
@@ -72,10 +75,13 @@ public class CulturaController {
     }
 
     /**
-	 * Update service method controller  
+	 * Updates an existing cultural entity with the provided ID and DTO attributes.
 	 *
-     * @param id path variable of the target entity instance to update from DB
-	 * @return Mapped DTO instance entity from DB to the client
+	 * @param id The ID of the cultural entity to update.
+	 * @param culturaDTO The DTO containing the updated attributes of the cultural entity.
+	 * @return CulturaDTO - A DTO representing the updated cultural entity.
+	 * @throws EntityNotFoundException If the cultural entity with the provided ID is not found.
+	 * @throws IllegalOperationException If the operation is not permitted.
 	 */
     @PutMapping(value = "/{id}")
     @ResponseStatus(code = HttpStatus.OK)
@@ -86,8 +92,11 @@ public class CulturaController {
 
 
     /**
-	 * Delete service method controller  
-	 * @param id pathVariable of the target entity instance to delete from DB 
+	 * Deletes a cultural entity with the provided ID.
+	 *
+	 * @param id The ID of the cultural entity to delete.
+	 * @throws EntityNotFoundException If the cultural entity with the provided ID is not found.
+	 * @throws IllegalOperationException If the operation is not permitted.
 	 */
     @DeleteMapping(value = "/{id}")
     @ResponseStatus(code = HttpStatus.NO_CONTENT)
