@@ -78,16 +78,10 @@ public class ComentarioServiceTest {
     @Test
     void createComentario() throws EntityNotFoundException, IllegalOperationException{
         ComentarioEntity newEntity = factory.manufacturePojo(ComentarioEntity.class);
-        RecetaEntity recetaEntity = factory.manufacturePojo(RecetaEntity.class);
-        entityManager.persist(recetaEntity);
-        UsuarioEntity usuarioEntity = factory.manufacturePojo(UsuarioEntity.class);
-        entityManager.persist(usuarioEntity);
 
-        newEntity.setUsuario(usuarioEntity);
         newEntity.setCalificacion(4);
-        newEntity.setReceta(recetaEntity);
 
-        ComentarioEntity result = comentarioService.createComentario(newEntity);
+        ComentarioEntity result = comentarioService.createComentario(recetaEntity.getId(), usuarioEntity.getId(), newEntity);
         assertNotNull(result);
 
         ComentarioEntity entity = entityManager.find(ComentarioEntity.class, result.getId());
@@ -97,12 +91,34 @@ public class ComentarioServiceTest {
         assertEquals(entity.getUsuario().getId(), newEntity.getUsuario().getId());
     }
 
+	/**
+	 * Prueba para crear un Comentario con una receta que no existe.
+	 */
+	@Test
+	void testCreateComentarioInvalidReceta() throws EntityNotFoundException {
+		assertThrows(EntityNotFoundException.class, () -> {
+			ComentarioEntity newEntity = factory.manufacturePojo(ComentarioEntity.class);
+			comentarioService.createComentario(0L, usuarioEntity.getId(), newEntity);
+		});
+	}
+
+	/**
+	 * Prueba para crear un Comentario con un usuario que no existe.
+	 */
+	@Test
+	void testCreateComentarioInvalidUser() throws EntityNotFoundException {
+		assertThrows(EntityNotFoundException.class, () -> {
+			ComentarioEntity newEntity = factory.manufacturePojo(ComentarioEntity.class);
+			comentarioService.createComentario(recetaEntity.getId(), 0L, newEntity);
+		});
+	}
+
     @Test
     void testCreateComentarioInvalidCalificacionNull(){
     assertThrows(IllegalOperationException.class, () -> {
         ComentarioEntity newEntity = factory.manufacturePojo(ComentarioEntity.class);
-        newEntity.setUsuario(null);
-        comentarioService.createComentario(newEntity);
+        newEntity.setCalificacion(null);
+        comentarioService.createComentario(recetaEntity.getId(), usuarioEntity.getId(), newEntity);
     });
     }
 
@@ -111,7 +127,7 @@ public class ComentarioServiceTest {
     assertThrows(IllegalOperationException.class, () -> {
         ComentarioEntity newEntity = factory.manufacturePojo(ComentarioEntity.class);
         newEntity.setCalificacion(-1);
-        comentarioService.createComentario(newEntity);
+        comentarioService.createComentario(recetaEntity.getId(), usuarioEntity.getId(), newEntity);
     });
     }
 
@@ -120,7 +136,7 @@ public class ComentarioServiceTest {
     assertThrows(IllegalOperationException.class, () -> {
         ComentarioEntity newEntity = factory.manufacturePojo(ComentarioEntity.class);
         newEntity.setCalificacion(6);
-        comentarioService.createComentario(newEntity);
+        comentarioService.createComentario(recetaEntity.getId(), usuarioEntity.getId(), newEntity);
     });
 }
 
