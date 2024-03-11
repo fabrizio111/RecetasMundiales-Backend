@@ -1,7 +1,7 @@
 {
 	"info": {
 		"_postman_id": "16519d0b-cc0a-4871-a96c-2dd354dd5652",
-		"name": "CountryCultures",
+		"name": "PaisCultura",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "32580317"
 	},
@@ -12,15 +12,15 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "{{http://localhost:8080/api}}/countries/{{country_id}}/cultures/{{culture_id_1}}",
+					"raw": "{{baseUrl}}/paises/{{pais_id}}/culturas/{{cultura_id_1}}",
 					"host": [
-						"{{http://localhost:8080/api}}"
+						"{{baseUrl}}"
 					],
 					"path": [
-						"countries",
-						"{{country_id}}",
-						"cultures",
-						"{{culture_id_1}}"
+						"paises",
+						"{{pais_id}}",
+						"culturas",
+						"{{cultura_id_1}}"
 					]
 				}
 			},
@@ -31,15 +31,15 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{http://localhost:8080/api}}/countries/{{country_id}}/cultures/{{culture_id_1}}",
+							"raw": "{{baseUrl}}/paises/{{pais_id}}/culturas/{{cultura_id_1}}",
 							"host": [
-								"{{http://localhost:8080/api}}"
+								"{{baseUrl}}"
 							],
 							"path": [
-								"countries",
-								"{{country_id}}",
-								"cultures",
-								"{{culture_id_1}}"
+								"paises",
+								"{{pais_id}}",
+								"culturas",
+								"{{cultura_id_1}}"
 							]
 						}
 					},
@@ -58,14 +58,14 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "{{http://localhost:8080/api}}/countries/{{country_id}}/cultures",
+					"raw": "{{baseUrl}}/paises/{{pais_id}}/culturas",
 					"host": [
-						"{{http://localhost:8080/api}}"
+						"{{baseUrl}}"
 					],
 					"path": [
-						"countries",
-						"{{country_id}}",
-						"cultures"
+						"paises",
+						"{{pais_id}}",
+						"culturas"
 					]
 				}
 			},
@@ -76,14 +76,14 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{http://localhost:8080/api}}/countries/{{country_id}}/cultures",
+							"raw": "{{baseUrl}}/paises/{{pais_id}}/culturas",
 							"host": [
-								"{{http://localhost:8080/api}}"
+								"{{baseUrl}}"
 							],
 							"path": [
-								"countries",
-								"{{country_id}}",
-								"cultures"
+								"paises",
+								"{{pais_id}}",
+								"culturas"
 							]
 						}
 					},
@@ -102,14 +102,14 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "{{http://localhost:8080/api}}/countries/{{country_id}}/cultures/0",
+					"raw": "{{baseUrl}}/paises/{{pais_id}}/culturas/0",
 					"host": [
-						"{{http://localhost:8080/api}}"
+						"{{baseUrl}}"
 					],
 					"path": [
-						"countries",
-						"{{country_id}}",
-						"cultures",
+						"paises",
+						"{{pais_id}}",
+						"culturas",
 						"0"
 					]
 				}
@@ -121,14 +121,14 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{http://localhost:8080/api}}/countries/{{country_id}}/cultures/0",
+							"raw": "{{baseUrl}}/paises/{{pais_id}}/culturas/0",
 							"host": [
-								"{{http://localhost:8080/api}}"
+								"{{baseUrl}}"
 							],
 							"path": [
-								"countries",
-								"{{country_id}}",
-								"cultures",
+								"paises",
+								"{{pais_id}}",
+								"culturas",
 								"0"
 							]
 						}
@@ -148,15 +148,15 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "{{http://localhost:8080/api}}/countries/{{country_id}}/cultures/{{culture_id_2}}",
+					"raw": "{{baseUrl}}/paises/{{pais_id}}/culturas/{{cultura_id_2}}",
 					"host": [
-						"{{http://localhost:8080/api}}"
+						"{{baseUrl}}"
 					],
 					"path": [
-						"countries",
-						"{{country_id}}",
-						"cultures",
-						"{{culture_id_2}}"
+						"paises",
+						"{{pais_id}}",
+						"culturas",
+						"{{cultura_id_2}}"
 					]
 				}
 			},
@@ -167,15 +167,15 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{http://localhost:8080/api}}/countries/{{country_id}}/cultures/{{culture_id_2}}",
+							"raw": "{{baseUrl}}/paises/{{pais_id}}/culturas/{{cultura_id_2}}",
 							"host": [
-								"{{http://localhost:8080/api}}"
+								"{{baseUrl}}"
 							],
 							"path": [
-								"countries",
-								"{{country_id}}",
-								"cultures",
-								"{{culture_id_2}}"
+								"paises",
+								"{{pais_id}}",
+								"culturas",
+								"{{cultura_id_2}}"
 							]
 						}
 					},
