@@ -1,7 +1,7 @@
 /**
  * Represents a Data Transfer Object (DTO) for cultures.
  * 
- * Good practice: Using Lombok's @Data annotation to automatically generate getters, setters, equals, hashCode, and toString methods.
+ * Using Lombok's @Data annotation to automatically generate getters, setters, equals, hashCode, and toString methods.
  */
 package co.edu.uniandes.dse.RecetasMundiales.dto;
 
