@@ -3,6 +3,7 @@ package co.edu.uniandes.dse.RecetasMundiales.services;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import javax.transaction.Transactional;
@@ -140,6 +141,44 @@ public class ComentarioServiceTest {
     });
 }
 
+	@Test
+	void testCreateComentarioInvalidContenidoNull(){
+		assertThrows(IllegalOperationException.class, () -> {
+			ComentarioEntity newEntity = factory.manufacturePojo(ComentarioEntity.class);
+			newEntity.setContenido(null);
+			comentarioService.createComentario(recetaEntity.getId(), usuarioEntity.getId(), newEntity);
+		});
+	}
+
+	@Test
+	void testCreateComentarioInvalidContenidoVoid(){
+		assertThrows(IllegalOperationException.class, () -> {
+			ComentarioEntity newEntity = factory.manufacturePojo(ComentarioEntity.class);
+			newEntity.setContenido("");
+			comentarioService.createComentario(recetaEntity.getId(), usuarioEntity.getId(), newEntity);
+		});
+	}
+
+	@Test
+	void testCreateComentarioInvalidDateNull(){
+		assertThrows(IllegalOperationException.class, () -> {
+			ComentarioEntity newEntity = factory.manufacturePojo(ComentarioEntity.class);
+			newEntity.setFechaPublicacion(null);
+			comentarioService.createComentario(recetaEntity.getId(), usuarioEntity.getId(), newEntity);
+		});
+	}
+
+	@Test
+	void testCreateComentarioInvalidDate(){
+		assertThrows(IllegalOperationException.class, () -> {
+			ComentarioEntity newEntity = factory.manufacturePojo(ComentarioEntity.class);
+			Date fechaActual = new Date();
+			newEntity.setFechaPublicacion(fechaActual);
+			comentarioService.createComentario(recetaEntity.getId(), usuarioEntity.getId(), newEntity);
+		});
+	}
+
+
     /**
 	 * Prueba para consultar la lista de Comentarios de una receta.
 	 */
@@ -276,6 +315,62 @@ public class ComentarioServiceTest {
 		assertThrows(EntityNotFoundException.class, ()->{
 			ComentarioEntity pojoEntity = factory.manufacturePojo(ComentarioEntity.class);
 			comentarioService.updateComentario(recetaEntity.getId(), usuarioEntity.getId(), 0L, pojoEntity);
+		});
+	}
+
+
+	@Test
+    void testUpdateComentarioInvalidCalificacionNull(){
+	assertThrows(IllegalOperationException.class, () -> {
+		ComentarioEntity entity = comentarioList.get(0);
+		ComentarioEntity pojoEntity = factory.manufacturePojo(ComentarioEntity.class);
+		pojoEntity.setId(entity.getId());
+		pojoEntity.setCalificacion(null);
+		comentarioService.updateComentario(recetaEntity.getId(), usuarioEntity.getId(), entity.getId(), pojoEntity);
+	});
+	}
+
+    @Test
+    void testUpdateComentarioInvalidCalificacionBelowRange(){
+	assertThrows(IllegalOperationException.class, () -> {
+		ComentarioEntity entity = comentarioList.get(0);
+		ComentarioEntity pojoEntity = factory.manufacturePojo(ComentarioEntity.class);
+		pojoEntity.setId(entity.getId());
+		pojoEntity.setCalificacion(-1);
+		comentarioService.updateComentario(recetaEntity.getId(), usuarioEntity.getId(), entity.getId(), pojoEntity);
+	});
+	}
+
+    @Test
+    void testUpdateComentarioInvalidCalificacionAboveRange() {
+	assertThrows(IllegalOperationException.class, () -> {
+		ComentarioEntity entity = comentarioList.get(0);
+		ComentarioEntity pojoEntity = factory.manufacturePojo(ComentarioEntity.class);
+		pojoEntity.setId(entity.getId());
+		pojoEntity.setCalificacion(6);
+		comentarioService.updateComentario(recetaEntity.getId(), usuarioEntity.getId(), entity.getId(), pojoEntity);
+	});
+	}
+
+	@Test
+	void testUpdateComentarioInvalidContenidoNull(){
+		assertThrows(IllegalOperationException.class, () -> {
+			ComentarioEntity entity = comentarioList.get(0);
+			ComentarioEntity pojoEntity = factory.manufacturePojo(ComentarioEntity.class);
+			pojoEntity.setId(entity.getId());
+			pojoEntity.setContenido(null);
+			comentarioService.updateComentario(recetaEntity.getId(), usuarioEntity.getId(), entity.getId(), pojoEntity);
+		});
+	}
+
+	@Test
+	void testupdateComentarioInvalidContenidoVoid(){
+		assertThrows(IllegalOperationException.class, () -> {
+			ComentarioEntity entity = comentarioList.get(0);
+			ComentarioEntity pojoEntity = factory.manufacturePojo(ComentarioEntity.class);
+			pojoEntity.setId(entity.getId());
+			pojoEntity.setContenido("");
+			comentarioService.updateComentario(recetaEntity.getId(), usuarioEntity.getId(), entity.getId(), pojoEntity);
 		});
 	}
 

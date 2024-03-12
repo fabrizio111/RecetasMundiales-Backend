@@ -43,12 +43,11 @@ public class UsuarioService {
 		if (!usuarioRepository.findByLogin(usuario.getLogin()).isEmpty())
 			throw new IllegalOperationException("Login already exists");
 
-        try {
-            return usuarioRepository.save(usuario);
-        } catch (DataIntegrityViolationException e) {
-            log.error("Error al guardar el usuario: {}", e.getMessage());
-            throw e;
-        }
+        
+
+		log.info("Termina proceso de crear un usuario");
+        return usuarioRepository.save(usuario);
+        
     }
 
     /**
