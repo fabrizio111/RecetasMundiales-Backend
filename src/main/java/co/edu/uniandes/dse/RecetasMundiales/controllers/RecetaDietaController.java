@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import co.edu.uniandes.dse.RecetasMundiales.dto.DietaDTO;
+import co.edu.uniandes.dse.RecetasMundiales.dto.DietaDetailDTO;
 import co.edu.uniandes.dse.RecetasMundiales.entities.DietaEntity;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
 import co.edu.uniandes.dse.RecetasMundiales.services.RecetaDietaService;
@@ -45,14 +46,14 @@ public class RecetaDietaController {
 	 * Busca y devuelve la dieta de la receta con el id recibido en el URL.
 	 *
 	 * @param recetaId El id de la receta de la cual se busca la dieta.
-	 * @return {@link DietaDTO} - La dieta encontrada en la receta.
+	 * @return {@link DietaDetailDTO} - La dieta encontrada en la receta.
 	 */
 	@GetMapping(value = "/{recetaId}/dieta")
 	@ResponseStatus(code = HttpStatus.OK)
-	public DietaDTO getDieta(@PathVariable("recetaId") Long recetaId)
+	public DietaDetailDTO getDieta(@PathVariable("recetaId") Long recetaId)
 			throws EntityNotFoundException{
 		DietaEntity dietaEntity = recetaDietaService.getDieta(recetaId);
-		return modelMapper.map(dietaEntity, DietaDTO.class);
+		return modelMapper.map(dietaEntity, DietaDetailDTO.class);
 	}
 
     /**

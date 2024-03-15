@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import co.edu.uniandes.dse.RecetasMundiales.dto.IngredienteDTO;
+import co.edu.uniandes.dse.RecetasMundiales.dto.IngredienteDetailDTO;
 import co.edu.uniandes.dse.RecetasMundiales.entities.IngredienteEntity;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
@@ -51,13 +52,13 @@ public class RecetaIngredienteController {
 	 * Busca y devuelve todos los ingredientes asociados a la receta con el id recibido en el URL.
 	 *
 	 * @param recetaId El id de la receta de la cual se buscan los ingredientes.
-	 * @return JSONArray {@link IngredienteDTO} - Los ingredientes asociados a la receta. Si no hay ninguno retorna una lista vacía.
+	 * @return JSONArray {@link IngredienteDetailDTO} - Los ingredientes asociados a la receta. Si no hay ninguno retorna una lista vacía.
 	 */
 	@GetMapping(value = "/{recetaId}/ingredientes")
 	@ResponseStatus(code = HttpStatus.OK)
-	public List<IngredienteDTO> getIngredientes(@PathVariable("recetaId") Long recetaId) throws EntityNotFoundException {
+	public List<IngredienteDetailDTO> getIngredientes(@PathVariable("recetaId") Long recetaId) throws EntityNotFoundException {
 		List<IngredienteEntity> ingredienteEntity = recetaIngredienteService.getIngredientes(recetaId);
-		return modelMapper.map(ingredienteEntity, new TypeToken<List<IngredienteDTO>>() {
+		return modelMapper.map(ingredienteEntity, new TypeToken<List<IngredienteDetailDTO>>() {
 		}.getType());
 	}
 
@@ -66,14 +67,14 @@ public class RecetaIngredienteController {
 	 *
 	 * @param recetaId El id de la receta de la cual se busca el ingrediente.
 	 * @param ingredienteId El id del ingrediente que se busca en la receta.
-	 * @return {@link IngredienteDTO} - El ingrediente encontrado en la receta.
+	 * @return {@link IngredienteDetailDTO} - El ingrediente encontrado en la receta.
 	 */
 	@GetMapping(value = "/{recetaId}/ingredientes/{ingredienteId}")
 	@ResponseStatus(code = HttpStatus.OK)
-	public IngredienteDTO getIngrediente(@PathVariable("recetaId") Long recetaId, @PathVariable("ingredienteId") Long ingredienteId)
+	public IngredienteDetailDTO getIngrediente(@PathVariable("recetaId") Long recetaId, @PathVariable("ingredienteId") Long ingredienteId)
 			throws EntityNotFoundException, IllegalOperationException {
 		IngredienteEntity ingredienteEntity = recetaIngredienteService.getIngrediente(recetaId, ingredienteId);
-		return modelMapper.map(ingredienteEntity, IngredienteDTO.class);
+		return modelMapper.map(ingredienteEntity, IngredienteDetailDTO.class);
 	}
 
     /**

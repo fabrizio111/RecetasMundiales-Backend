@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import co.edu.uniandes.dse.RecetasMundiales.dto.DietaDTO;
+import co.edu.uniandes.dse.RecetasMundiales.dto.DietaDetailDTO;
 import co.edu.uniandes.dse.RecetasMundiales.entities.DietaEntity;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
@@ -50,14 +51,14 @@ public class DietaController {
     /**
 	 * Busca y devuelve todas las dietas que existen en la aplicación.
 	 *
-	 * @return JSONArray {@link DietaDTO} - Las dietas encontradas en la
+	 * @return JSONArray {@link DietaDetailDTO} - Las dietas encontradas en la
 	 *         aplicación. Si no hay ninguna, retorna una lista vacía.
 	 */
 	@GetMapping
 	@ResponseStatus(code = HttpStatus.OK)
-	public List<DietaDTO> findAll() {
+	public List<DietaDetailDTO> findAll() {
 		List<DietaEntity> dietas = dietaService.getDietas();
-		return modelMapper.map(dietas, new TypeToken<List<DietaDTO>>() {
+		return modelMapper.map(dietas, new TypeToken<List<DietaDetailDTO>>() {
 		}.getType());
 	}
 
@@ -65,13 +66,13 @@ public class DietaController {
 	 * Busca y devuelve la dieta con el id recibido en el URL.
 	 *
 	 * @param dietaId El id de la dieta que se quiere buscar.
-	 * @return JSON {@link DietaDTO} - La dieta encontrada en la aplicación.
+	 * @return JSON {@link DietaDetailDTO} - La dieta encontrada en la aplicación.
 	 */
 	@GetMapping(value = "/{id}")
 	@ResponseStatus(code = HttpStatus.OK)
-	public DietaDTO findOne(@PathVariable("id") Long id) throws EntityNotFoundException {
+	public DietaDetailDTO findOne(@PathVariable("id") Long id) throws EntityNotFoundException {
 		DietaEntity dietaEntity = dietaService.getDieta(id);
-		return modelMapper.map(dietaEntity, DietaDTO.class);
+		return modelMapper.map(dietaEntity, DietaDetailDTO.class);
 	}
 
     /**
