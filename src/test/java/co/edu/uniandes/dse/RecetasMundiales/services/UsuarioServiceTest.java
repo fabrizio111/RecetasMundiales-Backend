@@ -17,6 +17,8 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import co.edu.uniandes.dse.RecetasMundiales.entities.ComentarioEntity;
+import co.edu.uniandes.dse.RecetasMundiales.entities.RecetaEntity;
 import co.edu.uniandes.dse.RecetasMundiales.entities.UsuarioEntity;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
@@ -96,10 +98,21 @@ class UsuarioServiceTest {
 	 * Prueba para crear un Usuario con un login en null.
 	 */
 	@Test
-	void testCreateBookWithNullLogin() {
+	void testCreateUserWithNullLogin() {
 		assertThrows(IllegalOperationException.class, () -> {
 			UsuarioEntity newEntity = factory.manufacturePojo(UsuarioEntity.class);
 			newEntity.setLogin(null);
+			usuarioService.createUser(newEntity);
+		});
+	}
+
+	/**
+	 * Prueba para crear un Usuario con un login en vacio.
+	 */
+	void testCreateUserWithEmptyLogin() {
+		assertThrows(IllegalOperationException.class, () -> {
+			UsuarioEntity newEntity = factory.manufacturePojo(UsuarioEntity.class);
+			newEntity.setLogin("");
 			usuarioService.createUser(newEntity);
 		});
 	}
@@ -111,7 +124,7 @@ class UsuarioServiceTest {
 	 * @throws IllegalOperationException
 	 */
 	@Test
-	void testCreateEditorialWithSameLogin() {
+	void testCreateUserWithSameLogin() {
 		assertThrows(IllegalOperationException.class, () -> {
 			UsuarioEntity newEntity = factory.manufacturePojo(UsuarioEntity.class);
 			newEntity.setLogin(usuarioList.get(0).getLogin());
@@ -218,5 +231,52 @@ class UsuarioServiceTest {
 			usuarioService.deleteUsuario(0L);
 		});
 	}
+
+	/**
+	 * Prueba para eliminar un Usuario que tiene una receta asociada
+	 *
+	 */
+	@Test
+	void testDeleteUserWithAssociatedRecipes() {
+		UsuarioEntity usuarioWithRecipe = usuarioList.get(0);
+
+		
+		RecetaEntity receta = factory.manufacturePojo(RecetaEntity.class);
+		receta.setUsuario(usuarioWithRecipe); 
+		entityManager.persist(receta); 
+
+		entityManager.refresh(usuarioWithRecipe);
+
+		assertThrows(IllegalOperationException.class, () -> {
+			usuarioService.deleteUsuario(usuarioWithRecipe.getId());
+		}, "Unable to delete the usuario because he/she has associated recetas");
+	}
+
+
+	/**
+	 * Prueba para eliminar un Usuario que tiene un comentario asociado
+	 *
+	 */
+
+	@Test
+	void testDeleteUserWithAssociatedComments() {
+		UsuarioEntity usuarioWithComments = factory.manufacturePojo(UsuarioEntity.class);
+		entityManager.persist(usuarioWithComments);
+
+		ComentarioEntity comentario = factory.manufacturePojo(ComentarioEntity.class);
+		comentario.setUsuario(usuarioWithComments);
+		entityManager.persist(comentario);
+
+		usuarioWithComments.getComentarios().add(comentario);
+		entityManager.persist(usuarioWithComments);
+
+		assertThrows(IllegalOperationException.class, () -> {
+			usuarioService.deleteUsuario(usuarioWithComments.getId());
+		}, "Unable to delete the usuario because he/she has associated comentarios");
+	}
+
+
+
+
 
 }

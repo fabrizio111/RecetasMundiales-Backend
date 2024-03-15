@@ -113,6 +113,18 @@ public class IngredienteServiceTest {
 		});
 	}
 
+	/**
+	 * Prueba para crear un Ingrediente con un nombre en vacio.
+	 */
+	void testCreateIngredienteWithEmptyName() {
+		assertThrows(IllegalOperationException.class, () -> {
+			IngredienteEntity newEntity = factory.manufacturePojo(IngredienteEntity.class);
+			newEntity.setNombre("");
+            newEntity.setUrlFoto("www.google.com");
+			ingredienteService.createIngrediente(newEntity);
+		});
+	}
+
     /**
 	 * Prueba para crear un Ingrediente con un Url en null.
 	 */
@@ -122,6 +134,18 @@ public class IngredienteServiceTest {
 			IngredienteEntity newEntity = factory.manufacturePojo(IngredienteEntity.class);
 			newEntity.setNombre("Papa");
             newEntity.setUrlFoto(null);
+			ingredienteService.createIngrediente(newEntity);
+		});
+	}
+
+	/**
+	 * Prueba para crear un Ingrediente con un URl en vacio.
+	 */
+	void testCreateIngredienteWithEmptyUrl() {
+		assertThrows(IllegalOperationException.class, () -> {
+			IngredienteEntity newEntity = factory.manufacturePojo(IngredienteEntity.class);
+			newEntity.setNombre("Papa");
+            newEntity.setUrlFoto("");
 			ingredienteService.createIngrediente(newEntity);
 		});
 	}
