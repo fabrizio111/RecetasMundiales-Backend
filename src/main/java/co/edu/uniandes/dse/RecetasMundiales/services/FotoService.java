@@ -66,7 +66,7 @@ public class FotoService {
 
         Optional<FotoEntity> fotoEntity = fotoRepository.findById(fotoId);
         if (fotoEntity.isEmpty()) {
-            throw new EntityNotFoundException("Foto not found");
+            throw new EntityNotFoundException(ErrorMessage.FOTO_NO_ENCONTRADA);
         }
 
         log.info("Termina proceso de consultar la foto con id = {0} de la receta con id = " + recetaId, fotoId);
@@ -85,7 +85,7 @@ public class FotoService {
 
         Optional<FotoEntity> fotoEntity = fotoRepository.findById(fotoId);
         if (fotoEntity.isEmpty()) {
-            throw new EntityNotFoundException("Foto not found");
+            throw new EntityNotFoundException(ErrorMessage.FOTO_NO_ENCONTRADA);
         }
         foto.setId(fotoId);
         foto.setReceta(recetaEntity.get());
@@ -104,7 +104,7 @@ public class FotoService {
 
         FotoEntity foto = getFoto(recetaId, fotoId);
         if (foto == null) {
-            throw new EntityNotFoundException("Foto not found");
+            throw new EntityNotFoundException(ErrorMessage.FOTO_NO_ENCONTRADA);
         }
 
         fotoRepository.deleteById(fotoId);

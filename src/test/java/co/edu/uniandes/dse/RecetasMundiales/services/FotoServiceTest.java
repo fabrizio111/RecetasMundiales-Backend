@@ -92,6 +92,15 @@ public class FotoServiceTest {
     void testCreateFotoWithInvalidUrl() {
         assertThrows(IllegalOperationException.class, () -> {
             FotoEntity newEntity = factory.manufacturePojo(FotoEntity.class);
+            newEntity.setUrl("");
+            fotoService.createFoto(recetaEntity.getId(), newEntity);
+        });
+    }
+
+    @Test
+    void testCreateFotoWithNullUrl() {
+        assertThrows(IllegalOperationException.class, () -> {
+            FotoEntity newEntity = factory.manufacturePojo(FotoEntity.class);
             newEntity.setUrl(null);
             fotoService.createFoto(recetaEntity.getId(), newEntity);
         });
