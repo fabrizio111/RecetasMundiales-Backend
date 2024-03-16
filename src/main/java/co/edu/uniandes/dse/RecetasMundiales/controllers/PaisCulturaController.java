@@ -27,6 +27,13 @@ public class PaisCulturaController {
 	@Autowired
 	private ModelMapper modelMapper;
 
+	/**
+	 * Busca y devuelve la cultura con el ID recibido en la URL, relativo a un pais.
+	 *
+	 * @param paisId El ID del pais del cual se busca la cultura
+	 * @param bookId   El ID de la cultura que se busca
+	 * @return {@link CulturaDetailDTO} - La cultura encontrada en el pais.
+	 */
 	@GetMapping(value = "/{paisId}/culturas/{culturaId}")
 	@ResponseStatus(code = HttpStatus.OK)
 	public CulturaDetailDTO getCultura(@PathVariable("paisId") Long paisId, @PathVariable("culturaId") Long culturaId)
@@ -35,6 +42,13 @@ public class PaisCulturaController {
 		return modelMapper.map(culturaEntity, CulturaDetailDTO.class);
 	}
 
+	/**
+	 * Busca y devuelve todas las culturas que existen en un pais.
+	 *
+	 * @param paisId El ID del pais del cual se buscan las culturas
+	 * @return JSONArray {@link CulturaDetailDTO} - Las culturas encontradas en el pais.
+	 *         Si no hay ninguna retorna una lista vacía.
+	 */
 	@GetMapping(value = "/{paisId}/culturas")
 	@ResponseStatus(code = HttpStatus.OK)
 	public List<CulturaDetailDTO> getCulturas(@PathVariable("paisId") Long paisId) throws EntityNotFoundException {
