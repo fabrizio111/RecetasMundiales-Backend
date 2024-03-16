@@ -8,7 +8,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.persistence.EntityNotFoundException;
 import javax.transaction.Transactional;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -23,6 +22,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import co.edu.uniandes.dse.RecetasMundiales.entities.CulturaEntity;
 import co.edu.uniandes.dse.RecetasMundiales.entities.PaisEntity;
+import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
 import uk.co.jemos.podam.api.PodamFactory;
 import uk.co.jemos.podam.api.PodamFactoryImpl;
@@ -70,6 +70,9 @@ public class PaisCulturaServiceTest {
 		}
 	}
 
+	/**
+	 * Prueba para consultar la lista de culturas de un pais.
+	 */
 	@Test
 	void testGetCulturas() throws EntityNotFoundException {
 		List<CulturaEntity> culturaEntities = paisService.getCulturas(pais.getId());
@@ -81,6 +84,9 @@ public class PaisCulturaServiceTest {
 		}
 	}
 
+	/**
+	 * Prueba para consultar la lista de culturas de un pais que no existe.
+	 */
 	@Test
 	void testGetCulturasInvalidPais() {
 		assertThrows(EntityNotFoundException.class, () -> {
@@ -88,6 +94,11 @@ public class PaisCulturaServiceTest {
 		});
 	}
 
+	/**
+	 * Prueba para consultar una cultura de un pais.
+	 *
+	 * @throws throws EntityNotFoundException, IllegalOperationException
+	 */
 	@Test
 	void testGetCultura() throws EntityNotFoundException, IllegalOperationException {
 		CulturaEntity culturaEntity = culturaList.get(0);
@@ -100,6 +111,11 @@ public class PaisCulturaServiceTest {
 		assertEquals(culturaEntity.getUrlFoto(), cultura.getUrlFoto());
 	}
 
+	/**
+	 * Prueba para consultar una cultura de un pais que no existe.
+	 *
+	 * @throws throws EntityNotFoundException
+	 */
 	@Test
 	void testGetCulturaInvalidPais() {
 		assertThrows(EntityNotFoundException.class, () -> {
@@ -108,6 +124,11 @@ public class PaisCulturaServiceTest {
 		});
 	}
 
+	/**
+	 * Prueba para consultar una cultura que no existe de un pais.
+	 *
+	 * @throws throws EntityNotFoundException
+	 */
 	@Test
 	void testGetInvalidCultura() {
 		assertThrows(EntityNotFoundException.class, () -> {
@@ -115,6 +136,11 @@ public class PaisCulturaServiceTest {
 		});
 	}
 
+	/**
+	 * Prueba para consultar una cultura que no está asociada a un pais.
+	 *
+	 * @throws throws IllegalOperationException
+	 */
 	@Test
 	void testGetCulturaNotAssociatedPais() {
 		assertThrows(IllegalOperationException.class, () -> {

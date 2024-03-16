@@ -7,7 +7,71 @@
 	},
 	"item": [
 		{
-			"name": "Crear una foto",
+			"name": "Crear una receta",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Pollo frito\",\r\n    \"descripcion\": \"Pollo frito crujiente, receta paso a paso\",\r\n    \"procesoPreparacion\": \"1.Separar los muslos de los encuentros. De esta forma la cocción será más rápida. 2.Combinar el pollo con el Sabor y Color MAGGI®, la paprika ahumada, la sal, la pimienta, el buttermilk y dejar marinar 3 horas o por toda una noche. 3. Precalentar el aceite a 180° C. 4.Enharinar las presas de pollo, retirar el exceso de harina y freír por 15 minutos o hasta que el pollo esté dorado y flote sobre el aceite. Colocar sobre papel absorbente para retirar el exceso de aceite. 5. Servir y disfrutar.\",\r\n    \"urlVideo\": \"https://www.youtube.com/watch?v=8YcYn4jdeOs\",\r\n    \"calificacionPromedio\": 4.7\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/recetas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear una receta",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"Pollo frito\",\r\n    \"descripcion\": \"Pollo frito crujiente, receta paso a paso\",\r\n    \"procesoPreparacion\": \"1.Separar los muslos de los encuentros. De esta forma la cocción será más rápida. 2.Combinar el pollo con el Sabor y Color MAGGI®, la paprika ahumada, la sal, la pimienta, el buttermilk y dejar marinar 3 horas o por toda una noche. 3. Precalentar el aceite a 180° C. 4.Enharinar las presas de pollo, retirar el exceso de harina y freír por 15 minutos o hasta que el pollo esté dorado y flote sobre el aceite. Colocar sobre papel absorbente para retirar el exceso de aceite. 5. Servir y disfrutar.\",\r\n    \"urlVideo\": \"https://www.youtube.com/watch?v=8YcYn4jdeOs\",\r\n    \"calificacionPromedio\": 4.7\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/recetas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas"
+							]
+						}
+					},
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n    \"nombre\": \"Pollo frito\",\n    \"descripcion\": \"Pollo frito crujiente, receta paso a paso\",\n    \"procesoPreparacion\": \"1.Separar los muslos de los encuentros. De esta forma la cocción será más rápida. 2.Combinar el pollo con el Sabor y Color MAGGI®, la paprika ahumada, la sal, la pimienta, el buttermilk y dejar marinar 3 horas o por toda una noche. 3. Precalentar el aceite a 180° C. 4.Enharinar las presas de pollo, retirar el exceso de harina y freír por 15 minutos o hasta que el pollo esté dorado y flote sobre el aceite. Colocar sobre papel absorbente para retirar el exceso de aceite. 5. Servir y disfrutar.\",\n    \"urlVideo\": \"https://www.youtube.com/watch?v=8YcYn4jdeOs\",\n    \"calificacionPromedio\": 4.7\n}"
+				}
+			]
+		},
+		{
+			"name": "Crearle una foto a una receta",
 			"request": {
 				"method": "POST",
 				"header": [],
@@ -21,18 +85,20 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/fotos",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/fotos",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
+						"recetas",
+						"{{receta_id}}",
 						"fotos"
 					]
 				}
 			},
 			"response": [
 				{
-					"name": "Crear una foto",
+					"name": "Crear una foto a una receta",
 					"originalRequest": {
 						"method": "POST",
 						"header": [],
@@ -46,11 +112,13 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/fotos",
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/fotos",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
+								"recetas",
+								"{{receta_id}}",
 								"fotos"
 							]
 						}
@@ -73,32 +141,36 @@
 			]
 		},
 		{
-			"name": "Obtener todas las fotos",
+			"name": "Obtener las fotos de una receta",
 			"request": {
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "{{baseUrl}}/fotos",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/fotos",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
+						"recetas",
+						"{{receta_id}}",
 						"fotos"
 					]
 				}
 			},
 			"response": [
 				{
-					"name": "Obtener todas las fotos",
+					"name": "Obtener todas las fotos de una receta",
 					"originalRequest": {
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/fotos",
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/fotos",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
+								"recetas",
+								"{{receta_id}}",
 								"fotos"
 							]
 						}
@@ -121,16 +193,18 @@
 			]
 		},
 		{
-			"name": "Obtener una foto",
+			"name": "Obtener una foto de una receta",
 			"request": {
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "{{baseUrl}}/fotos/{{foto_id_1}}",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/fotos/{{foto_id_1}}",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
+						"recetas",
+						"{{receta_id}}",
 						"fotos",
 						"{{foto_id_1}}"
 					]
@@ -143,11 +217,13 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/fotos/{{foto_id_1}}",
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/fotos/{{foto_id_1}}",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
+								"recetas",
+								"{{receta_id}}",
 								"fotos",
 								"{{foto_id_1}}"
 							]
@@ -171,16 +247,18 @@
 			]
 		},
 		{
-			"name": "Obtener una foto que no existe",
+			"name": "Obtener una foto que no existe de una receta",
 			"request": {
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "{{baseUrl}}/fotos/0",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/fotos/0",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
+						"recetas",
+						"{{receta_id}}",
 						"fotos",
 						"0"
 					]
@@ -193,11 +271,13 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/fotos/0",
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/fotos/0",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
+								"recetas",
+								"{{receta_id}}",
 								"fotos",
 								"0"
 							]
@@ -221,7 +301,7 @@
 			]
 		},
 		{
-			"name": "Editar una foto",
+			"name": "Editar una foto de una receta",
 			"request": {
 				"method": "PUT",
 				"header": [],
@@ -235,11 +315,13 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/fotos/{{foto_id_1}}",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/fotos/{{foto_id_1}}",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
+						"recetas",
+						"{{receta_id}}",
 						"fotos",
 						"{{foto_id_1}}"
 					]
@@ -252,11 +334,13 @@
 						"method": "PUT",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/fotos/{{foto_id_1}}",
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/fotos/{{foto_id_1}}",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
+								"recetas",
+								"{{receta_id}}",
 								"fotos",
 								"{{foto_id_1}}"
 							]
@@ -280,7 +364,7 @@
 			]
 		},
 		{
-			"name": "Actualizar una foto que no existe",
+			"name": "Actualizar una foto que no existe de una receta",
 			"request": {
 				"method": "PUT",
 				"header": [],
@@ -294,11 +378,13 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/fotos/0",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/fotos/0",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
+						"recetas",
+						"{{receta_id}}",
 						"fotos",
 						"0"
 					]
@@ -311,11 +397,13 @@
 						"method": "PUT",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/fotos/0",
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/fotos/0",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
+								"recetas",
+								"{{receta_id}}",
 								"fotos",
 								"0"
 							]
@@ -331,16 +419,18 @@
 			]
 		},
 		{
-			"name": "Borrar una foto",
+			"name": "Borrar una foto de una receta",
 			"request": {
 				"method": "DELETE",
 				"header": [],
 				"url": {
-					"raw": "{{baseUrl}}/fotos/{{foto_id_1}}",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/fotos/{{foto_id_1}}",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
+						"recetas",
+						"{{receta_id}}",
 						"fotos",
 						"{{foto_id_1}}"
 					]
@@ -353,11 +443,13 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/fotos/{{foto_id_1}}",
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/fotos/{{foto_id_1}}",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
+								"recetas",
+								"{{receta_id}}",
 								"fotos",
 								"{{foto_id_1}}"
 							]
@@ -373,16 +465,18 @@
 			]
 		},
 		{
-			"name": "Borrar una foto que no existe",
+			"name": "Borrar una foto que no existe de una receta",
 			"request": {
 				"method": "DELETE",
 				"header": [],
 				"url": {
-					"raw": "{{baseUrl}}/fotos/0",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/fotos/0",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
+						"recetas",
+						"{{receta_id}}",
 						"fotos",
 						"0"
 					]

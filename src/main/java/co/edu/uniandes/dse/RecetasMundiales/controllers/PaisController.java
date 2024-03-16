@@ -32,6 +32,12 @@ public class PaisController {
 	@Autowired
 	private ModelMapper modelMapper;
 
+	/**
+	 * Busca y devuelve todos los paises que existen en la aplicacion.
+	 *
+	 * @return JSONArray {@link PaisDetailDTO} - Los paises encontrados en la
+	 *         aplicación. Si no hay ninguno retorna una lista vacía.
+	 */
     @GetMapping
 	@ResponseStatus(code = HttpStatus.OK)
 	public List<PaisDetailDTO> findAll() {
@@ -40,7 +46,13 @@ public class PaisController {
 		}.getType());
 	}
 
-
+	/**
+	 * Busca el pais con el id asociado recibido en la URL y lo devuelve.
+	 *
+	 * @param id Identificador del pais que se esta buscando. Este debe ser una
+	 *           cadena de dígitos.
+	 * @return JSON {@link PaisDetailDTO} - El pais buscado
+	 */
 	@GetMapping(value = "/{id}")
 	@ResponseStatus(code = HttpStatus.OK)
 	public PaisDetailDTO findOne(@PathVariable("id") Long id) throws EntityNotFoundException {
@@ -48,7 +60,16 @@ public class PaisController {
 		return modelMapper.map(paisEntity, PaisDetailDTO.class);
 	}
 
-
+	/**
+	 * Crea un nuevo pais con la informacion que se recibe en el cuerpo de la
+	 * petición y se regresa un objeto identico con un id auto-generado por la base
+	 * de datos.
+	 *
+	 * @param paisDTO {@link PaisDTO} - EL pais que se desea guardar.
+	 * @return JSON {@link PaisDTO} - El pais guardado con el atributo id
+	 *         autogenerado.
+	 * @throws IllegalOperationException 
+	 */
 	@PostMapping
 	@ResponseStatus(code = HttpStatus.CREATED)
 	public PaisDTO create(@RequestBody PaisDTO paisDTO) throws IllegalOperationException {
@@ -56,7 +77,14 @@ public class PaisController {
 		return modelMapper.map(paisEntity, PaisDTO.class);
 	}
 
-
+	/**
+	 * Actualiza el pais con el id recibido en la URL con la información que se
+	 * recibe en el cuerpo de la petición.
+	 *
+	 * @param id     Identificador del pais que se desea actualizar. Este debe ser
+	 *               una cadena de dígitos.
+	 * @param paisDTO {@link PaisDTO} El pais que se desea guardar.
+	 */
 	@PutMapping(value = "/{id}")
 	@ResponseStatus(code = HttpStatus.OK)
 	public PaisDTO update(@PathVariable("id") Long id, @RequestBody PaisDTO paisDTO)
@@ -65,7 +93,12 @@ public class PaisController {
 		return modelMapper.map(paisEntity, PaisDTO.class);
 	}
 
-
+	/**
+	 * Borra el pais con el id asociado recibido en la URL.
+	 *
+	 * @param id Identificador del pais que se desea borrar. Este debe ser una
+	 *           cadena de dígitos.
+	 */
 	@DeleteMapping(value = "/{id}")
 	@ResponseStatus(code = HttpStatus.NO_CONTENT)
 	public void delete(@PathVariable("id") Long id) throws EntityNotFoundException, IllegalOperationException {

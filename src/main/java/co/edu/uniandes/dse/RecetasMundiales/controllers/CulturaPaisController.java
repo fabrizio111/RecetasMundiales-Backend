@@ -32,6 +32,13 @@ public class CulturaPaisController {
 	@Autowired
 	private ModelMapper modelMapper;
 
+	/**
+	 * Asocia un pais existente con una cultura existente
+	 *
+	 * @param paisId El ID del pais que se va a asociar
+	 * @param culturaId   El ID de la cultura a la cual se le va a asociar el pais
+	 * @return JSON {@link PaisDetailDTO} - El pais asociado.
+	 */
 	@PostMapping(value = "/{culturaId}/paises/{paisId}")
 	@ResponseStatus(code = HttpStatus.OK)
 	public PaisDetailDTO addPais(@PathVariable("paisId") Long paisId, @PathVariable("culturaId") Long culturaId)
@@ -40,6 +47,13 @@ public class CulturaPaisController {
 		return modelMapper.map(paisEntity, PaisDetailDTO.class);
 	}
 
+	/**
+	 * Busca y devuelve el pais con el ID recibido en la URL, relativo a una cultura.
+	 *
+	 * @param paisId El ID del pais que se busca
+	 * @param culturaId   El ID de la cultura de la cual se busca el pais
+	 * @return {@link PaisDetailDTO} - El pais encontrado en la cultura.
+	 */
 	@GetMapping(value = "/{culturaId}/paises/{paisId}")
 	@ResponseStatus(code = HttpStatus.OK)
 	public PaisDetailDTO getPais(@PathVariable("paisId") Long paisId, @PathVariable("culturaId") Long culturaId)
@@ -48,6 +62,15 @@ public class CulturaPaisController {
 		return modelMapper.map(paisEntity, PaisDetailDTO.class);
 	}
 
+	/**
+	 * Actualiza la lista de paises de una cultura con la lista que se recibe en el
+	 * cuerpo.
+	 *
+	 * @param culturaId  El ID de la cultura a la cual se le va a asociar la lista de paises
+	 * @param paises JSONArray {@link PaisDTO} - La lista de paises que se desea
+	 *                guardar.
+	 * @return JSONArray {@link PaisDetailDTO} - La lista actualizada.
+	 */
 	@PutMapping(value = "/{culturaId}/paises")
 	@ResponseStatus(code = HttpStatus.OK)
 	public List<PaisDetailDTO> addPaises(@PathVariable("culturaId") Long culturaId, @RequestBody List<PaisDTO> paises)
@@ -59,6 +82,13 @@ public class CulturaPaisController {
 		}.getType());
 	}
 
+	/**
+	 * Busca y devuelve todos los paises que existen en una cultura.
+	 *
+	 * @param culturaId El ID de la cultura de la cual se buscan los paises
+	 * @return JSONArray {@link PaisDetailDTO} - Los paises encontrados en la
+	 *         cultura. Si no hay ninguno retorna una lista vacía.
+	 */
 	@GetMapping(value = "/{culturaId}/paises")
 	@ResponseStatus(code = HttpStatus.OK)
 	public List<PaisDetailDTO> getPaises(@PathVariable("culturaId") Long culturaId) throws EntityNotFoundException {
@@ -67,6 +97,12 @@ public class CulturaPaisController {
 		}.getType());
 	}
 
+	/**
+	 * Elimina la conexión entre el pais y la cultura recibidos en la URL.
+	 *
+	 * @param culturaId   El ID de la cultura a la cual se le va a desasociar el pais
+	 * @param paisId El ID del pais que se desasocia
+	 */
 	@DeleteMapping(value = "/{culturaId}/paises/{paisId}")
 	@ResponseStatus(code = HttpStatus.NO_CONTENT)
 	public void removePais(@PathVariable("paisId") Long paisId, @PathVariable("culturaId") Long culturaId)

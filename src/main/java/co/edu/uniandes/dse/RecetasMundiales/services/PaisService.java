@@ -13,6 +13,7 @@ import co.edu.uniandes.dse.RecetasMundiales.repositories.PaisRepository;
 import co.edu.uniandes.dse.RecetasMundiales.entities.CulturaEntity;
 import co.edu.uniandes.dse.RecetasMundiales.entities.PaisEntity;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
+import co.edu.uniandes.dse.RecetasMundiales.exceptions.ErrorMessage;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
 import co.edu.uniandes.dse.RecetasMundiales.repositories.CulturaRepository;
 
@@ -26,6 +27,13 @@ public class PaisService {
     @Autowired
     CulturaRepository CulturaRepository;
 
+    /**
+	 * Se encarga de crear un Pais en la base de datos.
+	 *
+	 * @param paisEntity Objeto de PaisEntity con los datos nuevos
+	 * @return Objeto de PaisEntity con los datos nuevos y su ID.
+	 * @throws IllegalOperationException 
+	 */
     @Transactional
     public PaisEntity createPais(PaisEntity paisEntity) throws IllegalOperationException {
         log.info("Inicia proceso de creación del pais");
@@ -39,40 +47,64 @@ public class PaisService {
         return PaisRepository.save(paisEntity);
     }
 
+    /**
+	 * Obtiene la lista de los registros de Pais.
+	 *
+	 * @return Colección de objetos de PaisEntity.
+	 */
     @Transactional
     public List<PaisEntity> getPaises() {
         log.info("Inicia proceso de consultar todos los paises");
         return PaisRepository.findAll();
     }
 
+    /**
+	 * Obtiene los datos de una instancia de Pais a partir de su ID.
+	 *
+	 * @param paisId Identificador de la instancia a consultar
+	 * @return Instancia de PaisEntity con los datos del Author consultado.
+	 */
     @Transactional
     public PaisEntity getPais(Long paisId) throws EntityNotFoundException {
         log.info("Inicia proceso de consultar el pais", paisId);
         Optional<PaisEntity> paisEntity = PaisRepository.findById(paisId);
         if (paisEntity.isEmpty())
-                throw new EntityNotFoundException("Country not found");
+                throw new EntityNotFoundException(ErrorMessage.PAIS_NO_ENCONTRADO);
         log.info("Termina proceso de consultar el pais", paisId);
         return paisEntity.get();
     }
 
+    /**
+	 * Actualiza la información de una instancia de Pais.
+	 *
+	 * @param paisId Identificador de la instancia a actualizar
+	 * @param Pais Instancia de PaisEntity con los nuevos datos.
+	 * @return Instancia de PaisEntity con los datos actualizados.
+	 */
     @Transactional
     public PaisEntity updatePais(Long paisId, PaisEntity Pais)
                         throws EntityNotFoundException, IllegalOperationException {
         log.info("Inicia proceso de actualizar el pais", paisId);
         Optional<PaisEntity> paisEntity = PaisRepository.findById(paisId);
         if (paisEntity.isEmpty())
-                throw new EntityNotFoundException("Country not found");
+                throw new EntityNotFoundException(ErrorMessage.PAIS_NO_ENCONTRADO);
         Pais.setId(paisId);
         log.info("Termina proceso de actualizar el el pais", paisId);
         return PaisRepository.save(Pais);
     }
 
+    /**
+	 * Elimina una instancia de Pais de la base de datos.
+	 *
+	 * @param paisId Identificador de la instancia a eliminar.
+	 * @throws IllegalOperationException si el pais tiene culturas asociadas.
+	 */
     @Transactional
     public void deletePais(Long paisId) throws EntityNotFoundException, IllegalOperationException {
         log.info("Inicia proceso de borrar el pais", paisId);
         Optional<PaisEntity> paisEntity = PaisRepository.findById(paisId);
         if (paisEntity.isEmpty())
-                throw new EntityNotFoundException("Country not found");
+                throw new EntityNotFoundException(ErrorMessage.PAIS_NO_ENCONTRADO);
 
         List<CulturaEntity> culturas = paisEntity.get().getCulturas();
 

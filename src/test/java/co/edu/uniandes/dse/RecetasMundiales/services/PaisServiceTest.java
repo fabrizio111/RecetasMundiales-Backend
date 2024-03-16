@@ -62,6 +62,10 @@ public class PaisServiceTest {
             }
         }
 
+        /**
+         * Prueba para crear un Pais.
+         * @throws IllegalOperationException 
+         */
         @Test
 	    void testCreatePais() throws co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException {
 		PaisEntity newEntity = factory.manufacturePojo(PaisEntity.class);
@@ -80,6 +84,37 @@ public class PaisServiceTest {
 		assertEquals(newEntity.getUrlFoto(), entity.getUrlFoto());
 	    }
 
+        /**
+         * Prueba para crear un Pais que ya existe.
+         * @throws IllegalOperationException 
+         */
+        @Test
+	    void testCreatePaisExistente() throws co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException {
+            PaisEntity existingEntity = factory.manufacturePojo(PaisEntity.class);
+            String pais = "Colombia";
+            existingEntity.setNombre(pais);
+            String url = "www.googleimages.com";
+            existingEntity.setUrlFoto(url);
+            entityManager.persist(existingEntity);
+        
+            // Intentar crear la misma entidad nuevamente
+            PaisEntity result = null;
+            try {
+                result = paisService.createPais(existingEntity);
+            } catch (IllegalOperationException e) {
+                // Asegurarse de que se lanzó la excepción adecuada si la entidad ya existe
+                // Aquí podrías añadir más aserciones según tus requerimientos
+                assertTrue(e.getMessage().contains("already exists"));
+            }
+        
+            // Verificar que el resultado es null, ya que no se pudo crear la entidad nuevamente
+            assertNull(result);
+	    }
+
+        /**
+         * Prueba para crear un Pais con nombre invalido.
+         * @throws IllegalOperationException 
+         */
         @Test
 	    void testCreatePaisInvalidNombre() {
 		assertThrows(IllegalOperationException.class, ()->{
@@ -92,6 +127,10 @@ public class PaisServiceTest {
 		});
 	    }
 
+        /**
+         * Prueba para crear un Pais con una URL invalida.
+         * @throws IllegalOperationException 
+         */
         @Test
         void testCreatePaisInvalidUrl() {
         assertThrows(IllegalOperationException.class, ()->{
@@ -104,7 +143,41 @@ public class PaisServiceTest {
         });
         }
 
+        /**
+         * Prueba para crear un Pais con el nombre vacio.
+         * @throws IllegalOperationException 
+         */
+        @Test
+        void testCreatePaisEmptyNombre() {
+        assertThrows(IllegalOperationException.class, ()->{
+            PaisEntity newEntity = factory.manufacturePojo(PaisEntity.class);
+            String nombre = "";
+            newEntity.setNombre(nombre);
+            String url = "www.googleimages.com";
+            newEntity.setUrlFoto(url);
+            paisService.createPais(newEntity);
+        });
+        }
 
+        /**
+         * Prueba para crear un Pais con URL vacia.
+         * @throws IllegalOperationException 
+         */
+        @Test
+        void testCreatePaisEmptyUrl() {
+        assertThrows(IllegalOperationException.class, ()->{
+            PaisEntity newEntity = factory.manufacturePojo(PaisEntity.class);
+            String nombre = "Colombia";
+            newEntity.setNombre(nombre);
+            String url = "";
+            newEntity.setUrlFoto(url);
+            paisService.createPais(newEntity);
+        });
+        }
+
+        /**
+         * Prueba para consultar la lista de Paises.
+         */
         @Test
         void testGetPaises() {
             List<PaisEntity> paisesList = paisService.getPaises();
@@ -121,6 +194,9 @@ public class PaisServiceTest {
             }
         }
 
+        /**
+         * Prueba para consultar un Pais.
+         */
         @Test
 	    void testGetPais() throws co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException {
 		PaisEntity paisEntity = paisList.get(0);
@@ -133,6 +209,9 @@ public class PaisServiceTest {
 		assertEquals(paisEntity.getUrlFoto(), resultEntity.getUrlFoto());
 	    }
 
+        /**
+         * Prueba para consultar un Pais invalido.
+         */
         @Test
 	    void testGetInvalidPais() {
 		assertThrows(co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException.class, ()->{
@@ -140,6 +219,9 @@ public class PaisServiceTest {
 		});
 	    }
 
+        /**
+         * Prueba para actualizar un Pais.
+         */
         @Test
 	    void testUpdatePais() throws co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException,
         co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException {
@@ -157,6 +239,9 @@ public class PaisServiceTest {
 		assertEquals(pojoEntity.getUrlFoto(), response.getUrlFoto());
 	    }
 
+        /**
+         * Prueba para actualizar un Pais invalido.
+         */
         @Test
 	    void testUpdateInvalidPais()  {
 		assertThrows(co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException.class, ()->{
@@ -165,6 +250,9 @@ public class PaisServiceTest {
 		});
 	    }
 
+        /**
+         * Prueba para eliminar un Pais.
+         */
         @Test
 	    void testDeletePais() throws co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException,
         IllegalOperationException {
@@ -174,6 +262,9 @@ public class PaisServiceTest {
 		assertNull(deleted);
 	    }
 
+        /**
+         * Prueba para eliminar un Pais invalido.
+         */
         @Test
 	    void testDeleteInvalidPais() {
 		assertThrows(co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException.class, ()->{
@@ -181,6 +272,10 @@ public class PaisServiceTest {
 		});
 	    }
 
+        /**
+         * Prueba para eliminar un Pais asociado a una Cultura
+         *
+         */
         @Test
         void testDeleteAuthorWithBooks() {
             assertThrows(IllegalOperationException.class, () -> {
