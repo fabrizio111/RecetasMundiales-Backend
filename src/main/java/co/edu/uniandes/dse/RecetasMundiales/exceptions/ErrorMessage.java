@@ -1,4 +1,4 @@
-package co.edu.uniandes.dse.RecetasMundiales.exceptions;
+package co.edu.uniandes.dse.recetasmundiales.exceptions;
 
 public final class ErrorMessage {
     public static final String DIETA_NO_ENCONTRADA = "La dieta con el id dado no existe.";

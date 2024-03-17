@@ -1,4 +1,4 @@
-package co.edu.uniandes.dse.RecetasMundiales;
+package co.edu.uniandes.dse.recetasmundiales;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

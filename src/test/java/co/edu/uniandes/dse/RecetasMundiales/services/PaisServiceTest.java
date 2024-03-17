@@ -1,4 +1,4 @@
-package co.edu.uniandes.dse.RecetasMundiales.services;
+package co.edu.uniandes.dse.recetasmundiales.services;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -15,15 +15,14 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Import;
-
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import co.edu.uniandes.dse.RecetasMundiales.entities.CulturaEntity;
-import co.edu.uniandes.dse.RecetasMundiales.entities.PaisEntity;
-import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
+import co.edu.uniandes.dse.recetasmundiales.entities.CulturaEntity;
+import co.edu.uniandes.dse.recetasmundiales.entities.PaisEntity;
+import co.edu.uniandes.dse.recetasmundiales.exceptions.IllegalOperationException;
 import uk.co.jemos.podam.api.PodamFactory;
 import uk.co.jemos.podam.api.PodamFactoryImpl;
 
@@ -67,7 +66,7 @@ public class PaisServiceTest {
          * @throws IllegalOperationException 
          */
         @Test
-	    void testCreatePais() throws co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException {
+	    void testCreatePais() throws co.edu.uniandes.dse.recetasmundiales.exceptions.IllegalOperationException {
 		PaisEntity newEntity = factory.manufacturePojo(PaisEntity.class);
 
 		String pais = "Colombia";
@@ -89,7 +88,7 @@ public class PaisServiceTest {
          * @throws IllegalOperationException 
          */
         @Test
-	    void testCreatePaisExistente() throws co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException {
+	    void testCreatePaisExistente() throws co.edu.uniandes.dse.recetasmundiales.exceptions.IllegalOperationException {
             PaisEntity existingEntity = factory.manufacturePojo(PaisEntity.class);
             String pais = "Colombia";
             existingEntity.setNombre(pais);
@@ -198,7 +197,7 @@ public class PaisServiceTest {
          * Prueba para consultar un Pais.
          */
         @Test
-	    void testGetPais() throws co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException {
+	    void testGetPais() throws co.edu.uniandes.dse.recetasmundiales.exceptions.EntityNotFoundException {
 		PaisEntity paisEntity = paisList.get(0);
 
 		PaisEntity resultEntity = paisService.getPais(paisEntity.getId());
@@ -214,7 +213,7 @@ public class PaisServiceTest {
          */
         @Test
 	    void testGetInvalidPais() {
-		assertThrows(co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException.class, ()->{
+		assertThrows(co.edu.uniandes.dse.recetasmundiales.exceptions.EntityNotFoundException.class, ()->{
 			paisService.getPais(0L);
 		});
 	    }
@@ -223,8 +222,8 @@ public class PaisServiceTest {
          * Prueba para actualizar un Pais.
          */
         @Test
-	    void testUpdatePais() throws co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException,
-        co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException {
+	    void testUpdatePais() throws co.edu.uniandes.dse.recetasmundiales.exceptions.EntityNotFoundException,
+        co.edu.uniandes.dse.recetasmundiales.exceptions.IllegalOperationException {
 		PaisEntity paisEntity = paisList.get(0);
 		PaisEntity pojoEntity = factory.manufacturePojo(PaisEntity.class);
 
@@ -244,7 +243,7 @@ public class PaisServiceTest {
          */
         @Test
 	    void testUpdateInvalidPais()  {
-		assertThrows(co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException.class, ()->{
+		assertThrows(co.edu.uniandes.dse.recetasmundiales.exceptions.EntityNotFoundException.class, ()->{
 			PaisEntity pojoEntity = factory.manufacturePojo(PaisEntity.class);
 			paisService.updatePais(0L, pojoEntity);	
 		});
@@ -254,7 +253,7 @@ public class PaisServiceTest {
          * Prueba para eliminar un Pais.
          */
         @Test
-	    void testDeletePais() throws co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException,
+	    void testDeletePais() throws co.edu.uniandes.dse.recetasmundiales.exceptions.EntityNotFoundException,
         IllegalOperationException {
 		PaisEntity paisEntity = paisList.get(0);
 		paisService.deletePais(paisEntity.getId());
@@ -267,7 +266,7 @@ public class PaisServiceTest {
          */
         @Test
 	    void testDeleteInvalidPais() {
-		assertThrows(co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException.class, ()->{
+		assertThrows(co.edu.uniandes.dse.recetasmundiales.exceptions.EntityNotFoundException.class, ()->{
 			paisService.deletePais(0L);
 		});
 	    }

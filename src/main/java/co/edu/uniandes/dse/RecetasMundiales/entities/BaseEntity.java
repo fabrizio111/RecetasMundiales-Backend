@@ -22,7 +22,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
 
-package co.edu.uniandes.dse.RecetasMundiales.entities;
+package co.edu.uniandes.dse.recetasmundiales.entities;
 
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;

@@ -1,4 +1,4 @@
-package co.edu.uniandes.dse.RecetasMundiales.services;
+package co.edu.uniandes.dse.recetasmundiales.services;
 
 import java.util.List;
 import java.util.Optional;
@@ -6,12 +6,12 @@ import javax.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import co.edu.uniandes.dse.RecetasMundiales.entities.RecetaEntity;
-import co.edu.uniandes.dse.RecetasMundiales.entities.CulturaEntity;
-import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
-import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
-import co.edu.uniandes.dse.RecetasMundiales.repositories.CulturaRepository;
-import co.edu.uniandes.dse.RecetasMundiales.repositories.RecetaRepository;
+import co.edu.uniandes.dse.recetasmundiales.entities.CulturaEntity;
+import co.edu.uniandes.dse.recetasmundiales.entities.RecetaEntity;
+import co.edu.uniandes.dse.recetasmundiales.exceptions.EntityNotFoundException;
+import co.edu.uniandes.dse.recetasmundiales.exceptions.IllegalOperationException;
+import co.edu.uniandes.dse.recetasmundiales.repositories.CulturaRepository;
+import co.edu.uniandes.dse.recetasmundiales.repositories.RecetaRepository;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j

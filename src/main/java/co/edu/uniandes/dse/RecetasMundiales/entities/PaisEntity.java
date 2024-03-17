@@ -1,4 +1,4 @@
-package co.edu.uniandes.dse.RecetasMundiales.entities;
+package co.edu.uniandes.dse.recetasmundiales.entities;
 import java.util.ArrayList;
 import java.util.List;
 import javax.persistence.Entity;

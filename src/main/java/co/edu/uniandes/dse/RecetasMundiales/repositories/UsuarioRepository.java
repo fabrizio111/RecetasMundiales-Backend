@@ -1,11 +1,11 @@
-package co.edu.uniandes.dse.RecetasMundiales.repositories;
+package co.edu.uniandes.dse.recetasmundiales.repositories;
 
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import co.edu.uniandes.dse.RecetasMundiales.entities.UsuarioEntity;
+import co.edu.uniandes.dse.recetasmundiales.entities.UsuarioEntity;
 
 
 /**

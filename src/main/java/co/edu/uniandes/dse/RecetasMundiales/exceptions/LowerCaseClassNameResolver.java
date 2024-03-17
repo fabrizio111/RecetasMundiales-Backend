@@ -1,4 +1,4 @@
-package co.edu.uniandes.dse.RecetasMundiales.exceptions;
+package co.edu.uniandes.dse.recetasmundiales.exceptions;
 
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.databind.jsontype.impl.TypeIdResolverBase;

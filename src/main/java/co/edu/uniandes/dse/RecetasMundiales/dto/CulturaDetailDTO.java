@@ -3,7 +3,7 @@
  * 
  * Using Lombok's @Data annotation to automatically generate getters, setters, equals, hashCode, and toString methods.
  */
-package co.edu.uniandes.dse.RecetasMundiales.dto;
+package co.edu.uniandes.dse.recetasmundiales.dto;
 
 import java.util.ArrayList;
 import java.util.List;

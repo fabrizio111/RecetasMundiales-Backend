@@ -1,4 +1,4 @@
-package co.edu.uniandes.dse.RecetasMundiales.config;
+package co.edu.uniandes.dse.recetasmundiales.config;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.context.annotation.Bean;

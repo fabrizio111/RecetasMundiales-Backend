@@ -1,4 +1,4 @@
-package co.edu.uniandes.dse.RecetasMundiales.services;
+package co.edu.uniandes.dse.recetasmundiales.services;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -7,22 +7,22 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import javax.transaction.Transactional;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Import;
-
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import co.edu.uniandes.dse.RecetasMundiales.entities.CulturaEntity;
-import co.edu.uniandes.dse.RecetasMundiales.entities.PaisEntity;
-import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
-import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
+import co.edu.uniandes.dse.recetasmundiales.entities.CulturaEntity;
+import co.edu.uniandes.dse.recetasmundiales.entities.PaisEntity;
+import co.edu.uniandes.dse.recetasmundiales.exceptions.EntityNotFoundException;
+import co.edu.uniandes.dse.recetasmundiales.exceptions.IllegalOperationException;
 import uk.co.jemos.podam.api.PodamFactory;
 import uk.co.jemos.podam.api.PodamFactoryImpl;
 

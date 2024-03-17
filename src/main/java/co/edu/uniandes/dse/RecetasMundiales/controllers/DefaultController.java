@@ -1,4 +1,4 @@
-package co.edu.uniandes.dse.RecetasMundiales.controllers;
+package co.edu.uniandes.dse.recetasmundiales.controllers;
 
 import java.util.HashMap;
 import java.util.Map;

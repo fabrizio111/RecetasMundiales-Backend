@@ -1,4 +1,4 @@
-package co.edu.uniandes.dse.RecetasMundiales.controllers;
+package co.edu.uniandes.dse.recetasmundiales.controllers;
 
 import java.util.List;
 
@@ -16,12 +16,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import co.edu.uniandes.dse.RecetasMundiales.dto.PaisDTO;
-import co.edu.uniandes.dse.RecetasMundiales.dto.PaisDetailDTO;
-import co.edu.uniandes.dse.RecetasMundiales.entities.PaisEntity;
-import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
-import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
-import co.edu.uniandes.dse.RecetasMundiales.services.PaisService;
+import co.edu.uniandes.dse.recetasmundiales.dto.PaisDTO;
+import co.edu.uniandes.dse.recetasmundiales.dto.PaisDetailDTO;
+import co.edu.uniandes.dse.recetasmundiales.entities.PaisEntity;
+import co.edu.uniandes.dse.recetasmundiales.exceptions.EntityNotFoundException;
+import co.edu.uniandes.dse.recetasmundiales.exceptions.IllegalOperationException;
+import co.edu.uniandes.dse.recetasmundiales.services.PaisService;
 
 @RestController
 @RequestMapping("/paises")

@@ -1,4 +1,4 @@
-package co.edu.uniandes.dse.RecetasMundiales.podam;
+package co.edu.uniandes.dse.recetasmundiales.podam;
 
 import java.lang.annotation.Annotation;
 import java.util.Calendar;

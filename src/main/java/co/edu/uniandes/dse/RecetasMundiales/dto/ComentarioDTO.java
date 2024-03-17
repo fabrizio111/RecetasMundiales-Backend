@@ -1,4 +1,4 @@
-package co.edu.uniandes.dse.RecetasMundiales.dto;
+package co.edu.uniandes.dse.recetasmundiales.dto;
 
 import java.util.Date;
 
