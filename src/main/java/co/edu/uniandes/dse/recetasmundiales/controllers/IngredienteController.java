@@ -24,7 +24,7 @@ import co.edu.uniandes.dse.recetasmundiales.exceptions.IllegalOperationException
 import co.edu.uniandes.dse.recetasmundiales.services.IngredienteService;
 
 @RestController
-@RequestMapping("/usarios")
+@RequestMapping("/ingredientes")
 public class IngredienteController {
 
 	@Autowired
@@ -36,7 +36,8 @@ public class IngredienteController {
 	/**
 	 * Busca y devuelve todos los ingredientes que existen en la aplicacion.
 	 *
-	 * @return JSONArray {@link IngredienteDetailDTO} - Los ingredientes encontrados en la
+	 * @return JSONArray {@link IngredienteDetailDTO} - Los ingredientes encontrados
+	 *         en la
 	 *         aplicación. Si no hay ninguno retorna una lista vacía.
 	 */
 	@GetMapping
@@ -50,7 +51,8 @@ public class IngredienteController {
 	/**
 	 * Busca el ingrediente con el id asociado recibido en la URL y lo devuelve.
 	 *
-	 * @param id Identificador del ingrediente que se esta buscando. Este debe ser una
+	 * @param id Identificador del ingrediente que se esta buscando. Este debe ser
+	 *           una
 	 *           cadena de dígitos.
 	 * @return JSON {@link IngredienteDetailDTO} - El ingrediente buscado
 	 */
@@ -66,38 +68,46 @@ public class IngredienteController {
 	 * petición y se regresa un objeto identico con un id auto-generado por la base
 	 * de datos.
 	 *
-	 * @param ingredienteDTO {@link IngredienteDTO} - EL ingrediente que se desea guardar.
-	 * @return JSON {@link IngredienteDTO} - El ingrediente guardado con el atributo id
+	 * @param ingredienteDTO {@link IngredienteDTO} - EL ingrediente que se desea
+	 *                       guardar.
+	 * @return JSON {@link IngredienteDTO} - El ingrediente guardado con el atributo
+	 *         id
 	 *         autogenerado.
-	 * @throws IllegalOperationException 
+	 * @throws IllegalOperationException
 	 */
 	@PostMapping
 	@ResponseStatus(code = HttpStatus.CREATED)
 	public IngredienteDTO create(@RequestBody IngredienteDTO ingredienteDTO) throws IllegalOperationException {
-		IngredienteEntity ingredienteEntity = ingredienteService.createIngrediente(modelMapper.map(ingredienteDTO, IngredienteEntity.class));
+		IngredienteEntity ingredienteEntity = ingredienteService
+				.createIngrediente(modelMapper.map(ingredienteDTO, IngredienteEntity.class));
 		return modelMapper.map(ingredienteEntity, IngredienteDTO.class);
 	}
 
 	/**
-	 * Actualiza el ingrediente con el id recibido en la URL con la información que se
+	 * Actualiza el ingrediente con el id recibido en la URL con la información que
+	 * se
 	 * recibe en el cuerpo de la petición.
 	 *
-	 * @param id     Identificador del ingrediente que se desea actualizar. Este debe ser
-	 *               una cadena de dígitos.
-	 * @param ingrediente {@link IngredienteDTO} El ingrediente que se desea guardar.
+	 * @param id          Identificador del ingrediente que se desea actualizar.
+	 *                    Este debe ser
+	 *                    una cadena de dígitos.
+	 * @param ingrediente {@link IngredienteDTO} El ingrediente que se desea
+	 *                    guardar.
 	 */
 	@PutMapping(value = "/{id}")
 	@ResponseStatus(code = HttpStatus.OK)
 	public IngredienteDTO update(@PathVariable("id") Long id, @RequestBody IngredienteDTO ingredienteDTO)
 			throws EntityNotFoundException {
-		IngredienteEntity ingredienteEntity = ingredienteService.updateIngrediente(id, modelMapper.map(ingredienteDTO, IngredienteEntity.class));
+		IngredienteEntity ingredienteEntity = ingredienteService.updateIngrediente(id,
+				modelMapper.map(ingredienteDTO, IngredienteEntity.class));
 		return modelMapper.map(ingredienteEntity, IngredienteDTO.class);
 	}
 
 	/**
 	 * Borra el ingrediente con el id asociado recibido en la URL.
 	 *
-	 * @param id Identificador del ingrediente que se desea borrar. Este debe ser una
+	 * @param id Identificador del ingrediente que se desea borrar. Este debe ser
+	 *           una
 	 *           cadena de dígitos.
 	 */
 	@DeleteMapping(value = "/{id}")
