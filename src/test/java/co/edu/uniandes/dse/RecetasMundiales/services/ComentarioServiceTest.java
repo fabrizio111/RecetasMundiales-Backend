@@ -3,6 +3,7 @@ package co.edu.uniandes.dse.RecetasMundiales.services;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
@@ -177,6 +178,42 @@ public class ComentarioServiceTest {
 			comentarioService.createComentario(recetaEntity.getId(), usuarioEntity.getId(), newEntity);
 		});
 	}
+
+
+	@Test
+	void testCreateComentarioWithNullContent() {
+		ComentarioEntity newEntity = factory.manufacturePojo(ComentarioEntity.class);
+		newEntity.setContenido(null); 
+
+		assertThrows(IllegalOperationException.class, () -> {
+			comentarioService.createComentario(recetaEntity.getId(), usuarioEntity.getId(), newEntity);
+		}, "Contenido is not valid");
+	}
+
+
+	@Test
+	void testCreateComentarioWithEmptyContent() {
+		ComentarioEntity newEntity = factory.manufacturePojo(ComentarioEntity.class);
+		newEntity.setContenido(""); 
+
+		assertThrows(IllegalOperationException.class, () -> {
+			comentarioService.createComentario(recetaEntity.getId(), usuarioEntity.getId(), newEntity);
+		}, "Contenido is not valid");
+	}
+
+
+	@Test
+	void testCreateComentarioWithFuturePublicationDate() {
+		ComentarioEntity newEntity = factory.manufacturePojo(ComentarioEntity.class);
+		Calendar futureDate = Calendar.getInstance();
+		futureDate.add(Calendar.DAY_OF_YEAR, 1);
+		newEntity.setFechaPublicacion(futureDate.getTime());
+
+		assertThrows(IllegalOperationException.class, () -> {
+			comentarioService.createComentario(recetaEntity.getId(), usuarioEntity.getId(), newEntity);
+		}, "Fecha de publicación is not valid");
+	}
+
 
 
     /**
@@ -373,6 +410,30 @@ public class ComentarioServiceTest {
 			comentarioService.updateComentario(recetaEntity.getId(), usuarioEntity.getId(), entity.getId(), pojoEntity);
 		});
 	}
+
+	@Test
+	void testUpdateComentarioWithNullContent() throws EntityNotFoundException {
+		ComentarioEntity existingEntity = comentarioList.get(0); 
+		ComentarioEntity updatedEntity = factory.manufacturePojo(ComentarioEntity.class);
+		updatedEntity.setContenido(null); 
+
+		assertThrows(IllegalOperationException.class, () -> {
+			comentarioService.updateComentario(recetaEntity.getId(), usuarioEntity.getId(), existingEntity.getId(), updatedEntity);
+		}, "Descripcion is not valid");
+	}
+
+	@Test
+	void testUpdateComentarioWithEmptyContent() throws EntityNotFoundException {
+		ComentarioEntity existingEntity = comentarioList.get(0); 
+		ComentarioEntity updatedEntity = factory.manufacturePojo(ComentarioEntity.class);
+		updatedEntity.setContenido("");
+
+		assertThrows(IllegalOperationException.class, () -> {
+			comentarioService.updateComentario(recetaEntity.getId(), usuarioEntity.getId(), existingEntity.getId(), updatedEntity);
+		}, "Descripcion is not valid");
+	}
+
+
 
     @Test
     void testDeleteResena() throws EntityNotFoundException, IllegalOperationException{

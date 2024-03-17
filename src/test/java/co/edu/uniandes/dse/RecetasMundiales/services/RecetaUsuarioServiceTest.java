@@ -195,6 +195,32 @@ class RecetaUsuarioServiceTest {
 		});
 	}
 
+	@Test
+	void testGetUsuarioWithNonExistentReceta() {
+		UsuarioEntity usuario = factory.manufacturePojo(UsuarioEntity.class);
+		entityManager.persist(usuario);
+		Long recetaIdInexistente = Long.MAX_VALUE; 
+		Long usuarioId = usuario.getId();
+
+		assertThrows(EntityNotFoundException.class, () -> {
+			recetaUsuarioService.getUsuario(recetaIdInexistente, usuarioId);
+		}, "The recipe not exists");
+	}
+
+	@Test
+	void testGetUsuarioWithNonExistentReceta2() {
+		Long recetaIdInexistente = Long.MAX_VALUE;
+		UsuarioEntity usuario = factory.manufacturePojo(UsuarioEntity.class);
+		usuario = entityManager.persist(usuario);
+		Long usuarioId = usuario.getId();
+
+		assertThrows(EntityNotFoundException.class, () -> {
+			recetaUsuarioService.getUsuario(recetaIdInexistente, usuarioId);
+		}, "The recipe not exists");
+	}
+
+
+
 	/**
      * Prueba para reemplazar las instancias de Recetas asociadas a una instancia de Usuario.
      */
@@ -240,6 +266,32 @@ class RecetaUsuarioServiceTest {
 		});
 	}
 
+
+	@Test
+	void testReplaceUsuarioWithDifferentUser() throws EntityNotFoundException, IllegalOperationException {
+		
+		UsuarioEntity usuarioInicial = factory.manufacturePojo(UsuarioEntity.class);
+		usuarioInicial = entityManager.persist(usuarioInicial);
+
+		
+		UsuarioEntity nuevoUsuario = factory.manufacturePojo(UsuarioEntity.class);
+		nuevoUsuario = entityManager.persist(nuevoUsuario);
+
+	
+		RecetaEntity receta = factory.manufacturePojo(RecetaEntity.class);
+		receta.setUsuario(usuarioInicial); 
+		receta = entityManager.persist(receta);
+
+
+		recetaUsuarioService.replaceUsuarios(receta.getId(), nuevoUsuario.getId());
+
+	
+		RecetaEntity recetaActualizada = entityManager.find(RecetaEntity.class, receta.getId());
+		assertEquals(nuevoUsuario.getId(), recetaActualizada.getUsuario().getId(),
+				"El usuario asociado a la receta debería haber sido reemplazado por el nuevo usuario.");
+	}
+
+
 	 /**
      * Prueba para desasociar una receta existente de un usuario existente.
      */
@@ -278,6 +330,24 @@ class RecetaUsuarioServiceTest {
 			recetaUsuarioService.removeRecetaFromUsuario(usuario.getId(), 0L);
 		});
 	}
+
+
+	@Test
+	void testRemoveRecetaFromUsuarioNotAssociated() {
+		UsuarioEntity usuarioEntity = factory.manufacturePojo(UsuarioEntity.class);
+		usuarioEntity = entityManager.persist(usuarioEntity);
+
+		RecetaEntity recetaEntity = factory.manufacturePojo(RecetaEntity.class);
+		recetaEntity = entityManager.persist(recetaEntity);
+
+		Long usuarioId = usuarioEntity.getId();
+		Long recetaId = recetaEntity.getId();
+
+		assertThrows(EntityNotFoundException.class, () -> {
+			recetaUsuarioService.removeRecetaFromUsuario(usuarioId, recetaId);
+		}, "La receta con id = " + recetaId + " no está asociada con el usuario con id = " + usuarioId);
+	}
+
 
 
 }
