@@ -76,13 +76,13 @@ class UsuarioServiceTest {
 
 	/**
 	 * Prueba para crear un Usuario.
-	 * @throws IllegalOperationException 
+	 * 
+	 * @throws IllegalOperationException
 	 */
 	@Test
 	void testCreateUsuario() throws IllegalOperationException {
 		UsuarioEntity newEntity = factory.manufacturePojo(UsuarioEntity.class);
-		
-		
+
 		UsuarioEntity result = usuarioService.createUser(newEntity);
 		assertNotNull(result);
 
@@ -94,7 +94,7 @@ class UsuarioServiceTest {
 		assertEquals(newEntity.getUrlFotoPerfil(), entity.getUrlFotoPerfil());
 	}
 
-    /**
+	/**
 	 * Prueba para crear un Usuario con un login en null.
 	 */
 	@Test
@@ -117,7 +117,7 @@ class UsuarioServiceTest {
 		});
 	}
 
-    /**
+	/**
 	 * Prueba para crear un Usuario con el mismo login de un usuario que ya
 	 * existe.
 	 *
@@ -130,8 +130,7 @@ class UsuarioServiceTest {
 			newEntity.setLogin(usuarioList.get(0).getLogin());
 			usuarioService.createUser(newEntity);
 		});
-	}	
-	
+	}
 
 	/**
 	 * Prueba para consultar la lista de Usuarios.
@@ -173,7 +172,7 @@ class UsuarioServiceTest {
 	 */
 	@Test
 	void testGetInvalidUsuario() {
-		assertThrows(EntityNotFoundException.class, ()->{
+		assertThrows(EntityNotFoundException.class, () -> {
 			usuarioService.getUsuario(0L);
 		});
 	}
@@ -197,15 +196,15 @@ class UsuarioServiceTest {
 		assertEquals(pojoEntity.getBio(), response.getBio());
 		assertEquals(pojoEntity.getUrlFotoPerfil(), response.getUrlFotoPerfil());
 	}
-	
+
 	/**
 	 * Prueba para actualizar un Usuario que no existe.
 	 */
 	@Test
-	void testUpdateInvalidUsuario()  {
-		assertThrows(EntityNotFoundException.class, ()->{
+	void testUpdateInvalidUsuario() {
+		assertThrows(EntityNotFoundException.class, () -> {
 			UsuarioEntity pojoEntity = factory.manufacturePojo(UsuarioEntity.class);
-			usuarioService.updateUsuario(0L, pojoEntity);	
+			usuarioService.updateUsuario(0L, pojoEntity);
 		});
 	}
 
@@ -220,14 +219,14 @@ class UsuarioServiceTest {
 		UsuarioEntity deleted = entityManager.find(UsuarioEntity.class, usuarioEntity.getId());
 		assertNull(deleted);
 	}
-	
+
 	/**
 	 * Prueba para eliminar un Usuario que no existe
 	 *
 	 */
 	@Test
 	void testDeleteInvalidUsuario() {
-		assertThrows(EntityNotFoundException.class, ()->{
+		assertThrows(EntityNotFoundException.class, () -> {
 			usuarioService.deleteUsuario(0L);
 		});
 	}
@@ -240,10 +239,9 @@ class UsuarioServiceTest {
 	void testDeleteUserWithAssociatedRecipes() {
 		UsuarioEntity usuarioWithRecipe = usuarioList.get(0);
 
-		
 		RecetaEntity receta = factory.manufacturePojo(RecetaEntity.class);
-		receta.setUsuario(usuarioWithRecipe); 
-		entityManager.persist(receta); 
+		receta.setUsuario(usuarioWithRecipe);
+		entityManager.persist(receta);
 
 		entityManager.refresh(usuarioWithRecipe);
 
@@ -251,7 +249,6 @@ class UsuarioServiceTest {
 			usuarioService.deleteUsuario(usuarioWithRecipe.getId());
 		}, "Unable to delete the usuario because he/she has associated recetas");
 	}
-
 
 	/**
 	 * Prueba para eliminar un Usuario que tiene un comentario asociado
@@ -274,9 +271,5 @@ class UsuarioServiceTest {
 			usuarioService.deleteUsuario(usuarioWithComments.getId());
 		}, "Unable to delete the usuario because he/she has associated comentarios");
 	}
-
-
-
-
 
 }

@@ -184,5 +184,28 @@ public class UsuarioRecetaServiceTest {
 		}, "The recipe is not associated to the user");
 	}
 
+	@Test
+	void testGetRecetaNotAssociatedToUsuario() {
+		UsuarioEntity newUsuario = factory.manufacturePojo(UsuarioEntity.class);
+		entityManager.persist(newUsuario);
+
+		RecetaEntity recetaEntity = recetaList.get(0);
+		recetaEntity.setUsuario(null);entityManager.persist(recetaEntity);
+
+		assertThrows(IllegalOperationException.class, () -> {
+			usuarioRecetaService.getReceta(newUsuario.getId(), recetaEntity.getId());
+		}, "The recipe is not associated to the user");
+
+		UsuarioEntity otroUsuario = factory.manufacturePojo(UsuarioEntity.class);
+		entityManager.persist(otroUsuario);
+		recetaEntity.setUsuario(otroUsuario); 
+		entityManager.persist(recetaEntity);
+
+		assertThrows(IllegalOperationException.class, () -> {
+			usuarioRecetaService.getReceta(newUsuario.getId(), recetaEntity.getId());
+		}, "The recipe is not associated to the user");
+	}
+
+
     
 }
