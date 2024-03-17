@@ -13,6 +13,7 @@ import co.edu.uniandes.dse.recetasmundiales.entities.RecetaEntity;
 import co.edu.uniandes.dse.recetasmundiales.entities.UsuarioEntity;
 import co.edu.uniandes.dse.recetasmundiales.exceptions.EntityNotFoundException;
 import co.edu.uniandes.dse.recetasmundiales.exceptions.IllegalOperationException;
+import co.edu.uniandes.dse.recetasmundiales.exceptions.ErrorMessage;
 import co.edu.uniandes.dse.recetasmundiales.repositories.ComentarioRepository;
 import co.edu.uniandes.dse.recetasmundiales.repositories.RecetaRepository;
 import co.edu.uniandes.dse.recetasmundiales.repositories.UsuarioRepository;
@@ -46,28 +47,28 @@ public class ComentarioService {
         // Verificación y obtención de la entidad Usuario
         Optional<UsuarioEntity> usuarioEntityOptional = usuarioRepository.findById(usuarioId);
         if (usuarioEntityOptional.isEmpty()) {
-            throw new EntityNotFoundException("Usuario is not found");
+            throw new EntityNotFoundException(ErrorMessage.USUARIO_NO_ENCONTRADO);
         }
         
         // Verificación y obtención de la entidad Receta
         Optional<RecetaEntity> recetaEntityOptional = recetaRepository.findById(recetaId);
         if (recetaEntityOptional.isEmpty()) {
-            throw new EntityNotFoundException("Receta is not found");
+            throw new EntityNotFoundException(ErrorMessage.RECETA_NO_ENCONTRADA);
         }
 
         // Estableciendo las entidades encontradas en el comentario
         comentarioEntity.setUsuario(usuarioEntityOptional.get());
         comentarioEntity.setReceta(recetaEntityOptional.get());
 
-        if (comentarioEntity.getCalificacion() == null || comentarioEntity.getCalificacion() > 5 || comentarioEntity.getCalificacion() < 1 )
-			throw new IllegalOperationException("Comentario is not valid");
-
-		if (comentarioEntity.getContenido() == null || comentarioEntity.getContenido().equals(""))
-            throw new IllegalOperationException("Contenido is not valid");
-
+        if (comentarioEntity.getCalificacion() == null || comentarioEntity.getCalificacion() > 5 || comentarioEntity.getCalificacion() < 1 ){
+			throw new IllegalOperationException(ErrorMessage.CALIFICACION_NO_VALIDA);
+        }
+		if (comentarioEntity.getContenido() == null || comentarioEntity.getContenido().equals("")){
+            throw new IllegalOperationException(ErrorMessage.CONTENIDO_NO_VALIDO);
+        }
         Date fechaActual = new Date(); // Obtiene la fecha y hora actual del sistema
         if (comentarioEntity.getFechaPublicacion() != null && comentarioEntity.getFechaPublicacion().after(fechaActual)) {
-            throw new IllegalOperationException("Fecha de publicación is not valid");
+            throw new IllegalOperationException(ErrorMessage.FECHA_PUBLICACION_NO_VALIDA);
         }
         log.info("Termina proceso de crear comentario");
         return comentarioRepository.save(comentarioEntity);
@@ -78,7 +79,7 @@ public class ComentarioService {
         log.info("Inicia proceso de consultar los comentarios asociados a la receta con id = {0}", recetaId);
 		Optional<RecetaEntity> recetaEntity = recetaRepository.findById(recetaId);
 		if (recetaEntity.isEmpty())
-			throw new EntityNotFoundException("Recipe is not fount");
+			throw new EntityNotFoundException(ErrorMessage.RECETA_NO_ENCONTRADA);
 
 		log.info("Termina proceso de consultar los reviews asociados al book con id = {0}", recetaId);
 		return recetaEntity.get().getComentarios();
@@ -90,7 +91,7 @@ public class ComentarioService {
         log.info("Inicia proceso de consultar comentario con id = {0}", id);
         Optional<ComentarioEntity> comentarioEntity = comentarioRepository.findById(id);
         if (comentarioEntity.isEmpty()) 
-            throw new EntityNotFoundException("Comentario is not found");
+            throw new EntityNotFoundException(ErrorMessage.COMENTARIO_NO_ENCONTRADO);
         log.info("Termina proceso de consultar comentario con id = {0}", id);
         return comentarioEntity.get();
         
@@ -101,22 +102,22 @@ public class ComentarioService {
         log.info("Inicia proceso de actualizar comentario con id = {0}", comentarioId);
         Optional<RecetaEntity> recetaEntity = recetaRepository.findById(recetaId);
         if (recetaEntity.isEmpty()) 
-            throw new EntityNotFoundException("Receta is not found");
+            throw new EntityNotFoundException(ErrorMessage.RECETA_NO_ENCONTRADA);
 
         Optional<UsuarioEntity> usuarioEntity = usuarioRepository.findById(usuarioId);
         if (usuarioEntity.isEmpty())
-            throw new EntityNotFoundException("User is not found");
+            throw new EntityNotFoundException(ErrorMessage.USUARIO_NO_ENCONTRADO);
 
         Optional<ComentarioEntity> comentarioEntity = comentarioRepository.findById(comentarioId);
         if (comentarioEntity.isEmpty())
-            throw new EntityNotFoundException("Comentario is not found");
+            throw new EntityNotFoundException(ErrorMessage.COMENTARIO_NO_ENCONTRADO);
 
 
         if (comentario.getCalificacion() == null || comentario.getCalificacion() > 5 || comentario.getCalificacion() < 1)
-            throw new IllegalOperationException("Calificacion is not valid");
+            throw new IllegalOperationException(ErrorMessage.CALIFICACION_NO_VALIDA);
             
         if (comentario.getContenido() == null || comentario.getContenido().equals(""))
-            throw new IllegalOperationException("Descripcion is not valid");
+            throw new IllegalOperationException(ErrorMessage.CONTENIDO_NO_VALIDO);
 
             
         comentario.setId(comentarioId);
@@ -132,7 +133,7 @@ public class ComentarioService {
         log.info("Inicia proceso de borrar el comentario con id = {0}", comentarioId);
         Optional <ComentarioEntity> comentarioEntity = comentarioRepository.findById(comentarioId);
         if (comentarioEntity.isEmpty())
-            throw new EntityNotFoundException("Comentario is not found");
+            throw new EntityNotFoundException(ErrorMessage.COMENTARIO_NO_ENCONTRADO);
 
         comentarioRepository.deleteById(comentarioId);
         log.info("Termina proceso de borrar el libro con id = {0}", comentarioId);

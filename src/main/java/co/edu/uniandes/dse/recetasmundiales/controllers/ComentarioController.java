@@ -74,7 +74,7 @@ public class ComentarioController {
 	 * @param reviewId El ID de la reseña que se busca
 	 * @return {@link ReviewDTO} - La reseña encontradas en el libro.
 	 */
-	@GetMapping(value = "/comentarios/{comentarioId}")
+	@GetMapping(value = "/{recetaId}/comentarios/{comentarioId}")
 	@ResponseStatus(code = HttpStatus.OK)
 	public ComentarioDTO getComentario(@PathVariable("comentarioId") Long comentarioId)
 			throws EntityNotFoundException {
@@ -91,7 +91,7 @@ public class ComentarioController {
 	 * @param comentario   {@link ComentarioDTO} - El comentario que se desea guardar.
 	 * @return JSON {@link ComentarioDTO} - El comentario actualizada.
 	 */
-	@PutMapping(value = "/{recetaId}/{usuarioId}/comentarios/{comentarioId}")
+	@PutMapping(value = "/{recetaId}/usuarios/{usuarioId}/comentarios/{comentarioId}")
 	@ResponseStatus(code = HttpStatus.OK)
 	public ComentarioDTO updateComentario(@PathVariable("recetaId") Long recetaId, @PathVariable("usuarioId") Long usuarioId,
     @PathVariable("comentarioId") Long comentarioId, @RequestBody ComentarioDTO comentario) throws EntityNotFoundException, IllegalOperationException {
@@ -108,7 +108,7 @@ public class ComentarioController {
      * @throws IllegalOperationException 
      * @throws BusinessLogicException {@link BusinessLogicExceptionMapper} -
      */
-	@DeleteMapping(value = "/comentarios/{comentarioId}")
+	@DeleteMapping(value = "/{recetaId}/comentarios/{comentarioId}")
 	@ResponseStatus(code = HttpStatus.NO_CONTENT)
 	public void deleteComentario(@PathVariable("comentarioId") Long comentarioId)
 			throws EntityNotFoundException, IllegalOperationException {
