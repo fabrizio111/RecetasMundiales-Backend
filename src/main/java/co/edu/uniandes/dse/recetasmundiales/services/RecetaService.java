@@ -52,22 +52,12 @@ public class RecetaService {
             throw new IllegalOperationException("Culturas is not valid");
         }
 
-<<<<<<< HEAD
-        if (recetaEntity.getUsuario() == null) {
-            throw new IllegalOperationException("Usuario is not valid2");
-        }
-
-        Optional<UsuarioEntity> usuarioEntity = usuarioRepository.findById(recetaEntity.getUsuario().getId());
-        if (usuarioEntity.isEmpty()) {
-            throw new IllegalOperationException("Usuario is not valid3");
-=======
         List<CulturaEntity> culturaEntities = recetaEntity.getCulturas();
         for (CulturaEntity culturaEntity : culturaEntities) {
             Optional<CulturaEntity> cultura = culturaRepository.findById(culturaEntity.getId());
             if (cultura.isEmpty()) {
                 throw new IllegalOperationException("Cultura is not valid");
             }
->>>>>>> master
         }
 
         if (recetaEntity.getNombre() == null || recetaEntity.getNombre().isEmpty()) {
