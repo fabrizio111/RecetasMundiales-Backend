@@ -1,0 +1,1044 @@
+{
+	"info": {
+		"_postman_id": "8cae99a9-8693-452a-a9e3-e8029f0883fc",
+		"name": "RecetaUsuarioTest",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "33335560"
+	},
+	"item": [
+		{
+			"name": "Crear una Cultura",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"cultura_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"sStatus code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"la cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear una Cultura",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/culturas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n    \"nombre\": \"Cultura Mediterranea\",\n    \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\n    \"urlFoto\": \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Crear un Ingrediente",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"ingrediente_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"sal\",\r\n    \"urlFoto\": \"https://media.istockphoto.com/id/1348072128/es/foto/flor-de-sal-de-guerande-francia-sal-marina-natural-tradicional-francesa-de-alta-calidad-a-mano.jpg?s=1024x1024&w=is&k=20&c=uZ3pHnoTLMtUeI-_x9tg8NsgF0qcTX4z29LpIeg-pbc=\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/ingredientes",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"ingredientes"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear un Ingrediente",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"sal\",\r\n    \"urlFoto\": \"https://media.istockphoto.com/id/1348072128/es/foto/flor-de-sal-de-guerande-francia-sal-marina-natural-tradicional-francesa-de-alta-calidad-a-mano.jpg?s=1024x1024&w=is&k=20&c=uZ3pHnoTLMtUeI-_x9tg8NsgF0qcTX4z29LpIeg-pbc=\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/ingredientes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"ingredientes"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n    \"nombre\": \"sal\",\n    \"urlFoto\": \"https://media.istockphoto.com/id/1348072128/es/foto/flor-de-sal-de-guerande-francia-sal-marina-natural-tradicional-francesa-de-alta-calidad-a-mano.jpg?s=1024x1024&w=is&k=20&c=uZ3pHnoTLMtUeI-_x9tg8NsgF0qcTX4z29LpIeg-pbc=\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Crear una receta",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()",
+							"pm.globals.set(\"receta_id_1\", data.id);",
+							"",
+							"pm.test(\"Status code is 201\", function () {",
+							"   pm.response.to.have.status(201);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Pollo frito\",\r\n    \"descripcion\": \"Pollo frito crujiente, receta paso a paso\",\r\n    \"procesoPreparacion\": \"1.Separar los muslos de los encuentros. De esta forma la cocción será más rápida. 2.Combinar el pollo con el Sabor y Color MAGGI®, la paprika ahumada, la sal, la pimienta, el buttermilk y dejar marinar 3 horas o por toda una noche.\",\r\n    \"urlVideo\": \"https://www.youtube.com/watch?v=8YcYn4jdeOs\",\r\n    \"calificacionPromedio\": 4.7,\r\n    \"ingredientes\": [{\"id\": {{ingrediente_id_1}}}],\r\n    \"culturas\": [{\"id\": {{cultura_id_1}}}]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/recetas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear una receta",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"Pollo frito\",\r\n    \"descripcion\": \"Pollo frito crujiente, receta paso a paso\",\r\n    \"procesoPreparacion\": \"1.Separar los muslos de los encuentros. De esta forma la cocción será más rápida. 2.Combinar el pollo con el Sabor y Color MAGGI®, la paprika ahumada, la sal, la pimienta, el buttermilk y dejar marinar 3 horas o por toda una noche.\",\r\n    \"urlVideo\": \"https://www.youtube.com/watch?v=8YcYn4jdeOs\",\r\n    \"calificacionPromedio\": 4.7,\r\n    \"ingredientes\": [{\"id\": {{ingrediente_id_1}}}],\r\n    \"culturas\": [{\"id\": {{cultura_id_1}}}]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/recetas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\r\n    \"id\": 1,\r\n    \"nombre\": \"Pollo frito\",\r\n    \"descripcion\": \"Pollo frito crujiente, receta paso a paso\",\r\n    \"procesoPreparacion\": \"1.Separar los muslos de los encuentros. De esta forma la cocción será más rápida. 2.Combinar el pollo con el Sabor y Color MAGGI®, la paprika ahumada, la sal, la pimienta, el buttermilk y dejar marinar 3 horas o por toda una noche.\",\r\n    \"urlVideo\": \"https://www.youtube.com/watch?v=8YcYn4jdeOs\",\r\n    \"calificacionPromedio\": 4.7,\r\n    \"ingredientes\": [],\r\n    \"culturas\": []\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Crear un usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()",
+							"pm.globals.set(\"usuario_id_1\", data.id);",
+							"",
+							"pm.test(\"Status code is 201\", function () {",
+							"   pm.response.to.have.status(201);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"login\": \"usuario@prueba.com\",\r\n    \"urlFotoPerfil\": \"https://www.shutterstock.com/image-photo/handsome-hispanic-millennial-man-sit-on-2174725871\",\r\n    \"bio\": \"\",\r\n    \"nacionalidad\": \"Colombia\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/usuarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"usuarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear un usuario",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n    \"login\": \"usuario@prueba.com\",\n    \"urlFotoPerfil\": \"https://www.shutterstock.com/image-photo/handsome-hispanic-millennial-man-sit-on-2174725871\",\n    \"bio\": \"\",\n    \"nacionalidad\": \"Colombia\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Agregar una receta a un usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}/recetas/{{receta_id_1}}/usuarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"usuarios",
+						"{{usuario_id_1}}",
+						"recetas",
+						"{{receta_id_1}}",
+						"usuarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Agregar una receta a un usuario",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"nombre\": \"Helado de chocolate\",\r\n    \"descripcion\": \"de gran sabor\",\r\n    \"procesoPreparacion\": \"\",\r\n    \"urlVideo\": \"\",\r\n    \"calificacionPromedio\": \"\",\r\n    \"usuario\": \r\n        {\r\n    \"login\": \"usuario@prueba.com\",\r\n    \"urlFotoPerfil\": \"https://www.shutterstock.com/image-photo/handsome-hispanic-millennial-man-sit-on-2174725871\",\r\n    \"bio\": \"\",\r\n    \"nacionalidad\": \"Colombia\"\r\n    },\r\n    \"comentarios\": [],\r\n    \"culturas\": [],\r\n    \"ingredientes\": [],\r\n    \"fotos\": [],\r\n    \"dieta\": {}\r\n    \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}/recetas/{{receta_id_1}}/usuarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios",
+								"{{usuario_id_1}}",
+								"recetas",
+								"{{receta_id_1}}",
+								"usuarios"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n    \"nombre\": \"Helado de chocolate\",\n    \"descripcion\": \"de gran sabor\",\n    \"procesoPreparacion\": \"\",\n    \"urlVideo\": \"\",\n    \"calificacionPromedio\": \"\",\n    \"usuario\": {},\n    \"comentarios\": [],\n    \"culturas\": [],\n    \"ingredientes\": [],\n    \"fotos\": [],\n    \"dieta\": {}\n}"
+				}
+			]
+		},
+		{
+			"name": "Agregar una receta que no existe a un usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}/recetas/0/usuarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"usuarios",
+						"{{usuario_id_1}}",
+						"recetas",
+						"0",
+						"usuarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Agregar una receta que no existe a un usuario",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:15:29\",\r\n        \"message\": \"The recipe with the given id was not found\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}/recetas/0/usuarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios",
+								"{{usuario_id_1}}",
+								"recetas",
+								"0",
+								"usuarios"
+							]
+						}
+					},
+					"code": 404,
+					"_postman_previewlanguage": "html",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "text/html",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:15:29\",\r\n        \"message\": \"The recipe with the given id was not found\"\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Agregar una receta a un usuario que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/usuarios/0/recetas/{{receta_id_1}}/usuarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"usuarios",
+						"0",
+						"recetas",
+						"{{receta_id_1}}",
+						"usuarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Agregar una receta a un usuario que no existe",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios/0/recetas/{{receta_id_1}}/usuarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios",
+								"0",
+								"recetas",
+								"{{receta_id_1}}",
+								"usuarios"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:15:29\",\r\n        \"message\": \"The recipe with the given id was not found\"\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Obtener un usuario de una receta",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}/recetas/{{receta_id_1}}/usuarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"usuarios",
+						"{{usuario_id_1}}",
+						"recetas",
+						"{{receta_id_1}}",
+						"usuarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener un usuario de una receta",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}/recetas/{{receta_id_1}}/usuarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios",
+								"{{usuario_id_1}}",
+								"recetas",
+								"{{receta_id_1}}",
+								"usuarios"
+							]
+						}
+					},
+					"status": "Ok",
+					"code": 200,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": "{\r\n    \"id\": 1,\r\n    \"login\": \"usuario@prueba.com\",\r\n    \"urlFotoPerfil\": \"https://www.shutterstock.com/image-photo/handsome-hispanic-millennial-man-sit-on-2174725871\",\r\n    \"bio\": \"\",\r\n    \"nacionalidad\": \"Colombia\",\r\n    \"recetas\": [\r\n                    {\r\n                \"id\": 1,\r\n                \"nombre\": \"Helado de chocolate\",\r\n                \"descripcion\": \"de gran sabor\",\r\n                \"procesoPreparacion\": \"\",\r\n                \"urlVideo\": \"\",\r\n                \"calificacionPromedio\": \"\",\r\n                \"usuario\": \r\n                    {\r\n                \"login\": \"usuario@prueba.com\",\r\n                \"urlFotoPerfil\": \"https://www.shutterstock.com/image-photo/handsome-hispanic-millennial-man-sit-on-2174725871\",\r\n                \"bio\": \"\",\r\n                \"nacionalidad\": \"Colombia\"\r\n                },\r\n                \"comentarios\": [],\r\n                \"culturas\": [],\r\n                \"ingredientes\": [],\r\n                \"fotos\": [],\r\n                \"dieta\": {}\r\n                \r\n            }\r\n    ],\r\n    \"comentarios\": []\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Obtener recetas de un usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}/recetas-usuario",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"usuarios",
+						"{{usuario_id_1}}",
+						"recetas-usuario"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Borrar una receta que no existe de un usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}/recetas/0/usuarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"usuarios",
+						"{{usuario_id_1}}",
+						"recetas",
+						"0",
+						"usuarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar una receta que no existe de un usuario",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}/recetas/0/usuarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios",
+								"{{usuario_id_1}}",
+								"recetas",
+								"0",
+								"usuarios"
+							]
+						}
+					},
+					"code": 404,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar una receta a un usuario que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/usuarios/0/recetas/{{receta_id_1}}/usuarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"usuarios",
+						"0",
+						"recetas",
+						"{{receta_id_1}}",
+						"usuarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar una receta a un usuario que no existe",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios/0/recetas/{{receta_id_1}}/usuarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios",
+								"0",
+								"recetas",
+								"{{receta_id_1}}",
+								"usuarios"
+							]
+						}
+					},
+					"code": 404,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar una receta de un usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}/recetas/{{receta_id_1}}/usuarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"usuarios",
+						"{{usuario_id_1}}",
+						"recetas",
+						"{{receta_id_1}}",
+						"usuarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar una receta de un usuario",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}/recetas/{{receta_id_1}}/usuarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios",
+								"{{usuario_id_1}}",
+								"recetas",
+								"{{receta_id_1}}",
+								"usuarios"
+							]
+						}
+					},
+					"status": "204",
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar un ingrediente",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/ingredientes/{{ingrediente_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"ingredientes",
+						"{{ingrediente_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un ingrediente",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/ingredientes/{{ingrediente_id_1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"ingredientes",
+								"{{ingrediente_id_1}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar un usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"usuarios",
+						"{{usuario_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un usuario",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios",
+								"{{usuario_id_1}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar una Cultura",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas",
+						"{{cultura_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar una Cultura",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\" : 1,\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas",
+								"{{cultura_id_1}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 202,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		}
+	]
+}
