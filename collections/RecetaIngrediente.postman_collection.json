@@ -56,7 +56,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "{\r\n    \"id\": 1,\r\n    \"nombre\": \"pollo\",\r\n    \"urlFoto\": \"https://avinews.com/wp-content/uploads/2023/07/EEUU-precio-pollo-de-engorde.png\",\r\n    \"recetas\":[]\r\n}"
+					"body": "{\r\n    \"id\": 1,\r\n    \"nombre\": \"pollo\",\r\n    \"urlFoto\": \"https://avinews.com/wp-content/uploads/2023/07/EEUU-precio-pollo-de-engorde.png\"\r\n}"
 				}
 			]
 		},
@@ -385,7 +385,7 @@
 						}
 					],
 					"cookie": [],
-					"body": "[\r\n    {\r\n    \"id\": 1,\r\n    \"nombre\": \"pollo\",\r\n    \"urlFoto\": \"https://avinews.com/wp-content/uploads/2023/07/EEUU-precio-pollo-de-engorde.png\",\r\n    \"recetas\": []\r\n    },\r\n    {\r\n    \"id\": 2,\r\n    \"nombre\": \"harina\",\r\n    \"urlFoto\": \"https://imag.bonviveur.com/harina-para-pan.jpg\",\r\n    \"recetas\": []\r\n    }\r\n]"
+					"body": "[\r\n    {\r\n    \"id\": 1,\r\n    \"nombre\": \"pollo\",\r\n    \"urlFoto\": \"https://avinews.com/wp-content/uploads/2023/07/EEUU-precio-pollo-de-engorde.png\"\r\n    },\r\n    {\r\n    \"id\": 2,\r\n    \"nombre\": \"harina\",\r\n    \"urlFoto\": \"https://imag.bonviveur.com/harina-para-pan.jpg\"\r\n    }\r\n]"
 				}
 			]
 		},
