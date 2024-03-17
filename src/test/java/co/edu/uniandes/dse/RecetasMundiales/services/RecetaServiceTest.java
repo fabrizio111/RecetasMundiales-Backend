@@ -19,6 +19,9 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
 
+import co.edu.uniandes.dse.RecetasMundiales.entities.CulturaEntity;
+import co.edu.uniandes.dse.RecetasMundiales.entities.FotoEntity;
+import co.edu.uniandes.dse.RecetasMundiales.entities.IngredienteEntity;
 import co.edu.uniandes.dse.RecetasMundiales.entities.RecetaEntity;
 import co.edu.uniandes.dse.RecetasMundiales.entities.UsuarioEntity;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
@@ -31,7 +34,7 @@ import uk.co.jemos.podam.api.PodamFactoryImpl;
 @Transactional
 @Import(RecetaService.class)
 public class RecetaServiceTest {
-    
+
     @Autowired
     private RecetaService recetaService;
 
@@ -57,7 +60,7 @@ public class RecetaServiceTest {
     private void insertData() {
         usuarioEntity = factory.manufacturePojo(UsuarioEntity.class);
         entityManager.persist(usuarioEntity);
-    
+
         for (int i = 0; i < 3; i++) {
             RecetaEntity recetaEntity = factory.manufacturePojo(RecetaEntity.class);
             entityManager.persist(recetaEntity);
@@ -92,34 +95,61 @@ public class RecetaServiceTest {
 
     @Test
     void testCreateRecetaWithInvalidFotos() {
-        assertThrows(IllegalOperationException.class, ()-> {
+        assertThrows(IllegalOperationException.class, () -> {
             RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
             newEntity.setFotos(null);
+            recetaService.createReceta(newEntity);
+        });
+
+        assertThrows(IllegalOperationException.class, () -> {
+            RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
+            List<FotoEntity> fotosList = new ArrayList<>();
+            newEntity.setFotos(fotosList);
             recetaService.createReceta(newEntity);
         });
     }
 
     @Test
     void testCreateRecetaWithInvalidIngredientes() {
-        assertThrows(IllegalOperationException.class, ()-> {
+        assertThrows(IllegalOperationException.class, () -> {
             RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
             newEntity.setIngredientes(null);
+            recetaService.createReceta(newEntity);
+        });
+
+        assertThrows(IllegalOperationException.class, () -> {
+            RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
+            List<IngredienteEntity> ingredientesList = new ArrayList<>();
+            newEntity.setIngredientes(ingredientesList);
             recetaService.createReceta(newEntity);
         });
     }
 
     @Test
     void testCreateRecetaWithInvalidCulturas() {
-        assertThrows(IllegalOperationException.class, ()-> {
+        assertThrows(IllegalOperationException.class, () -> {
             RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
             newEntity.setCulturas(null);
+            recetaService.createReceta(newEntity);
+        });
+
+        assertThrows(IllegalOperationException.class, () -> {
+            RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
+            List<CulturaEntity> culturasList = new ArrayList<>();
+            newEntity.setCulturas(culturasList);
             recetaService.createReceta(newEntity);
         });
     }
 
     @Test
     void testCreateRecetaWithInvalidNombre() {
-        assertThrows(IllegalOperationException.class, ()-> {
+        assertThrows(IllegalOperationException.class, () -> {
+            RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
+            newEntity.setNombre(null);
+            recetaService.createReceta(newEntity);
+        });
+
+        assertThrows(IllegalOperationException.class, () -> {
             RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
             newEntity.setNombre("");
             recetaService.createReceta(newEntity);
@@ -128,7 +158,13 @@ public class RecetaServiceTest {
 
     @Test
     void testCreateRecetaWithInvalidDescripcion() {
-        assertThrows(IllegalOperationException.class, ()-> {
+        assertThrows(IllegalOperationException.class, () -> {
+            RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
+            newEntity.setDescripcion(null);
+            recetaService.createReceta(newEntity);
+        });
+
+        assertThrows(IllegalOperationException.class, () -> {
             RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
             newEntity.setDescripcion("");
             recetaService.createReceta(newEntity);
@@ -137,7 +173,13 @@ public class RecetaServiceTest {
 
     @Test
     void testCreateRecetaWithInvalidProcesoPreparacion() {
-        assertThrows(IllegalOperationException.class, ()-> {
+        assertThrows(IllegalOperationException.class, () -> {
+            RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
+            newEntity.setProcesoPreparacion(null);
+            recetaService.createReceta(newEntity);
+        });
+
+        assertThrows(IllegalOperationException.class, () -> {
             RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
             newEntity.setProcesoPreparacion("");
             recetaService.createReceta(newEntity);
@@ -172,7 +214,7 @@ public class RecetaServiceTest {
 
     @Test
     void testGetInvalidReceta() {
-        assertThrows(EntityNotFoundException.class, ()->{
+        assertThrows(EntityNotFoundException.class, () -> {
             recetaService.getReceta(0L);
         });
     }
@@ -193,7 +235,7 @@ public class RecetaServiceTest {
 
     @Test
     void testUpdateRecetaInvalid() {
-        assertThrows(EntityNotFoundException.class, ()-> {
+        assertThrows(EntityNotFoundException.class, () -> {
             RecetaEntity pojoEntity = factory.manufacturePojo(RecetaEntity.class);
             pojoEntity.setId(0L);
             recetaService.updateReceta(0L, pojoEntity);
@@ -210,10 +252,9 @@ public class RecetaServiceTest {
 
     @Test
     void testDeleteInvalidReceta() {
-        assertThrows(EntityNotFoundException.class, ()->{
+        assertThrows(EntityNotFoundException.class, () -> {
             recetaService.deleteReceta(0L);
         });
     }
-
 
 }

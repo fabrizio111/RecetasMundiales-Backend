@@ -101,4 +101,24 @@ public class IngredienteRecetaServiceTest {
             ingredienteRecetaService.getReceta(0L, recetaEntity.getId());
         });
     }
+
+    @Test
+    void testGetInvalidReceta() {
+        assertThrows(EntityNotFoundException.class, () -> {
+            ingredienteRecetaService.getReceta(ingredientesList.get(0).getId(), 0L);
+        });
+    }
+
+    @Test
+    void testGetNotAssociatedReceta() {
+        assertThrows(IllegalOperationException.class, () -> {
+            IngredienteEntity ingredienteEntity = factory.manufacturePojo(IngredienteEntity.class);
+            entityManager.persist(ingredienteEntity);
+
+            RecetaEntity recetaEntity = factory.manufacturePojo(RecetaEntity.class);
+            entityManager.persist(recetaEntity);
+
+            ingredienteRecetaService.getReceta(ingredienteEntity.getId(), recetaEntity.getId());
+        });
+    }
 }

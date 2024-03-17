@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import co.edu.uniandes.dse.RecetasMundiales.entities.RecetaEntity;
 import co.edu.uniandes.dse.RecetasMundiales.entities.UsuarioEntity;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.EntityNotFoundException;
+import co.edu.uniandes.dse.RecetasMundiales.exceptions.ErrorMessage;
 import co.edu.uniandes.dse.RecetasMundiales.exceptions.IllegalOperationException;
 import co.edu.uniandes.dse.RecetasMundiales.repositories.RecetaRepository;
 import co.edu.uniandes.dse.RecetasMundiales.repositories.UsuarioRepository;
@@ -27,7 +28,7 @@ public class RecetaService {
 
     @Transactional
     public RecetaEntity createReceta(RecetaEntity recetaEntity)
-            throws EntityNotFoundException, IllegalOperationException {
+            throws IllegalOperationException {
         log.info("Inicia proceso de creación de la receta");
 
         if (recetaEntity.getFotos() == null || !recetaEntity.getFotos().isEmpty()) {
@@ -79,7 +80,7 @@ public class RecetaService {
         log.info("Inicia proceso de consultar la receta con id = {0}", recetaId);
         Optional<RecetaEntity> recetaEntity = recetaRepository.findById(recetaId);
         if (recetaEntity.isEmpty()) {
-            throw new EntityNotFoundException("Receta not found");
+            throw new EntityNotFoundException(ErrorMessage.RECETA_NO_ENCONTRADA);
         }
         log.info("Termina el proceso de consultar la receta con id = {0}", recetaEntity);
         return recetaEntity.get();
