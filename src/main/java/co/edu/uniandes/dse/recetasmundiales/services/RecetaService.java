@@ -44,12 +44,12 @@ public class RecetaService {
         }
 
         if (recetaEntity.getUsuario() == null) {
-            throw new IllegalOperationException("Usuario is not valid");
+            throw new IllegalOperationException("Usuario is not valid2");
         }
 
         Optional<UsuarioEntity> usuarioEntity = usuarioRepository.findById(recetaEntity.getUsuario().getId());
         if (usuarioEntity.isEmpty()) {
-            throw new IllegalOperationException("Usuario is not valid");
+            throw new IllegalOperationException("Usuario is not valid3");
         }
 
         if (recetaEntity.getNombre() == null || recetaEntity.getNombre().isEmpty()) {

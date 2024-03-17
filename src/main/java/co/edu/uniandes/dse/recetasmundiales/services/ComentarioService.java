@@ -83,17 +83,6 @@ public class ComentarioService {
 		log.info("Termina proceso de consultar los reviews asociados al book con id = {0}", recetaId);
 		return recetaEntity.get().getComentarios();
 	}
-
-    @Transactional
-    public List<ComentarioEntity> getComentariosOfUser(Long usuarioId)throws EntityNotFoundException{
-        log.info("Inicia proceso de consultar los comentarios asociados al usuario con id = {0}", usuarioId);
-		Optional<UsuarioEntity> usuarioEntity = usuarioRepository.findById(usuarioId);
-		if (usuarioEntity.isEmpty())
-			throw new EntityNotFoundException("User is not fount");
-
-		log.info("Termina proceso de consultar los reviews asociados al book con id = {0}", usuarioId);
-		return usuarioEntity.get().getComentarios();
-	}
     
 
     @Transactional
