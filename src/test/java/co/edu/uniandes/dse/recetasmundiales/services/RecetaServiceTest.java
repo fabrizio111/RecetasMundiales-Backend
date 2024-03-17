@@ -20,10 +20,8 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.transaction.annotation.Transactional;
 
 import co.edu.uniandes.dse.recetasmundiales.entities.CulturaEntity;
-import co.edu.uniandes.dse.recetasmundiales.entities.FotoEntity;
 import co.edu.uniandes.dse.recetasmundiales.entities.IngredienteEntity;
 import co.edu.uniandes.dse.recetasmundiales.entities.RecetaEntity;
-import co.edu.uniandes.dse.recetasmundiales.entities.UsuarioEntity;
 import co.edu.uniandes.dse.recetasmundiales.exceptions.EntityNotFoundException;
 import co.edu.uniandes.dse.recetasmundiales.exceptions.IllegalOperationException;
 import uk.co.jemos.podam.api.PodamFactory;
@@ -44,7 +42,6 @@ public class RecetaServiceTest {
     private PodamFactory factory = new PodamFactoryImpl();
 
     private List<RecetaEntity> recetaList = new ArrayList<>();
-    private UsuarioEntity usuarioEntity;
 
     @BeforeEach
     void setUp() {
@@ -54,12 +51,11 @@ public class RecetaServiceTest {
 
     private void clearData() {
         entityManager.getEntityManager().createQuery("delete from RecetaEntity").executeUpdate();
-        entityManager.getEntityManager().createQuery("delete from UsuarioEntity").executeUpdate();
+        entityManager.getEntityManager().createQuery("delete from CulturaEntity").executeUpdate();
+        entityManager.getEntityManager().createQuery("delete from IngredienteEntity").executeUpdate();
     }
 
     private void insertData() {
-        usuarioEntity = factory.manufacturePojo(UsuarioEntity.class);
-        entityManager.persist(usuarioEntity);
 
         for (int i = 0; i < 3; i++) {
             RecetaEntity recetaEntity = factory.manufacturePojo(RecetaEntity.class);
@@ -71,7 +67,7 @@ public class RecetaServiceTest {
     @Test
     void testCreateReceta() throws EntityNotFoundException, IllegalOperationException {
         RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
-        newEntity.setUsuario(usuarioEntity);
+
         RecetaEntity result = recetaService.createReceta(newEntity);
         assertNotNull(result);
         RecetaEntity entity = entityManager.find(RecetaEntity.class, result.getId());
@@ -80,33 +76,6 @@ public class RecetaServiceTest {
         assertEquals(newEntity.getDescripcion(), entity.getDescripcion());
         assertEquals(newEntity.getDieta(), entity.getDieta());
         assertEquals(newEntity.getProcesoPreparacion(), entity.getProcesoPreparacion());
-    }
-
-    @Test
-    void testCreateRecetaWithInvalidUsuario() {
-        assertThrows(IllegalOperationException.class, () -> {
-            RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
-            UsuarioEntity usuarioEntity = new UsuarioEntity();
-            usuarioEntity.setId(0L);
-            newEntity.setUsuario(usuarioEntity);
-            recetaService.createReceta(newEntity);
-        });
-    }
-
-    @Test
-    void testCreateRecetaWithInvalidFotos() {
-        assertThrows(IllegalOperationException.class, () -> {
-            RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
-            newEntity.setFotos(null);
-            recetaService.createReceta(newEntity);
-        });
-
-        assertThrows(IllegalOperationException.class, () -> {
-            RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
-            List<FotoEntity> fotosList = new ArrayList<>();
-            newEntity.setFotos(fotosList);
-            recetaService.createReceta(newEntity);
-        });
     }
 
     @Test
@@ -119,8 +88,9 @@ public class RecetaServiceTest {
 
         assertThrows(IllegalOperationException.class, () -> {
             RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
-            List<IngredienteEntity> ingredientesList = new ArrayList<>();
-            newEntity.setIngredientes(ingredientesList);
+            IngredienteEntity ingrediente = factory.manufacturePojo(IngredienteEntity.class);
+            ingrediente.setId(0L);
+            newEntity.getIngredientes().add(ingrediente);
             recetaService.createReceta(newEntity);
         });
     }
@@ -135,8 +105,9 @@ public class RecetaServiceTest {
 
         assertThrows(IllegalOperationException.class, () -> {
             RecetaEntity newEntity = factory.manufacturePojo(RecetaEntity.class);
-            List<CulturaEntity> culturasList = new ArrayList<>();
-            newEntity.setCulturas(culturasList);
+            CulturaEntity cultura = factory.manufacturePojo(CulturaEntity.class);
+            cultura.setId(0L);
+            newEntity.getCulturas().add(cultura);
             recetaService.createReceta(newEntity);
         });
     }

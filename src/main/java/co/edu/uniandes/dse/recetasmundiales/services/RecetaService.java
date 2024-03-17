@@ -7,13 +7,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import co.edu.uniandes.dse.recetasmundiales.entities.CulturaEntity;
+import co.edu.uniandes.dse.recetasmundiales.entities.IngredienteEntity;
 import co.edu.uniandes.dse.recetasmundiales.entities.RecetaEntity;
-import co.edu.uniandes.dse.recetasmundiales.entities.UsuarioEntity;
 import co.edu.uniandes.dse.recetasmundiales.exceptions.EntityNotFoundException;
 import co.edu.uniandes.dse.recetasmundiales.exceptions.ErrorMessage;
 import co.edu.uniandes.dse.recetasmundiales.exceptions.IllegalOperationException;
+import co.edu.uniandes.dse.recetasmundiales.repositories.CulturaRepository;
+import co.edu.uniandes.dse.recetasmundiales.repositories.IngredienteRepository;
 import co.edu.uniandes.dse.recetasmundiales.repositories.RecetaRepository;
-import co.edu.uniandes.dse.recetasmundiales.repositories.UsuarioRepository;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -24,25 +26,33 @@ public class RecetaService {
     RecetaRepository recetaRepository;
 
     @Autowired
-    UsuarioRepository usuarioRepository;
+    IngredienteRepository ingredienteRepository;
+
+    @Autowired
+    CulturaRepository culturaRepository;
 
     @Transactional
     public RecetaEntity createReceta(RecetaEntity recetaEntity)
             throws IllegalOperationException {
         log.info("Inicia proceso de creación de la receta");
 
-        if (recetaEntity.getFotos() == null || !recetaEntity.getFotos().isEmpty()) {
-            throw new IllegalOperationException("Fotos is not valid");
-        }
-
-        if (recetaEntity.getIngredientes() == null || !recetaEntity.getIngredientes().isEmpty()) {
+        if (recetaEntity.getIngredientes() == null) {
             throw new IllegalOperationException("Ingredientes is not valid");
         }
 
-        if (recetaEntity.getCulturas() == null || !recetaEntity.getCulturas().isEmpty()) {
+        List<IngredienteEntity> ingredientesEntities = recetaEntity.getIngredientes();
+        for (IngredienteEntity ingredienteEntity : ingredientesEntities) {
+            Optional<IngredienteEntity> ingrediente = ingredienteRepository.findById(ingredienteEntity.getId());
+            if (ingrediente.isEmpty()) {
+                throw new IllegalOperationException("Ingrediente is not valid");
+            }
+        }
+
+        if (recetaEntity.getCulturas() == null) {
             throw new IllegalOperationException("Culturas is not valid");
         }
 
+<<<<<<< HEAD
         if (recetaEntity.getUsuario() == null) {
             throw new IllegalOperationException("Usuario is not valid2");
         }
@@ -50,6 +60,14 @@ public class RecetaService {
         Optional<UsuarioEntity> usuarioEntity = usuarioRepository.findById(recetaEntity.getUsuario().getId());
         if (usuarioEntity.isEmpty()) {
             throw new IllegalOperationException("Usuario is not valid3");
+=======
+        List<CulturaEntity> culturaEntities = recetaEntity.getCulturas();
+        for (CulturaEntity culturaEntity : culturaEntities) {
+            Optional<CulturaEntity> cultura = culturaRepository.findById(culturaEntity.getId());
+            if (cultura.isEmpty()) {
+                throw new IllegalOperationException("Cultura is not valid");
+            }
+>>>>>>> master
         }
 
         if (recetaEntity.getNombre() == null || recetaEntity.getNombre().isEmpty()) {
@@ -64,7 +82,6 @@ public class RecetaService {
             throw new IllegalOperationException("ProcesoPreparacion is not valid");
         }
 
-        recetaEntity.setUsuario(usuarioEntity.get());
         log.info("Termina el proceso de creación de receta");
         return recetaRepository.save(recetaEntity);
     }
