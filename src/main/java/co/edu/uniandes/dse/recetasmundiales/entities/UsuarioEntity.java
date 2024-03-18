@@ -27,7 +27,7 @@ public class UsuarioEntity extends BaseEntity {
     private String nacionalidad;
 
     @PodamExclude
-    @OneToMany(mappedBy = "usuario", cascade = CascadeType.PERSIST, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "usuario", fetch = FetchType.LAZY)
     private List<RecetaEntity> recetas = new ArrayList<>();
 
     @PodamExclude
