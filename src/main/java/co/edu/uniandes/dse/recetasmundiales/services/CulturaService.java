@@ -115,7 +115,7 @@ public class CulturaService {
         if (culturaEntity.isEmpty())
                 throw new EntityNotFoundException(errNotfound + culturaId);
 
-        if (cultura.getNombre() == null)
+        if (!validateStringAttribute(cultura.getNombre()))
                 throw new IllegalOperationException(errName);
 
         if (!validateStringAttribute(cultura.getDescripcion()))
@@ -170,7 +170,7 @@ public class CulturaService {
 	 * @return true if the attribute is valid
 	 */
     private boolean validateStringAttribute(String pAttribute) {
-		return !(pAttribute == null || pAttribute.equals(" "));
+		return !(pAttribute == null || pAttribute.equals(""));
 	}
 
 }

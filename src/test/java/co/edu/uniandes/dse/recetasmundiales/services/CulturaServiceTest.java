@@ -21,6 +21,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import co.edu.uniandes.dse.recetasmundiales.entities.CulturaEntity;
+import co.edu.uniandes.dse.recetasmundiales.entities.PaisEntity;
 import co.edu.uniandes.dse.recetasmundiales.entities.RecetaEntity;
 import co.edu.uniandes.dse.recetasmundiales.exceptions.EntityNotFoundException;
 import co.edu.uniandes.dse.recetasmundiales.exceptions.IllegalOperationException;
@@ -82,8 +83,14 @@ public class CulturaServiceTest {
 
         RecetaEntity recetaEntity = factory.manufacturePojo(RecetaEntity.class);
         entityManager.persist(recetaEntity);
+		PaisEntity paisEntity = factory.manufacturePojo(PaisEntity.class); 
+		entityManager.persist(paisEntity); 
+
         recetaEntity.getCulturas().add(culturaList.get(0));
         culturaList.get(0).getRecetas().add(recetaEntity);
+
+		paisEntity.getCulturas().add(culturaList.get(0)); 
+		culturaList.get(0).getPaises().add(paisEntity); 
 	}
 
     /**
@@ -125,10 +132,12 @@ public class CulturaServiceTest {
     void testCreateCulturaWithEmptyName() {
         assertThrows(IllegalOperationException.class, () -> {
                 CulturaEntity newEntity = factory.manufacturePojo(CulturaEntity.class);
-                newEntity.setNombre(" ");
+                newEntity.setNombre("");
                 culturaService.createCultura(newEntity);
         });
     }
+
+
 
     /**
 	 * Tests agains creating a Culture with a repeated name
@@ -165,7 +174,7 @@ public class CulturaServiceTest {
     void testCreateCulturaWithEmptyDescription() {
         assertThrows(IllegalOperationException.class, () -> {
                 CulturaEntity newEntity = factory.manufacturePojo(CulturaEntity.class);
-                newEntity.setDescripcion(" ");
+                newEntity.setDescripcion("");
                 culturaService.createCultura(newEntity);
         });
     }
@@ -191,7 +200,7 @@ public class CulturaServiceTest {
     void testCreateCulturaWithEmptyUrlPhoto() {
         assertThrows(IllegalOperationException.class, () -> {
                 CulturaEntity newEntity = factory.manufacturePojo(CulturaEntity.class);
-                newEntity.setUrlFoto(" ");
+                newEntity.setUrlFoto("");
                 culturaService.createCultura(newEntity);
         });
     }
@@ -258,7 +267,92 @@ public class CulturaServiceTest {
         assertEquals(entity.getNombre(), resp.getNombre());
 		assertEquals(entity.getDescripcion(), resp.getDescripcion());
 		assertEquals(entity.getUrlFoto(), resp.getUrlFoto());
+
 	}
+
+	/**
+     * Test to verify that updating a CulturaEntity with a null nombre attribute throws IllegalOperationException.
+     */
+    @Test
+    void testUpdateCulturaWithNullNombre() {
+        assertThrows(IllegalOperationException.class, () -> {
+            CulturaEntity entity = culturaList.get(0);
+            CulturaEntity pojoEntity = factory.manufacturePojo(CulturaEntity.class);
+            pojoEntity.setId(entity.getId());
+            pojoEntity.setNombre(null);
+            culturaService.updateCultura(entity.getId(), pojoEntity);
+        });
+    }
+
+	/**
+     * Test to verify that updating a CulturaEntity with an empty nombre attribute throws IllegalOperationException.
+     */
+    @Test
+    void testUpdateCulturaWithEmptyNombre() {
+        assertThrows(IllegalOperationException.class, () -> {
+            CulturaEntity entity = culturaList.get(0);
+            CulturaEntity pojoEntity = factory.manufacturePojo(CulturaEntity.class);
+            pojoEntity.setId(entity.getId());
+            pojoEntity.setNombre("");
+            culturaService.updateCultura(entity.getId(), pojoEntity);
+        });
+    }
+
+	/**
+     * Test to verify that updating a CulturaEntity with a null descripcion attribute throws IllegalOperationException.
+     */
+    @Test
+    void testUpdateCulturaWithNullDescripcion() {
+        assertThrows(IllegalOperationException.class, () -> {
+            CulturaEntity entity = culturaList.get(0);
+            CulturaEntity pojoEntity = factory.manufacturePojo(CulturaEntity.class);
+            pojoEntity.setId(entity.getId());
+            pojoEntity.setDescripcion(null);
+            culturaService.updateCultura(entity.getId(), pojoEntity);
+        });
+    }
+
+	/**
+     * Test to verify that updating a CulturaEntity with an empty descripcion attribute throws IllegalOperationException.
+     */
+    @Test
+    void testUpdateCulturaWithEmptyDescripcion() {
+        assertThrows(IllegalOperationException.class, () -> {
+            CulturaEntity entity = culturaList.get(0);
+            CulturaEntity pojoEntity = factory.manufacturePojo(CulturaEntity.class);
+            pojoEntity.setId(entity.getId());
+            pojoEntity.setDescripcion("");
+            culturaService.updateCultura(entity.getId(), pojoEntity);
+        });
+    }
+
+	/**
+     * Test to verify that updating a CulturaEntity with a null urlFoto attribute throws IllegalOperationException.
+     */
+    @Test
+    void testUpdateCulturaWithNullUrlFoto() {
+        assertThrows(IllegalOperationException.class, () -> {
+            CulturaEntity entity = culturaList.get(0);
+            CulturaEntity pojoEntity = factory.manufacturePojo(CulturaEntity.class);
+            pojoEntity.setId(entity.getId());
+            pojoEntity.setUrlFoto(null);
+            culturaService.updateCultura(entity.getId(), pojoEntity);
+        });
+    }
+
+	/**
+     * Test to verify that updating a CulturaEntity with an empty urlFoto attribute throws IllegalOperationException.
+     */
+    @Test
+    void testUpdateCulturaWithEmptyUrlFoto() {
+        assertThrows(IllegalOperationException.class, () -> {
+            CulturaEntity entity = culturaList.get(0);
+            CulturaEntity pojoEntity = factory.manufacturePojo(CulturaEntity.class);
+            pojoEntity.setId(entity.getId());
+            pojoEntity.setUrlFoto("");
+            culturaService.updateCultura(entity.getId(), pojoEntity);
+        });
+    }
 
     /**
      * 
@@ -300,10 +394,22 @@ public class CulturaServiceTest {
 
 	/**
      * 
-	 * Test to against the deletion of a Culture that has recipes
+	 * Test against the deletion of a Culture that has recipes
 	 */
 	@Test
 	void testDeleteCulturaWithReceta() {
+		assertThrows(IllegalOperationException.class, () -> {
+			CulturaEntity entity = culturaList.get(0);
+			culturaService.deleteCulture(entity.getId());
+		});
+	}
+
+	/**
+     * 
+	 * Test against the deletion of a Culture that has countries
+	 */
+	@Test
+	void testDeleteCulturaWithPais() {
 		assertThrows(IllegalOperationException.class, () -> {
 			CulturaEntity entity = culturaList.get(0);
 			culturaService.deleteCulture(entity.getId());
