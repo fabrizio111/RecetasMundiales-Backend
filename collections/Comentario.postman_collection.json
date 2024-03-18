@@ -86,6 +86,156 @@
 			]
 		},
 		{
+			"name": "Crear una cultura",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"cultura_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"la cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear una cultura",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"la cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/culturas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Crear un ingrediente",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"ingrediente_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"sal\",\r\n    \"urlFoto\": \"https://media.istockphoto.com/id/1348072128/es/foto/flor-de-sal-de-guerande-francia-sal-marina-natural-tradicional-francesa-de-alta-calidad-a-mano.jpg?s=1024x1024&w=is&k=20&c=uZ3pHnoTLMtUeI-_x9tg8NsgF0qcTX4z29LpIeg-pbc=\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/ingredientes",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"ingredientes"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear un ingrediente",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"sal\",\r\n    \"urlFoto\": \"https://media.istockphoto.com/id/1348072128/es/foto/flor-de-sal-de-guerande-francia-sal-marina-natural-tradicional-francesa-de-alta-calidad-a-mano.jpg?s=1024x1024&w=is&k=20&c=uZ3pHnoTLMtUeI-_x9tg8NsgF0qcTX4z29LpIeg-pbc=\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/ingredientes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"ingredientes"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
 			"name": "Crear una receta",
 			"event": [
 				{
@@ -109,7 +259,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"nombre\": \"Arroz con pollo\",\r\n    \"descripcion\": \"Arroz con pollo delicioso, casero y facil de hacer\",\r\n    \"procesoPreparacion\": \"1.Coloca el aceite en una olla grande a fuego bajo. Sofríe los tres pimentones picados, el ajo y la cebolla cabezona y revuelve hasta que tomen un color doradito. 2.Agrega las 3 tazas de arroz, lo importante es revolver muy bien.\"  ,\r\n    \"urlVideo\": \"https://www.youtube.com/watch?v=_B9CiqKJYR8\",\r\n    \"calificacionPromedio\": 4.5,\r\n    \"usuario\":{\r\n        \"id\": 1\r\n    }\r\n}",
+					"raw": "{\r\n    \"nombre\": \"Arroz con pollo\",\r\n    \"descripcion\": \"Arroz con pollo delicioso, casero y facil de hacer\",\r\n    \"procesoPreparacion\": \"1.Coloca el aceite en una olla grande a fuego bajo. Sofríe los tres pimentones picados, el ajo y la cebolla cabezona y revuelve hasta que tomen un color doradito. 2.Agrega las 3 tazas de arroz, lo importante es revolver muy bien.\"  ,\r\n    \"urlVideo\": \"https://www.youtube.com/watch?v=_B9CiqKJYR8\",\r\n    \"calificacionPromedio\": 4.5,\r\n    \"usuario\":{\r\n        \"id\": {{usuario_id}}\r\n    },\r\n    \"ingredientes\": [{\"id\": {{ingrediente_id_1}}}],\r\n    \"culturas\": [{\"id\": {{cultura_id_1}}}]\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -134,7 +284,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"nombre\": \"Arroz con pollo\",\r\n    \"descripcion\": \"Arroz con pollo delicioso, casero y facil de hacer\",\r\n    \"procesoPreparacion\": \"1.Coloca el aceite en una olla grande a fuego bajo. Sofríe los tres pimentones picados, el ajo y la cebolla cabezona y revuelve hasta que tomen un color doradito. 2.Agrega las 3 tazas de arroz, lo importante es revolver muy bien.\"  ,\r\n    \"urlVideo\": \"https://www.youtube.com/watch?v=_B9CiqKJYR8\",\r\n    \"calificacionPromedio\": 4.5\r\n}",
+							"raw": "{\r\n    \"nombre\": \"Arroz con pollo\",\r\n    \"descripcion\": \"Arroz con pollo delicioso, casero y facil de hacer\",\r\n    \"procesoPreparacion\": \"1.Coloca el aceite en una olla grande a fuego bajo. Sofríe los tres pimentones picados, el ajo y la cebolla cabezona y revuelve hasta que tomen un color doradito. 2.Agrega las 3 tazas de arroz, lo importante es revolver muy bien.\"  ,\r\n    \"urlVideo\": \"https://www.youtube.com/watch?v=_B9CiqKJYR8\",\r\n    \"calificacionPromedio\": 4.5,\r\n    \"usuario\":{\r\n        \"id\": 1\r\n    },\r\n    \"ingredientes\": [{\"id\": {{ingrediente_id_1}}}],\r\n    \"culturas\": [{\"id\": {{cultura_id_1}}}]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -199,15 +349,15 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/recetas/{{recetaId}}/usuarios/{{usuarioId}}/comentarios",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
 						"recetas",
-						"{{recetaId}}",
+						"{{receta_id}}",
 						"usuarios",
-						"{{usuarioId}}",
+						"{{usuario_id}}",
 						"comentarios"
 					]
 				}
@@ -234,15 +384,15 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/recetas/{recetaId}/usuarios/{usuarioId}/comentarios",
+							"raw": "{{baseUrl}}/recetas/{{receta_Id}}/usuarios/{{usuario_Id}}/comentarios",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
 								"recetas",
-								"{recetaId}",
+								"{{receta_Id}}",
 								"usuarios",
-								"{usuarioId}",
+								"{{usuario_Id}}",
 								"comentarios"
 							]
 						}
@@ -290,15 +440,15 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/recetas/{{recetaId}}/usuarios/{{usuarioId}}/comentarios",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
 						"recetas",
-						"{{recetaId}}",
+						"{{receta_id}}",
 						"usuarios",
-						"{{usuarioId}}",
+						"{{usuario_id}}",
 						"comentarios"
 					]
 				}
@@ -319,15 +469,15 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/recetas/{{recetaId}}/usuarios/{{usuarioId}}/comentarios",
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
 								"recetas",
-								"{{recetaId}}",
+								"{{receta_id}}",
 								"usuarios",
-								"{{usuarioId}}",
+								"{{usuario_id}}",
 								"comentarios"
 							]
 						}
@@ -375,15 +525,15 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/recetas/{{recetaId}}/usuarios/{{usuarioId}}/comentarios",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
 						"recetas",
-						"{{recetaId}}",
+						"{{receta_id}}",
 						"usuarios",
-						"{{usuarioId}}",
+						"{{usuario_id}}",
 						"comentarios"
 					]
 				}
@@ -404,15 +554,15 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/recetas/{{recetaId}}/usuarios/{{usuarioId}}/comentarios",
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
 								"recetas",
-								"{{recetaId}}",
+								"{{receta_id}}",
 								"usuarios",
-								"{{usuarioId}}",
+								"{{usuario_id}}",
 								"comentarios"
 							]
 						}
@@ -460,15 +610,15 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/recetas/{{recetaId}}/usuarios/{{usuarioId}}/comentarios",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
 						"recetas",
-						"{{recetaId}}",
+						"{{receta_id}}",
 						"usuarios",
-						"{{usuarioId}}",
+						"{{usuario_id}}",
 						"comentarios"
 					]
 				}
@@ -489,15 +639,15 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/recetas/{{recetaId}}/usuarios/{{usuarioId}}/comentarios",
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
 								"recetas",
-								"{{recetaId}}",
+								"{{receta_id}}",
 								"usuarios",
-								"{{usuarioId}}",
+								"{{usuario_id}}",
 								"comentarios"
 							]
 						}
@@ -545,15 +695,15 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/recetas/{{recetaId}}/usuarios/{{usuarioId}}/comentarios",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
 						"recetas",
-						"{{recetaId}}",
+						"{{receta_id}}",
 						"usuarios",
-						"{{usuarioId}}",
+						"{{usuario_id}}",
 						"comentarios"
 					]
 				}
@@ -574,15 +724,15 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/recetas/{{recetaId}}/usuarios/{{usuarioId}}/comentarios",
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
 								"recetas",
-								"{{recetaId}}",
+								"{{receta_id}}",
 								"usuarios",
-								"{{usuarioId}}",
+								"{{usuario_id}}",
 								"comentarios"
 							]
 						}
@@ -637,15 +787,15 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/recetas/{{recetaId}}/usuarios/{{usuarioId}}/comentarios",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
 						"recetas",
-						"{{recetaId}}",
+						"{{receta_id}}",
 						"usuarios",
-						"{{usuarioId}}",
+						"{{usuario_id}}",
 						"comentarios"
 					]
 				}
@@ -672,15 +822,15 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/recetas/{{recetaId}}/usuarios/{{usuarioId}}/comentarios",
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
 								"recetas",
-								"{{recetaId}}",
+								"{{receta_id}}",
 								"usuarios",
-								"{{usuarioId}}",
+								"{{usuario_id}}",
 								"comentarios"
 							]
 						}
@@ -728,7 +878,7 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/recetas/0/usuarios/{{usuarioId}}/comentarios",
+					"raw": "{{baseUrl}}/recetas/0/usuarios/{{usuario_id}}/comentarios",
 					"host": [
 						"{{baseUrl}}"
 					],
@@ -736,7 +886,7 @@
 						"recetas",
 						"0",
 						"usuarios",
-						"{{usuarioId}}",
+						"{{usuario_id}}",
 						"comentarios"
 					]
 				}
@@ -757,7 +907,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/recetas/0/usuarios/{usuarioId}/comentarios",
+							"raw": "{{baseUrl}}/recetas/0/usuarios/{{usuario_id}}/comentarios",
 							"host": [
 								"{{baseUrl}}"
 							],
@@ -765,7 +915,7 @@
 								"recetas",
 								"0",
 								"usuarios",
-								"{usuarioId}",
+								"{{usuario_id}}",
 								"comentarios"
 							]
 						}
@@ -1946,6 +2096,238 @@
 					},
 					"status": "Not Found",
 					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar una receta",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un comentario",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/comentarios/{{comentario_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"comentarios",
+								"{{comentario_id}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar un ingrediente",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/ingredientes/{{ingrediente_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"ingredientes",
+						"{{ingrediente_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un comentario",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/comentarios/{{comentario_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"comentarios",
+								"{{comentario_id}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar una cultura",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas",
+						"{{cultura_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un comentario",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/comentarios/{{comentario_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"comentarios",
+								"{{comentario_id}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar un usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/usuarios/{{usuario_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"usuarios",
+						"{{usuario_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un comentario",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/comentarios/{{comentario_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"comentarios",
+								"{{comentario_id}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
 					"_postman_previewlanguage": null,
 					"header": null,
 					"cookie": [],
