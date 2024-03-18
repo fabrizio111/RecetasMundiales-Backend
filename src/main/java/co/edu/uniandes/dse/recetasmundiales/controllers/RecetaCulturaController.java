@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import co.edu.uniandes.dse.recetasmundiales.dto.CulturaDTO;
+import co.edu.uniandes.dse.recetasmundiales.dto.CulturaDetailDTO;
 import co.edu.uniandes.dse.recetasmundiales.dto.RecetaDTO;
 import co.edu.uniandes.dse.recetasmundiales.entities.CulturaEntity;
 import co.edu.uniandes.dse.recetasmundiales.entities.RecetaEntity;
@@ -60,9 +61,9 @@ public class RecetaCulturaController {
 	 */
 	@GetMapping(value = "/{recetaId}/recetas")
 	@ResponseStatus(code = HttpStatus.OK)
-	public List<CulturaDTO> getCulturas(@PathVariable("recetaId") Long recetaId) throws EntityNotFoundException {
+	public List<CulturaDetailDTO> getCulturas(@PathVariable("recetaId") Long recetaId) throws EntityNotFoundException {
 		List<CulturaEntity> culturaEntity = recetaCulturaService.getCulturas(recetaId);
-		return modelMapper.map(culturaEntity, new TypeToken<List<CulturaDTO>>() {
+		return modelMapper.map(culturaEntity, new TypeToken<List<CulturaDetailDTO>>() {
 		}.getType());
 	}
 
@@ -77,10 +78,10 @@ public class RecetaCulturaController {
 	 */
 	@GetMapping(value = "/{recetaId}/recetas/{culturaId}")
 	@ResponseStatus(code = HttpStatus.OK)
-	public CulturaDTO getCultura(@PathVariable("recetaId") Long recetaId, @PathVariable("culturaId") Long culturaId)
+	public CulturaDetailDTO getCultura(@PathVariable("recetaId") Long recetaId, @PathVariable("culturaId") Long culturaId)
 			throws EntityNotFoundException, IllegalOperationException {
 		CulturaEntity culturaEntity = recetaCulturaService.getCultura(culturaId, recetaId);
-		return modelMapper.map(culturaEntity, CulturaDTO.class);
+		return modelMapper.map(culturaEntity, CulturaDetailDTO.class);
 	}
 
     /**
