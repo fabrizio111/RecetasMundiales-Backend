@@ -51,7 +51,7 @@ public class RecetaController {
     @PostMapping
     @ResponseStatus(code = HttpStatus.CREATED)
     public RecetaDTO create(@RequestBody RecetaDetailDTO recetaDTO)
-            throws IllegalOperationException, EntityNotFoundException {
+            throws IllegalOperationException {
         RecetaEntity recetaEntity = recetaService.createReceta(modelMapper.map(recetaDTO, RecetaEntity.class));
         return modelMapper.map(recetaEntity, RecetaDTO.class);
     }
