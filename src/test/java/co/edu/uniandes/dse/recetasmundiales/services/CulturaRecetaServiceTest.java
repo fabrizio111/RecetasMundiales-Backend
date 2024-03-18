@@ -26,75 +26,100 @@ import uk.co.jemos.podam.api.PodamFactoryImpl;
 @ExtendWith(SpringExtension.class)
 @DataJpaTest
 @Transactional
-@Import(RecetaCulturaService.class)
+@Import({ CulturaService.class, CulturaRecetaService.class })
 public class CulturaRecetaServiceTest {
     @Autowired
     private TestEntityManager entityManager;
 
-    @Autowired 
-    private RecetaCulturaService recetaCulturaService;
+    @Autowired
+    private CulturaRecetaService culturaRecetaService;
 
     private PodamFactory factory = new PodamFactoryImpl();
 
     private List<RecetaEntity> recetasList = new ArrayList<>();
-
-	private List<CulturaEntity> culturasList = new ArrayList<>();
+    private List<CulturaEntity> culturasList = new ArrayList<>();
 
     @BeforeEach
-	void setUp() {
-		clearData();
-		insertData();
-	}
+    void setUp() {
+        clearData();
+        insertData();
+    }
 
     private void clearData() {
         entityManager.getEntityManager().createQuery("delete from PaisEntity").executeUpdate();
-		entityManager.getEntityManager().createQuery("delete from RecetaEntity").executeUpdate();
-		entityManager.getEntityManager().createQuery("delete from CulturaEntity").executeUpdate();
-	}
+        entityManager.getEntityManager().createQuery("delete from RecetaEntity").executeUpdate();
+        entityManager.getEntityManager().createQuery("delete from CulturaEntity").executeUpdate();
+    }
 
     private void insertData() {
-		for (int i = 0; i < 3; i++) {
-            CulturaEntity cultura = factory.manufacturePojo(CulturaEntity.class);
-            entityManager.persist(cultura);
-            culturasList.add(cultura);
-        }
         for (int i = 0; i < 3; i++) {
             RecetaEntity receta = factory.manufacturePojo(RecetaEntity.class);
             entityManager.persist(receta);
             recetasList.add(receta);
+        }
+        for (int i = 0; i < 3; i++) {
+            CulturaEntity entity = factory.manufacturePojo(CulturaEntity.class);
+            entityManager.persist(entity);
+            culturasList.add(entity);
             if (i == 0) {
-                culturasList.get(i).setRecetas(recetasList);
-                receta.getCulturas().add(culturasList.get(i));
+                recetasList.get(i).setCulturas(culturasList);
+                entity.getRecetas().add(recetasList.get(i));
             }
         }
     }
 
     @Test
-    void testGetCultura() throws EntityNotFoundException, IllegalOperationException {
-        RecetaEntity entity = recetasList.get(0);
-        CulturaEntity culturaEntity = culturasList.get(0);
-
-        CulturaEntity ans = recetaCulturaService.getCultura(entity.getId(), culturaEntity.getId());
-        assertEquals(culturaEntity.getId(), ans.getId());
-        assertEquals(culturaEntity.getRecetas(), ans.getRecetas());
-        assertEquals(culturaEntity.getNombre(), ans.getNombre());
-        assertEquals(culturaEntity.getDescripcion(), ans.getDescripcion());
-        assertEquals(culturaEntity.getUrlFoto(), ans.getUrlFoto());
+    void testGetRecetas() throws EntityNotFoundException {
+        List<RecetaEntity> list = culturaRecetaService.getRecetas(culturasList.get(0).getId());
+        assertEquals(1, list.size());
     }
 
     @Test
-    void testGetInvalidCultura() {
-        assertThrows(EntityNotFoundException.class, ()->{
-            recetaCulturaService.getCultura(recetasList.get(0).getId(), 0L);
+    void testGetRecetasInvalidCultura() {
+        assertThrows(EntityNotFoundException.class, () -> {
+            // Attempt to retrieve recetas for an invalid cultura ID
+            culturaRecetaService.getRecetas(0L);
         });
     }
 
     @Test
-    void testGetCulturaInvalidReceta() {
+    void testGetReceta() throws EntityNotFoundException, IllegalOperationException {
+        CulturaEntity culturaEntity = culturasList.get(0); // Assuming you have a list of culturas
+        RecetaEntity recetaEntity = recetasList.get(0); // Assuming you have a list of recetas
+
+        RecetaEntity response = culturaRecetaService.getReceta(culturaEntity.getId(), recetaEntity.getId());
+
+        assertEquals(recetaEntity.getId(), response.getId());
+        assertEquals(recetaEntity.getNombre(), response.getNombre());
+        assertEquals(recetaEntity.getComentarios(), response.getComentarios());
+        assertEquals(recetaEntity.getDescripcion(), response.getDescripcion());
+        assertEquals(recetaEntity.getProcesoPreparacion(), response.getProcesoPreparacion());
+    }
+
+    @Test
+    void testGetRecetaInvalidCultura() {
         assertThrows(EntityNotFoundException.class, () -> {
-            CulturaEntity culturaEntity = culturasList.get(0);
-            recetaCulturaService.getCultura(0L, culturaEntity.getId());
+            RecetaEntity recetaEntity = recetasList.get(0); // Assuming you have a list of recetas
+            culturaRecetaService.getReceta(0L, recetaEntity.getId());
+        });
+    }
+
+    @Test
+    void testGetInvalidReceta() {
+        assertThrows(EntityNotFoundException.class, () -> {
+            CulturaEntity culturaEntity = culturasList.get(0); // Assuming you have a list of culturas
+            culturaRecetaService.getReceta(culturaEntity.getId(), 0L);
+        });
+    }
+
+    @Test
+    void testGetNotAssociatedReceta() {
+        assertThrows(IllegalOperationException.class, () -> {
+            CulturaEntity culturaEntity = culturasList.get(0); // Assuming you have a list of culturas
+            RecetaEntity recetaEntity = factory.manufacturePojo(RecetaEntity.class);
+            entityManager.persist(recetaEntity);
+
+            culturaRecetaService.getReceta(culturaEntity.getId(), recetaEntity.getId());
         });
     }
 }
-
