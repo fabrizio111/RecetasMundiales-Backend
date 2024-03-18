@@ -7,18 +7,317 @@
 	},
 	"item": [
 		{
+			"name": "Crear una cultura",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"cultura_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Asiatica\",\r\n    \"descripcion\": \"La cultura gastronómica asiática es una fusión de sabores\",\r\n    \"urlFoto\": \"https://i.postimg.cc/g24KvYB9/image-2024-03-03-225512670.png\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear una cultura",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"Asiatica\",\r\n    \"descripcion\": \"La cultura gastronómica asiática es una fusión de sabores, técnicas y tradiciones culinarias que ofrecen una amplia gama de experiencias culinarias. Desde la delicadeza de la cocina japonesa hasta la explosión de especias en la cocina tailandesa, cada región ofrece una experiencia única y apasionante. Los ingredientes frescos, las especias y las técnicas de cocción distintivas son características clave de esta vibrante cultura gastronómica.\",\r\n    \"urlFoto\": \"https://i.postimg.cc/g24KvYB9/image-2024-03-03-225512670.png\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/culturas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"id\": 1,\r\n    \"nombre\": \"Asiatica\",\r\n    \"descripcion\": \"La cultura gastronómica asiática es una fusión de sabores\",\r\n    \"urlFoto\": \"https://i.postimg.cc/g24KvYB9/image-2024-03-03-225512670.png\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Crear una cultura 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"cultura_id_2\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Mediterranea\",\r\n    \"descripcion\": \"La cultura gastronómica asiática es la combinacion de culturas europeas\",\r\n    \"urlFoto\": \"https://i.postimg.cc/g24KvYB9/image-2024-03-03-225512670.png\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear una cultura",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"Asiatica\",\r\n    \"descripcion\": \"La cultura gastronómica asiática es una fusión de sabores, técnicas y tradiciones culinarias que ofrecen una amplia gama de experiencias culinarias. Desde la delicadeza de la cocina japonesa hasta la explosión de especias en la cocina tailandesa, cada región ofrece una experiencia única y apasionante. Los ingredientes frescos, las especias y las técnicas de cocción distintivas son características clave de esta vibrante cultura gastronómica.\",\r\n    \"urlFoto\": \"https://i.postimg.cc/g24KvYB9/image-2024-03-03-225512670.png\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/culturas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"id\": 2,\r\n    \"nombre\": \"Mediterranea\",\r\n    \"descripcion\": \"La cultura gastronómica asiática es la combinacion de culturas europeas\",\r\n    \"urlFoto\": \"https://i.postimg.cc/g24KvYB9/image-2024-03-03-225512670.png\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Crear un pais",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"pais_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Tailandia\",\r\n    \"urlFoto\": \"https://commons.wikimedia.org/wiki/File:Flag_of_Thailand.svg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/paises",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"paises"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear un pais",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"Colombia\",\r\n    \"urlFoto\": \"https://commons.wikimedia.org/wiki/File:Flag_of_Colombia.svg\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/paises",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"paises"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"id\": 2,\r\n    \"nombre\": \"Tailandia\",\r\n    \"urlFoto\": \"https://commons.wikimedia.org/wiki/File:Flag_of_Thailand.svg\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Agregar un pais a una cultura",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}/paises/{{pais_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas",
+						"{{cultura_id_1}}",
+						"paises",
+						"{{pais_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Agregar un pais a una cultura",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}/paises/{{pais_id_1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas",
+								"{{cultura_id_1}}",
+								"paises",
+								"{{pais_id_1}}"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"id\": 1,\r\n    \"nombre\": \"Asiatica\",\r\n    \"descripcion\": \"La cultura gastronómica asiática es una fusión de sabores\",\r\n    \"urlFoto\": \"https://i.postimg.cc/g24KvYB9/image-2024-03-03-225512670.png\",\r\n    \"paises\": [\r\n        {\r\n                \"id\": 2,\r\n                \"nombre\": \"Tailandia\",\r\n                \"urlFoto\": \"https://commons.wikimedia.org/wiki/File:Flag_of_Thailand.svg\"\r\n        }\r\n    ]\r\n}"
+				}
+			]
+		},
+		{
 			"name": "Obtener una cultura de un pais",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"request": {
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "{{baseUrl}}/paises/{{pais_id}}/culturas/{{cultura_id_1}}",
+					"raw": "{{baseUrl}}/paises/{{pais_id_1}}/culturas/{{cultura_id_1}}",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
 						"paises",
-						"{{pais_id}}",
+						"{{pais_id_1}}",
 						"culturas",
 						"{{cultura_id_1}}"
 					]
@@ -31,13 +330,13 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/paises/{{pais_id}}/culturas/{{cultura_id_1}}",
+							"raw": "{{baseUrl}}/paises/{{pais_id_1}}/culturas/{{cultura_id_1}}",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
 								"paises",
-								"{{pais_id}}",
+								"{{pais_id_1}}",
 								"culturas",
 								"{{cultura_id_1}}"
 							]
@@ -54,17 +353,36 @@
 		},
 		{
 			"name": "Obtener las culturas de un pais",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Numero de culturas > ' + 0, function () {\r",
+							"   var data = pm.response.json()\r",
+							"   pm.expect(data.length).to.greaterThan(0)\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"request": {
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "{{baseUrl}}/paises/{{pais_id}}/culturas",
+					"raw": "{{baseUrl}}/paises/{{pais_id_1}}/culturas",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
 						"paises",
-						"{{pais_id}}",
+						"{{pais_id_1}}",
 						"culturas"
 					]
 				}
@@ -76,13 +394,13 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/paises/{{pais_id}}/culturas",
+							"raw": "{{baseUrl}}/paises/{{pais_id_1}}/culturas",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
 								"paises",
-								"{{pais_id}}",
+								"{{pais_id_1}}",
 								"culturas"
 							]
 						}
@@ -98,17 +416,36 @@
 		},
 		{
 			"name": "Obtener una cultura que no existe de un pais",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"Culture not found\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"request": {
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "{{baseUrl}}/paises/{{pais_id}}/culturas/0",
+					"raw": "{{baseUrl}}/paises/{{pais_id_1}}/culturas/0",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
 						"paises",
-						"{{pais_id}}",
+						"{{pais_id_1}}",
 						"culturas",
 						"0"
 					]
@@ -144,17 +481,36 @@
 		},
 		{
 			"name": "Obtener una cultura que no está asociada a un pais",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"The culture is not associated to the country\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"request": {
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "{{baseUrl}}/paises/{{pais_id}}/culturas/{{cultura_id_2}}",
+					"raw": "{{baseUrl}}/paises/{{pais_id_1}}/culturas/{{cultura_id_2}}",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
 						"paises",
-						"{{pais_id}}",
+						"{{pais_id_1}}",
 						"culturas",
 						"{{cultura_id_2}}"
 					]
@@ -185,6 +541,234 @@
 					"header": null,
 					"cookie": [],
 					"body": "{\r\n    \"apierror\": {\r\n        \"status\": \"PRECONDITION_FAILED\",\r\n        \"timestamp\": \"21-02-2023 10:19:03\",\r\n        \"message\": \"The culture is not associated to the country\"\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Borrar un pais de una cultura Copy",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}/paises/{{pais_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas",
+						"{{cultura_id_1}}",
+						"paises",
+						"{{pais_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un pais de una cultura",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}/paises/{{pais_id_1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas",
+								"{{cultura_id_1}}",
+								"paises",
+								"{{pais_id_1}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar un pais",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/paises/{{pais_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"paises",
+						"{{pais_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un pais",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/paises/{{pais_id_1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"paises",
+								"{{pais_id_1}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar una cultura",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas",
+						"{{cultura_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar una cultura",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas",
+								"{{cultura_id_1}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar una cultura 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/culturas/{{cultura_id_2}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas",
+						"{{cultura_id_2}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar una cultura",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas",
+								"{{cultura_id_1}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
 				}
 			]
 		}
