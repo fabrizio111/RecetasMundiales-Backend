@@ -41,6 +41,7 @@ public class RecetaIngredienteService {
         }
 
         ingredienteEntity.get().getRecetas().add(recetaEntity.get());
+        recetaEntity.get().getIngredientes().add(ingredienteEntity.get());
         log.info("Termina proceso de asociarle un ingrediente a la receta con id = {0}", ingredienteId);
         return ingredienteEntity.get();
     }
@@ -64,7 +65,7 @@ public class RecetaIngredienteService {
                 ingredienteEntity.get().getRecetas().add(recetaEntity.get());
             }
         }
-        log.info("Finaliza proceso de reemplazar los ingredientes asociados a la recera con id = {0}", recetaId);
+        log.info("Finaliza proceso de reemplazar los ingredientes asociados a la receta con id = {0}", recetaId);
         recetaEntity.get().setIngredientes(ingredientes);
         return recetaEntity.get().getIngredientes();
     }

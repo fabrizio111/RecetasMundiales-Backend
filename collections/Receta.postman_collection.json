@@ -221,7 +221,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"nombre\": \"Pollo frito\",\r\n    \"descripcion\": \"Pollo frito crujiente, receta paso a paso\",\r\n    \"procesoPreparacion\": \"1.Separar los muslos de los encuentros. De esta forma la cocción será más rápida. 2.Combinar el pollo con el Sabor y Color MAGGI®, la paprika ahumada, la sal, la pimienta, el buttermilk y dejar marinar 3 horas o por toda una noche.\",\r\n    \"urlVideo\": \"https://www.youtube.com/watch?v=8YcYn4jdeOs\",\r\n    \"calificacionPromedio\": 4.7,\r\n    \"ingredientes\": [{\"id\": {{ingrediente_id_1}}}],\r\n    \"culturas\": [{\"id\": {{cultura_id_1}}}]\r\n}",
+							"raw": "{\r\n    \"nombre\": \"Pollo frito\",\r\n    \"descripcion\": \"Pollo frito crujiente, receta paso a paso\",\r\n    \"procesoPreparacion\": \"1.Separar los muslos de los encuentros. De esta forma la cocción será más rápida. 2.Combinar el pollo con el Sabor y Color MAGGI®, la paprika ahumada, la sal, la pimienta, el buttermilk y dejar marinar 3 horas o por toda una noche.\",\r\n    \"urlVideo\": \"https://www.youtube.com/watch?v=8YcYn4jdeOs\",\r\n    \"calificacionPromedio\": 4.7\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
