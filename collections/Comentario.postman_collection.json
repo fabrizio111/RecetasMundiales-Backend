@@ -8,15 +8,325 @@
 	},
 	"item": [
 		{
-			"name": "Crear un comentario",
+			"name": "Crear un usuario",
 			"event": [
 				{
 					"listen": "test",
 					"script": {
 						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"usuario_id\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"login\": \"usuario@prueba.com\",\r\n    \"urlFotoPerfil\": \"https://www.shutterstock.com/image-photo/smiling-man-blue-shirt-standing-crossed-1169703283\",\r\n    \"bio\": \"Soy de Cali, me encanta la cocina.\",\r\n    \"nacionalidad\": \"Colombia\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/usuarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"usuarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear un usuario",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"login\": \"usuario@prueba.com\",\r\n    \"urlFotoPerfil\": \"https://www.shutterstock.com/image-photo/smiling-man-blue-shirt-standing-crossed-1169703283\",\r\n    \"bio\": \"Soy de Cali, me encanta la cocina.\",\r\n    \"nacionalidad\": \"Colombia\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/usuarios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"usuarios"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Crear una cultura",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"cultura_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"la cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear una cultura",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"la cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/culturas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"culturas"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Crear un ingrediente",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"ingrediente_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"sal\",\r\n    \"urlFoto\": \"https://media.istockphoto.com/id/1348072128/es/foto/flor-de-sal-de-guerande-francia-sal-marina-natural-tradicional-francesa-de-alta-calidad-a-mano.jpg?s=1024x1024&w=is&k=20&c=uZ3pHnoTLMtUeI-_x9tg8NsgF0qcTX4z29LpIeg-pbc=\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/ingredientes",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"ingredientes"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear un ingrediente",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"sal\",\r\n    \"urlFoto\": \"https://media.istockphoto.com/id/1348072128/es/foto/flor-de-sal-de-guerande-francia-sal-marina-natural-tradicional-francesa-de-alta-calidad-a-mano.jpg?s=1024x1024&w=is&k=20&c=uZ3pHnoTLMtUeI-_x9tg8NsgF0qcTX4z29LpIeg-pbc=\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/ingredientes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"ingredientes"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Crear una receta",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"receta_id\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Arroz con pollo\",\r\n    \"descripcion\": \"Arroz con pollo delicioso, casero y facil de hacer\",\r\n    \"procesoPreparacion\": \"1.Coloca el aceite en una olla grande a fuego bajo. Sofríe los tres pimentones picados, el ajo y la cebolla cabezona y revuelve hasta que tomen un color doradito. 2.Agrega las 3 tazas de arroz, lo importante es revolver muy bien.\"  ,\r\n    \"urlVideo\": \"https://www.youtube.com/watch?v=_B9CiqKJYR8\",\r\n    \"calificacionPromedio\": 4.5,\r\n    \"usuario\":{\r\n        \"id\": {{usuario_id}}\r\n    },\r\n    \"ingredientes\": [{\"id\": {{ingrediente_id_1}}}],\r\n    \"culturas\": [{\"id\": {{cultura_id_1}}}]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/recetas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear una receta",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"Arroz con pollo\",\r\n    \"descripcion\": \"Arroz con pollo delicioso, casero y facil de hacer\",\r\n    \"procesoPreparacion\": \"1.Coloca el aceite en una olla grande a fuego bajo. Sofríe los tres pimentones picados, el ajo y la cebolla cabezona y revuelve hasta que tomen un color doradito. 2.Agrega las 3 tazas de arroz, lo importante es revolver muy bien.\"  ,\r\n    \"urlVideo\": \"https://www.youtube.com/watch?v=_B9CiqKJYR8\",\r\n    \"calificacionPromedio\": 4.5,\r\n    \"usuario\":{\r\n        \"id\": 1\r\n    },\r\n    \"ingredientes\": [{\"id\": {{ingrediente_id_1}}}],\r\n    \"culturas\": [{\"id\": {{cultura_id_1}}}]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/recetas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Crear un comentario a una receta",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()",
+							"pm.globals.set(\"comentario_id\", data.id);",
+							"",
+							"pm.test(\"Status code is 201\", function () {",
+							"   pm.response.to.have.status(201);",
+							"});",
 							""
 						],
-						"type": "text/javascript"
+						"type": "text/javascript",
+						"packages": {}
 					}
 				}
 			],
@@ -39,24 +349,34 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/comentarios",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"usuarios",
+						"{{usuario_id}}",
 						"comentarios"
 					]
 				}
 			},
 			"response": [
 				{
-					"name": "Crear un comentario",
+					"name": "Crear un comentario a una receta",
 					"originalRequest": {
 						"method": "POST",
-						"header": [],
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"id\": 1,\r\n    \"contenido\": \"Una receta muy rica y sencilla\",\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\": 5\r\n}",
+							"raw": "{\r\n    \"contenido\": \"Una receta muy rica y sencilla\",\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\": 5\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -64,61 +384,689 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/comentarios",
+							"raw": "{{baseUrl}}/recetas/{{receta_Id}}/usuarios/{{usuario_Id}}/comentarios",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
+								"recetas",
+								"{{receta_Id}}",
+								"usuarios",
+								"{{usuario_Id}}",
 								"comentarios"
 							]
 						}
 					},
 					"status": "Created",
 					"code": 201,
-					"_postman_previewlanguage": "json",
-					"header": [
-						{
-							"key": "Content-Type",
-							"value": "application/json",
-							"name": "Content-Type",
-							"description": "",
-							"type": "text"
-						}
-					],
+					"_postman_previewlanguage": null,
+					"header": null,
 					"cookie": [],
-					"body": ""
+					"body": null
 				}
 			]
 		},
 		{
-			"name": "Obtener todos los comentarios",
+			"name": "Crear un comentario con calificacion nula",
 			"event": [
 				{
 					"listen": "test",
 					"script": {
 						"exec": [
-							""
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"La calificacion no es valida.\");\r",
+							"});"
 						],
-						"type": "text/javascript"
+						"type": "text/javascript",
+						"packages": {}
 					}
 				}
 			],
 			"request": {
-				"method": "GET",
+				"method": "POST",
 				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"contenido\": \"Una receta muy rica y sencilla\",\r\n    \"fechaPublicacion\": \"2024-03-03\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
 				"url": {
-					"raw": "{{baseUrl}}/comentarios",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"usuarios",
+						"{{usuario_id}}",
 						"comentarios"
 					]
 				}
 			},
 			"response": [
 				{
-					"name": "Obtener todos los comentarios",
+					"name": "Crear un comentario con calificacion nula",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"contenido\": \"Una receta muy rica y sencilla\",\r\n    \"fechaPublicacion\": \"2024-03-03\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"usuarios",
+								"{{usuario_id}}",
+								"comentarios"
+							]
+						}
+					},
+					"status": "Precondition Failed",
+					"code": 412,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Crear un comentario con calificacion fuera de rango",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"La calificacion no es valida.\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"contenido\": \"Una receta muy rica y sencilla\",\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\": 6\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"usuarios",
+						"{{usuario_id}}",
+						"comentarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear un comentario con calificacion fuera de rango",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"contenido\": \"Una receta muy rica y sencilla\",\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\": 6\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"usuarios",
+								"{{usuario_id}}",
+								"comentarios"
+							]
+						}
+					},
+					"status": "Precondition Failed",
+					"code": 412,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Crear un comentario con contenido nulo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"El contenido no es valido.\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\":4\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"usuarios",
+						"{{usuario_id}}",
+						"comentarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear un comentario con contenido nulo",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\":4\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"usuarios",
+								"{{usuario_id}}",
+								"comentarios"
+							]
+						}
+					},
+					"status": "Precondition Failed",
+					"code": 412,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Crear un comentario con contenido vacio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"El contenido no es valido.\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"contenido\": \"\",\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\": 5\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"usuarios",
+						"{{usuario_id}}",
+						"comentarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear un comentario con contenido vacio",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"contenido\": \"\",\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\": 5\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"usuarios",
+								"{{usuario_id}}",
+								"comentarios"
+							]
+						}
+					},
+					"status": "Precondition Failed",
+					"code": 412,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Crear un comentario con fecha posterior a la actual",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {",
+							"   pm.response.to.have.status(412);",
+							"});",
+							"",
+							"pm.test(\"Get expected error message\", function () {",
+							"   var data = pm.response.json();",
+							"   pm.expect(data.apierror.message).to.eql(\"La fecha de publicacion no es valida.\");",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"contenido\": \"Una receta muy rica y sencilla\",\r\n    \"fechaPublicacion\": \"2024-10-14\",\r\n    \"calificacion\": 5\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"usuarios",
+						"{{usuario_id}}",
+						"comentarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear un comentario con fecha posterior a la actual",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"contenido\": \"Una receta muy rica y sencilla\",\r\n    \"fechaPublicacion\": \"2024-10-14\",\r\n    \"calificacion\": 5\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"usuarios",
+								"{{usuario_id}}",
+								"comentarios"
+							]
+						}
+					},
+					"status": "Precondition Failed",
+					"code": 412,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Crear un comentario a una receta que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"La receta con el id dado no existe.\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"contenido\": \"Una receta muy rica y sencilla\",\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\": 5\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/recetas/0/usuarios/{{usuario_id}}/comentarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"0",
+						"usuarios",
+						"{{usuario_id}}",
+						"comentarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear un comentario a una receta que no existe",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"contenido\": \"Una receta muy rica y sencilla\",\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\": 5\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/recetas/0/usuarios/{{usuario_id}}/comentarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"0",
+								"usuarios",
+								"{{usuario_id}}",
+								"comentarios"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Crear un comentario a una receta con un usuario que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"El usuario con el id dado no existe.\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"contenido\": \"Una receta muy rica y sencilla\",\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\": 5\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/0/comentarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"usuarios",
+						"0",
+						"comentarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear un comentario a una receta con un usuario que no existe",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"contenido\": \"Una receta muy rica y sencilla\",\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\": 5\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/0/comentarios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"usuarios",
+								"0",
+								"comentarios"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Obtener todos los comentarios de una receta",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Number of comentarios > ' + 0, function () {",
+							"   var data = pm.response.json()",
+							"   pm.expect(data.length).to.greaterThan(0)",
+							"});",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"   pm.response.to.have.status(200);",
+							"});",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/comentarios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"comentarios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener todos los comentarios de una receta",
 					"originalRequest": {
 						"method": "GET",
 						"header": [
@@ -131,7 +1079,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"id\": 1,\r\n    \"contenido\": \"Una receta muy rica y sencilla\",\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\": 5,\r\n    \"usuario\": {},\r\n    \"receta\": {}\r\n}",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"contenido\": \"Una receta muy rica y sencilla\",\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\": 5\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -139,11 +1087,13 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/comentarios",
+							"raw": "{{baseUrl}}/recetas/{receta_id}/comentarios",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
+								"recetas",
+								"{receta_id}",
 								"comentarios"
 							]
 						}
@@ -164,9 +1114,12 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							""
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
 						],
-						"type": "text/javascript"
+						"type": "text/javascript",
+						"packages": {}
 					}
 				}
 			],
@@ -174,13 +1127,15 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "{{baseUrl}}/comentarios/{{comentario_id_1}}",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/comentarios/{{comentario_id}}",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
+						"recetas",
+						"{{receta_id}}",
 						"comentarios",
-						"{{comentario_id_1}}"
+						"{{comentario_id}}"
 					]
 				}
 			},
@@ -199,7 +1154,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"id\": 1,\r\n    \"contenido\": \"Una receta muy rica y sencilla\",\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\": 5,\r\n    \"usuario\": {},\r\n    \"receta\":{}\r\n}",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"contenido\": \"Una receta muy rica y sencilla\",\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\": 5\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -233,9 +1188,17 @@
 					"listen": "test",
 					"script": {
 						"exec": [
-							""
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"El comentario con el id dado no existe.\");\r",
+							"});"
 						],
-						"type": "text/javascript"
+						"type": "text/javascript",
+						"packages": {}
 					}
 				}
 			],
@@ -255,11 +1218,13 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/comentarios/0",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/comentarios/0",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
+						"recetas",
+						"{{receta_id}}",
 						"comentarios",
 						"0"
 					]
@@ -280,7 +1245,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:01:09\",\r\n        \"message\": \"El comentario con el id dado no fue encontrado\"\r\n    }\r\n}",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:01:09\",\r\n        \"message\": \"El comentario con el id dado no existe.\"\r\n    }\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -308,13 +1273,27 @@
 			]
 		},
 		{
-			"name": "EditarComentario",
+			"name": "Editar un comentario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"request": {
 				"method": "PUT",
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"contenido\": \"Una receta muy rica, sencilla y facil de preparar.\",\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\": 5\r\n}",
+					"raw": "{\r\n    \"contenido\": \"Una receta muy rica, sencilla y facil de preparar.\",\r\n    \"fechaPublicacion\": \"2024-03-06\",\r\n    \"calificacion\": 5\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -322,25 +1301,29 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/comentarios/{{comentario_id_1}}",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios/{{comentario_id}}",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"usuarios",
+						"{{usuario_id}}",
 						"comentarios",
-						"{{comentario_id_1}}"
+						"{{comentario_id}}"
 					]
 				}
 			},
 			"response": [
 				{
-					"name": "EditarComentario",
+					"name": "Editar un comentario",
 					"originalRequest": {
 						"method": "PUT",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"id\": 1,\r\n    \"contenido\": \"Una receta muy rica, sencilla y facil de preparar.\",\r\n    \"fechaPublicacion\": \"2024-03-03\",\r\n    \"calificacion\": 5\r\n}",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"contenido\": \"Una receta muy rica, sencilla y facil de preparar.\",\r\n    \"fechaPublicacion\": \"2024-03-06\",\r\n    \"calificacion\": 5\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -348,11 +1331,15 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/comentarios/{{comentario_id_1}}",
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios/{{comentario_id_1}}",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"usuarios",
+								"{{usuario_id}}",
 								"comentarios",
 								"{{comentario_id_1}}"
 							]
@@ -369,12 +1356,31 @@
 		},
 		{
 			"name": "Editar un comentario que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"El comentario con el id dado no existe.\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"request": {
 				"method": "PUT",
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "",
+					"raw": "{\r\n    \"contenido\": \"Una receta muy rica, sencilla y facil de preparar.\",\r\n    \"fechaPublicacion\": \"2024-03-06\",\r\n    \"calificacion\": 5\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -382,11 +1388,15 @@
 					}
 				},
 				"url": {
-					"raw": "{{baseUrl}}/comentarios/0",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios/0",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"usuarios",
+						"{{usuario_id}}",
 						"comentarios",
 						"0"
 					]
@@ -400,7 +1410,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:04:10\",\r\n        \"message\": \"El comentario con el id dado no fue encontrado\"\r\n    }\r\n}",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:04:10\",\r\n        \"message\": \"El comentario con el id dado no existe.\"\r\n    }\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -408,11 +1418,15 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/comentarios/0",
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios/0",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"usuarios",
+								"{{usuario_id}}",
 								"comentarios",
 								"0"
 							]
@@ -428,18 +1442,556 @@
 			]
 		},
 		{
-			"name": "Borrar un comentario",
+			"name": "Editar un comentario a una receta que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"La receta con el id dado no existe.\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"request": {
-				"method": "DELETE",
+				"method": "PUT",
 				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"contenido\": \"Una receta muy rica, sencilla y facil de preparar.\",\r\n    \"fechaPublicacion\": \"2024-03-06\",\r\n    \"calificacion\": 5\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
 				"url": {
-					"raw": "{{baseUrl}}/comentarios/{{comentario_id_1}}",
+					"raw": "{{baseUrl}}/recetas/0/usuarios/{{usuario_id}}/comentarios/{{comentario_id}}",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
+						"recetas",
+						"0",
+						"usuarios",
+						"{{usuario_id}}",
 						"comentarios",
-						"{{comentario_id_1}}"
+						"{{comentario_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Editar un comentario a una receta que no existe",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:04:10\",\r\n        \"message\": \"La receta con el id dado no existe.\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/recetas/0/usuarios/{{usuario_id}}/comentarios/{{comentario_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"0",
+								"usuarios",
+								"{{usuario_id}}",
+								"comentarios",
+								"{{comentario_id}}"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Editar un comentario con usuario que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"El usuario con el id dado no existe.\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"contenido\": \"Una receta muy rica, sencilla y facil de preparar.\",\r\n    \"fechaPublicacion\": \"2024-03-06\",\r\n    \"calificacion\": 5\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/0/comentarios/{{comentario_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"usuarios",
+						"0",
+						"comentarios",
+						"{{comentario_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Editar un comentario con usuario que no existe",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:04:10\",\r\n        \"message\": \"El usuario con el id dado no existe.\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/0/comentarios/{{comentario_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"usuarios",
+								"0",
+								"comentarios",
+								"{{comentario_id}}"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Editar un comentario con  una calificacion nula",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"La calificacion no es valida.\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"contenido\": \"Una receta muy rica, sencilla y facil de preparar.\",\r\n    \"fechaPublicacion\": \"2024-03-06\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios/{{comentario_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"usuarios",
+						"{{usuario_id}}",
+						"comentarios",
+						"{{comentario_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Editar un comentario con una calificacion nula",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"PRECONDITION_FAILED\",\r\n        \"timestamp\": \"21-02-2023 10:04:10\",\r\n        \"message\": \"La calificacion no es valida.\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios/{{comentario_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"usuarios",
+								"{{usuario_id}}",
+								"comentarios",
+								"{{comentario_id}}"
+							]
+						}
+					},
+					"status": "Precondition Failed",
+					"code": 412,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Editar un comentario con  una calificacion fuera de rango",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"La calificacion no es valida.\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"contenido\": \"Una receta muy rica, sencilla y facil de preparar.\",\r\n    \"fechaPublicacion\": \"2024-03-06\",\r\n    \"calificacion\": 6\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios/{{comentario_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"usuarios",
+						"{{usuario_id}}",
+						"comentarios",
+						"{{comentario_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Editar un comentario con una calificacion fuera de rango",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"PRECONDITION_FAILED\",\r\n        \"timestamp\": \"21-02-2023 10:04:10\",\r\n        \"message\": \"La calificacion no es valida.\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios/{{comentario_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"usuarios",
+								"{{usuario_id}}",
+								"comentarios",
+								"{{comentario_id}}"
+							]
+						}
+					},
+					"status": "Precondition Failed",
+					"code": 412,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Editar un comentario con  un contenido nulo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"El contenido no es valido.\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"fechaPublicacion\": \"2024-03-06\",\r\n    \"calificacion\": 5\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios/{{comentario_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"usuarios",
+						"{{usuario_id}}",
+						"comentarios",
+						"{{comentario_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Editar un comentario con un contenido nulo",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"PRECONDITION_FAILED\",\r\n        \"timestamp\": \"21-02-2023 10:04:10\",\r\n        \"message\": \"El contenido no es valido.\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios/{{comentario_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"usuarios",
+								"{{usuario_id}}",
+								"comentarios",
+								"{{comentario_id}}"
+							]
+						}
+					},
+					"status": "Precondition Failed",
+					"code": 412,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Editar un comentario con  un contenido vacio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"El contenido no es valido.\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"contenido\": \"\",\r\n    \"fechaPublicacion\": \"2024-03-06\",\r\n    \"calificacion\": 5\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios/{{comentario_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}",
+						"usuarios",
+						"{{usuario_id}}",
+						"comentarios",
+						"{{comentario_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Editar un comentario con un contenido vacio",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"PRECONDITION_FAILED\",\r\n        \"timestamp\": \"21-02-2023 10:04:10\",\r\n        \"message\": \"El contenido no es valido.\"\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/usuarios/{{usuario_id}}/comentarios/{{comentario_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"usuarios",
+								"{{usuario_id}}",
+								"comentarios",
+								"{{comentario_id}}"
+							]
+						}
+					},
+					"status": "Precondition Failed",
+					"code": 412,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar un comentario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{recetaId}}/comentarios/{{comentario_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{recetaId}}",
+						"comentarios",
+						"{{comentario_id}}"
 					]
 				}
 			},
@@ -450,13 +2002,15 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{baseUrl}}/comentarios/{{comentario_id_1}}",
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/comentarios/{{comentario_id}}",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
+								"recetas",
+								"{{receta_id}}",
 								"comentarios",
-								"{{comentario_id_1}}"
+								"{{comentario_id}}"
 							]
 						}
 					},
@@ -471,15 +2025,37 @@
 		},
 		{
 			"name": "Borrar un comentario que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"El comentario con el id dado no existe.\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"request": {
 				"method": "DELETE",
 				"header": [],
 				"url": {
-					"raw": "{{baseUrl}}/comentarios/0",
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}/comentarios/0",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
+						"recetas",
+						"{{receta_id}}",
 						"comentarios",
 						"0"
 					]
@@ -500,7 +2076,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n\"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:05:19\",\r\n        \"message\": \"El comentario con el id dado no fue encontrado\"\r\n    }\r\n}",
+							"raw": "{\r\n\"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:05:19\",\r\n        \"message\": \"El comentario con el id dado no existe.\"\r\n    }\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -518,6 +2094,240 @@
 							]
 						}
 					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar una receta",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/recetas/{{receta_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"recetas",
+						"{{receta_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un comentario",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/comentarios/{{comentario_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"comentarios",
+								"{{comentario_id}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar un ingrediente",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/ingredientes/{{ingrediente_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"ingredientes",
+						"{{ingrediente_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un comentario",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/comentarios/{{comentario_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"comentarios",
+								"{{comentario_id}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar una cultura",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas",
+						"{{cultura_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un comentario",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/comentarios/{{comentario_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"comentarios",
+								"{{comentario_id}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar un usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/usuarios/{{usuario_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"usuarios",
+						"{{usuario_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un comentario",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/recetas/{{receta_id}}/comentarios/{{comentario_id}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"recetas",
+								"{{receta_id}}",
+								"comentarios",
+								"{{comentario_id}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
 					"_postman_previewlanguage": null,
 					"header": null,
 					"cookie": [],

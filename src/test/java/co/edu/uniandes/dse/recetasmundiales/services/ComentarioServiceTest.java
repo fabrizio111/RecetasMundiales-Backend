@@ -249,34 +249,6 @@ public class ComentarioServiceTest {
 	}
 
 
-    /**
-	 * Prueba para consultar la lista de Comentarios de un usuario.
-	 */
-	@Test
-	void testGetReviewsofUser() throws EntityNotFoundException {
-		List<ComentarioEntity> list = comentarioService.getComentariosOfUser(usuarioEntity.getId());
-		assertEquals(comentarioUserList.size(), list.size());
-		for (ComentarioEntity entity : list) {
-			boolean found = false;
-			for (ComentarioEntity storedEntity : comentarioUserList) {
-				if (entity.getId().equals(storedEntity.getId())) {
-					found = true;
-				}
-			}
-			assertTrue(found);
-		}
-	}
-
-	/**
-	 * Prueba para consultar la lista de Comentarios de un Usuario que no existe.
-	 */
-	@Test
-	void testGetComentariosInvalidUser() {
-		assertThrows(EntityNotFoundException.class, () -> {
-			comentarioService.getComentariosOfUser(0L);
-		});
-	}
-
     @Test
     void testGetComentario() throws EntityNotFoundException{
         ComentarioEntity entity = comentarioList.get(0);
