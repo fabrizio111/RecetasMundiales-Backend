@@ -30,7 +30,7 @@ import co.edu.uniandes.dse.recetasmundiales.services.RecetaUsuarioService;
  *
  */
 @RestController
-@RequestMapping("/recetas")
+@RequestMapping("/usuarios")
 public class RecetaUsuarioController {
 
 	@Autowired
@@ -46,13 +46,13 @@ public class RecetaUsuarioController {
 	 * @param usuarioId   El ID del usuario que se busca
 	 * @return {@link UsuarioDetailDTO} - El usuario encontrado en la receta.
 	 */
-	@GetMapping(value = "/{recetaId}/usuario")
-	@ResponseStatus(code = HttpStatus.OK)
-	public UsuarioDetailDTO getUsuario(@PathVariable("recetaId") Long recetaId, @PathVariable("usuarioId") Long usuarioId)
-			throws EntityNotFoundException, IllegalOperationException {
-		UsuarioEntity usuarioEntity = recetaUsuarioService.getUsuario(recetaId, usuarioId);
-		return modelMapper.map(usuarioEntity, UsuarioDetailDTO.class);
-	}
+	@GetMapping(value = "/{usuarioId}/recetas/{recetaId}/usuarios")
+    @ResponseStatus(code = HttpStatus.OK)
+    public UsuarioDetailDTO getUsuario(@PathVariable("recetaId") Long recetaId, @PathVariable("usuarioId") Long usuarioId)
+            throws EntityNotFoundException, IllegalOperationException {
+        UsuarioEntity usuarioEntity = recetaUsuarioService.getUsuario(recetaId, usuarioId);
+        return modelMapper.map(usuarioEntity, UsuarioDetailDTO.class);
+    }
 
 	/**
 	 * Busca y devuelve todas las recetas que existen en un usuario.
@@ -61,13 +61,12 @@ public class RecetaUsuarioController {
 	 * @return JSONArray {@link RecetaDetailDTO} - Las recetas encontrados en el usuario.
 	 *         Si no hay ninguno retorna una lista vacía.
 	 */
-	@GetMapping(value = "/{usuarioId}/recetas")
-	@ResponseStatus(code = HttpStatus.OK)
-	public List<RecetaDetailDTO> getRecetas(@PathVariable("usuarioId") Long usuarioId) throws EntityNotFoundException {
-		List<RecetaEntity> recetaEntity = recetaUsuarioService.getRecetas(usuarioId);
-		return modelMapper.map(recetaEntity, new TypeToken<List<RecetaDetailDTO>>() {
-		}.getType());
-	}
+	@GetMapping(value = "/{usuarioId}/recetas-usuario")
+    @ResponseStatus(code = HttpStatus.OK)
+    public List<RecetaDetailDTO> getRecetas(@PathVariable("usuarioId") Long usuarioId) throws EntityNotFoundException {
+        List<RecetaEntity> recetaEntity = recetaUsuarioService.getRecetas(usuarioId);
+        return modelMapper.map(recetaEntity, new TypeToken<List<RecetaDetailDTO>>() {}.getType());
+    }
 
 	/**
 	 * Asocia una receta existente con un usuario existente
@@ -76,13 +75,13 @@ public class RecetaUsuarioController {
 	 * @param usuarioId   El ID del usuario que se asocia
 	 * @return JSON {@link UsuarioDetailDTO} - El usuario asociado.
 	 */
-	@PostMapping(value = "/{recetaId}/usuarios")
-	@ResponseStatus(code = HttpStatus.OK)
-	public UsuarioDetailDTO addUsuario(@PathVariable("recetaId") Long recetaId, @PathVariable("usuarioId") Long usuarioId)
-			throws EntityNotFoundException {
-		UsuarioEntity usuarioEntity = recetaUsuarioService.addUsuario(recetaId, usuarioId);
-		return modelMapper.map(usuarioEntity, UsuarioDetailDTO.class);
-	}
+	@PostMapping(value = "/{usuarioId}/recetas/{recetaId}/usuarios")
+    @ResponseStatus(code = HttpStatus.OK)
+    public UsuarioDetailDTO addUsuario(@PathVariable("usuarioId") Long usuarioId, @PathVariable("recetaId") Long recetaId)
+            throws EntityNotFoundException {
+        UsuarioEntity usuarioEntity = recetaUsuarioService.addUsuario(recetaId, usuarioId);
+        return modelMapper.map(usuarioEntity, UsuarioDetailDTO.class);
+    }
 
 	/**
      * Reemplaza la instancia de Usuario asociada a una Receta.
@@ -93,9 +92,9 @@ public class RecetaUsuarioController {
      * @return JSON {@link RecetaDetailDTO} - La receta actualizada con su usuario.
 	 * @throws IllegalOperationException 
      */
-    @PutMapping(value = "/{recetaId}/usuario")
+    @PutMapping(value = "/{usuarioId}/recetas/{recetaId}/usuarios")
     @ResponseStatus(code = HttpStatus.OK)
-    public UsuarioDTO replaceUsuario(@PathVariable("recetaId") Long recetaId, @RequestBody UsuarioDTO usuarioDTO)
+    public UsuarioDTO replaceUsuario(@PathVariable("usuarioId") Long usuarioId, @PathVariable("recetaId") Long recetaId, @RequestBody UsuarioDTO usuarioDTO)
             throws EntityNotFoundException, IllegalOperationException {
         UsuarioEntity usuarioEntity = recetaUsuarioService.replaceUsuarios(recetaId, usuarioDTO.getId());
         return modelMapper.map(usuarioEntity, UsuarioDTO.class);
@@ -108,10 +107,10 @@ public class RecetaUsuarioController {
 	 * @param usuarioId El ID del usuario al cual se le va a desasociar de la recta
 	 * @param recetaId   El ID de la receta que se desasocia
 	 */
-	@DeleteMapping(value = "/{usuarioId}/recetas/{recetaId}")
-	@ResponseStatus(code = HttpStatus.NO_CONTENT)
-	public void removeReceta(@PathVariable("usuarioId") Long usuarioId, @PathVariable("recetaId") Long recetaId)
-			throws EntityNotFoundException {
-		recetaUsuarioService.removeRecetaFromUsuario(usuarioId, recetaId);
-	}
+	@DeleteMapping(value = "/{usuarioId}/recetas/{recetaId}/usuarios")
+    @ResponseStatus(code = HttpStatus.NO_CONTENT)
+    public void removeReceta(@PathVariable("usuarioId") Long usuarioId, @PathVariable("recetaId") Long recetaId)
+            throws EntityNotFoundException {
+        recetaUsuarioService.removeRecetaFromUsuario(usuarioId, recetaId);
+    }
 }

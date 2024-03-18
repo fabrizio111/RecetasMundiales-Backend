@@ -1,13 +1,30 @@
 {
 	"info": {
-		"_postman_id": "043783d7-6c0e-4021-848e-f2a25ea2b09d",
-		"name": "Usuario",
+		"_postman_id": "48470d4e-bc3d-4c53-8a00-870d615bd6ef",
+		"name": "UsuarioTest",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "33335560"
 	},
 	"item": [
 		{
 			"name": "Crear un usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()",
+							"pm.globals.set(\"usuario_id_1\", data.id);",
+							"",
+							"pm.test(\"Status code is 201\", function () {",
+							"   pm.response.to.have.status(201);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"request": {
 				"method": "POST",
 				"header": [],
@@ -21,14 +38,11 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8080/api/usuarios",
-					"protocol": "http",
+					"raw": "{{baseUrl}}/usuarios",
 					"host": [
-						"localhost"
+						"{{baseUrl}}"
 					],
-					"port": "8080",
 					"path": [
-						"api",
 						"usuarios"
 					]
 				}
@@ -39,63 +53,63 @@
 					"originalRequest": {
 						"method": "POST",
 						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"id\": 1,\r\n    \"login\": \"usuario@prueba.com\",\r\n    \"urlFotoPerfil\": \"https://www.shutterstock.com/image-photo/handsome-hispanic-millennial-man-sit-on-2174725871\",\r\n    \"bio\": \"\",\r\n    \"nacionalidad\": \"Colombia\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
 						"url": {
-							"raw": "http://localhost:8080/api/usuarios",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/usuarios",
 							"host": [
-								"localhost"
+								"{{baseUrl}}"
 							],
-							"port": "8080",
 							"path": [
-								"api",
 								"usuarios"
 							]
 						}
 					},
 					"status": "Created",
 					"code": 201,
-					"_postman_previewlanguage": null,
-					"header": null,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
 					"cookie": [],
-					"body": null
+					"body": "{\n    \"id\": 1,\n    \"login\": \"usuario@prueba.com\",\n    \"urlFotoPerfil\": \"https://www.shutterstock.com/image-photo/handsome-hispanic-millennial-man-sit-on-2174725871\",\n    \"bio\": \"\",\n    \"nacionalidad\": \"Colombia\"\n}"
 				}
 			]
 		},
 		{
 			"name": "Obtener todos los usuarios",
-			"protocolProfileBehavior": {
-				"disableBodyPruning": true
-			},
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Number of usuarios > ' + 0, function () {\r",
+							"   var data = pm.response.json()\r",
+							"   pm.expect(data.length).to.greaterThan(0)\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"request": {
 				"method": "GET",
 				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
 				"url": {
-					"raw": "http://localhost:8080/api/usuarios",
-					"protocol": "http",
+					"raw": "{{baseUrl}}/usuarios",
 					"host": [
-						"localhost"
+						"{{baseUrl}}"
 					],
-					"port": "8080",
 					"path": [
-						"api",
 						"usuarios"
 					]
 				}
@@ -106,39 +120,41 @@
 					"originalRequest": {
 						"method": "GET",
 						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"id\": 1,\r\n    \"login\": \"usuario@prueba.com\",\r\n    \"urlFotoPerfil\": \"https://www.shutterstock.com/image-photo/handsome-hispanic-millennial-man-sit-on-2174725871\",\r\n    \"bio\": \"\",\r\n    \"nacionalidad\": \"Colombia\",\r\n    \"recetas\": [],\r\n    \"comentarios\": []\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
 						"url": {
-							"raw": "http://localhost:8080/api/usuarios",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/usuarios",
 							"host": [
-								"localhost"
+								"{{baseUrl}}"
 							],
-							"port": "8080",
 							"path": [
-								"api",
 								"usuarios"
 							]
 						}
 					},
-					"status": "OK",
-					"code": 200,
-					"_postman_previewlanguage": null,
-					"header": null,
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "Text",
+					"header": [],
 					"cookie": [],
-					"body": null
+					"body": ""
 				}
 			]
 		},
 		{
 			"name": "Obtener un usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
@@ -155,16 +171,13 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8080/api/usuarios/1",
-					"protocol": "http",
+					"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}",
 					"host": [
-						"localhost"
+						"{{baseUrl}}"
 					],
-					"port": "8080",
 					"path": [
-						"api",
 						"usuarios",
-						"1"
+						"{{usuario_id_1}}"
 					]
 				}
 			},
@@ -174,39 +187,41 @@
 					"originalRequest": {
 						"method": "GET",
 						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"id\": 1,\r\n    \"login\": \"usuario@prueba.com\",\r\n    \"urlFotoPerfil\": \"https://www.shutterstock.com/image-photo/handsome-hispanic-millennial-man-sit-on-2174725871\",\r\n    \"bio\": \"\",\r\n    \"nacionalidad\": \"Colombia\",\r\n    \"recetas\": [],\r\n    \"comentarios\": []\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
 						"url": {
-							"raw": "http://localhost:8080/api/usuarios/1",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}",
 							"host": [
-								"localhost"
+								"{{baseUrl}}"
 							],
-							"port": "8080",
 							"path": [
-								"api",
 								"usuarios",
-								"1"
+								"{{usuario_id_1}}"
 							]
 						}
 					},
 					"code": 200,
-					"_postman_previewlanguage": null,
-					"header": null,
+					"_postman_previewlanguage": "Text",
+					"header": [],
 					"cookie": [],
-					"body": null
+					"body": ""
 				}
 			]
 		},
 		{
 			"name": "Obtener un usuario que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
@@ -223,14 +238,11 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8080/api/usuarios/0",
-					"protocol": "http",
+					"raw": "{{baseUrl}}/usuarios/0",
 					"host": [
-						"localhost"
+						"{{baseUrl}}"
 					],
-					"port": "8080",
 					"path": [
-						"api",
 						"usuarios",
 						"0"
 					]
@@ -249,24 +261,12 @@
 								"type": "text"
 							}
 						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"02-03-2024 10:01:09\",\r\n        \"message\": \"The user with the given id was not found\"\r\n    }\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
 						"url": {
-							"raw": "http://localhost:8080/api/usuarios/0",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/usuarios/0",
 							"host": [
-								"localhost"
+								"{{baseUrl}}"
 							],
-							"port": "8080",
 							"path": [
-								"api",
 								"usuarios",
 								"0"
 							]
@@ -274,15 +274,29 @@
 					},
 					"status": "Not Found",
 					"code": 404,
-					"_postman_previewlanguage": null,
-					"header": null,
+					"_postman_previewlanguage": "Text",
+					"header": [],
 					"cookie": [],
-					"body": null
+					"body": ""
 				}
 			]
 		},
 		{
 			"name": "Editar un usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"request": {
 				"method": "PUT",
 				"header": [],
@@ -296,16 +310,13 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8080/api/usuarios/1",
-					"protocol": "http",
+					"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}",
 					"host": [
-						"localhost"
+						"{{baseUrl}}"
 					],
-					"port": "8080",
 					"path": [
-						"api",
 						"usuarios",
-						"1"
+						"{{usuario_id_1}}"
 					]
 				}
 			},
@@ -325,30 +336,41 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8080/api/usuarios/1",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}",
 							"host": [
-								"localhost"
+								"{{baseUrl}}"
 							],
-							"port": "8080",
 							"path": [
-								"api",
 								"usuarios",
-								"1"
+								"{{usuario_id_1}}"
 							]
 						}
 					},
 					"status": "OK",
 					"code": 200,
-					"_postman_previewlanguage": null,
-					"header": null,
+					"_postman_previewlanguage": "Text",
+					"header": [],
 					"cookie": [],
-					"body": null
+					"body": ""
 				}
 			]
 		},
 		{
 			"name": "Editar un usuario que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"request": {
 				"method": "PUT",
 				"header": [],
@@ -362,14 +384,11 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8080/api/usuarios/0",
-					"protocol": "http",
+					"raw": "{{baseUrl}}/usuarios/0",
 					"host": [
-						"localhost"
+						"{{baseUrl}}"
 					],
-					"port": "8080",
 					"path": [
-						"api",
 						"usuarios",
 						"0"
 					]
@@ -391,14 +410,11 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8080/api/usuarios/0",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/usuarios/0",
 							"host": [
-								"localhost"
+								"{{baseUrl}}"
 							],
-							"port": "8080",
 							"path": [
-								"api",
 								"usuarios",
 								"0"
 							]
@@ -406,75 +422,38 @@
 					},
 					"status": "Not Found",
 					"code": 404,
-					"_postman_previewlanguage": null,
-					"header": null,
+					"_postman_previewlanguage": "Text",
+					"header": [],
 					"cookie": [],
-					"body": null
-				}
-			]
-		},
-		{
-			"name": "Borrar un usuario",
-			"request": {
-				"method": "DELETE",
-				"header": [],
-				"url": {
-					"raw": "http://localhost:8080/api/usuarios/1",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"api",
-						"usuarios",
-						"1"
-					]
-				}
-			},
-			"response": [
-				{
-					"name": "Borrar un usuario",
-					"originalRequest": {
-						"method": "DELETE",
-						"header": [],
-						"url": {
-							"raw": "http://localhost:8080/api/usuarios/1",
-							"protocol": "http",
-							"host": [
-								"localhost"
-							],
-							"port": "8080",
-							"path": [
-								"api",
-								"usuarios",
-								"1"
-							]
-						}
-					},
-					"status": "No Content",
-					"code": 204,
-					"_postman_previewlanguage": null,
-					"header": null,
-					"cookie": [],
-					"body": null
+					"body": ""
 				}
 			]
 		},
 		{
 			"name": "Borrar un usuario que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"request": {
 				"method": "DELETE",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:8080/api/usuarios/0",
-					"protocol": "http",
+					"raw": "{{baseUrl}}/usuarios/0",
 					"host": [
-						"localhost"
+						"{{baseUrl}}"
 					],
-					"port": "8080",
 					"path": [
-						"api",
 						"usuarios",
 						"0"
 					]
@@ -503,14 +482,11 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8080/api/usuarios/0",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/usuarios/0",
 							"host": [
-								"localhost"
+								"{{baseUrl}}"
 							],
-							"port": "8080",
 							"path": [
-								"api",
 								"usuarios",
 								"0"
 							]
@@ -518,10 +494,66 @@
 					},
 					"status": "Not Found",
 					"code": 404,
-					"_postman_previewlanguage": null,
-					"header": null,
+					"_postman_previewlanguage": "Text",
+					"header": [],
 					"cookie": [],
-					"body": null
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar un usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"usuarios",
+						"{{usuario_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un usuario",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/usuarios/{{usuario_id_1}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"usuarios",
+								"{{usuario_id_1}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
 				}
 			]
 		}
