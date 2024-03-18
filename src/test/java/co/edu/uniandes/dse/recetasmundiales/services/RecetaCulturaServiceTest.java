@@ -85,6 +85,54 @@ public class RecetaCulturaServiceTest {
     }
 
     @Test
+    void testAddRecetaToExistingCulture() throws EntityNotFoundException {
+        // Assuming you have existing recetaId and culturaId in the database
+        Long recetaId = 1L;
+        Long culturaId = 1L;
+
+        RecetaEntity addedReceta = recetaCulturaService.addReceta(recetaId, culturaId);
+
+        // Assert that the returned RecetaEntity is not null
+        assertNotNull(addedReceta);
+
+        // Add more assertions if necessary
+    }
+
+    @Test
+    void testAddRecetaWithInvalidRecipe() {
+        assertThrows(EntityNotFoundException.class, () -> {
+            // Assuming you have a valid culturaId but an invalid recetaId
+            Long culturaId = 1L;
+            Long invalidRecetaId = 100L;
+
+            recetaCulturaService.addReceta(invalidRecetaId, culturaId);
+        });
+    }
+
+    @Test
+    void testGetCulturaWithInvalidRecetaId() {
+        assertThrows(EntityNotFoundException.class, () -> {
+            // Assuming you have a valid culturaId
+            Long culturaId = 1L;
+            // Assuming you have an invalid recetaId that doesn't exist in the database
+            Long invalidRecetaId = 100L;
+            recetaCulturaService.getCultura(culturaId, invalidRecetaId);
+        });
+    }
+
+
+    @Test
+    void testAddRecetaToMissingCulture() {
+        assertThrows(EntityNotFoundException.class, () -> {
+            // Assuming you have a valid recetaId but an invalid culturaId
+            Long recetaId = 1L;
+            Long missingCulturaId = 100L;
+
+            recetaCulturaService.addReceta(recetaId, missingCulturaId);
+        });
+    }
+
+    @Test
     void testGetCulturasInvalidReceta() {
         assertThrows(EntityNotFoundException.class, () -> {
             recetaCulturaService.getCulturas(0L);
