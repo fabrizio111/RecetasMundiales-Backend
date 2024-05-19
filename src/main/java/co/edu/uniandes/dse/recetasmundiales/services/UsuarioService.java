@@ -122,4 +122,22 @@ public class UsuarioService {
 		log.info("Termina proceso de borrar el usuario con id = {0}", usuarioId);
 	}
 
+
+	/**
+	 * Obtiene una lista de usuarios que tengan un número de recetas mayor o igual al dado.
+	 *
+	 * @param minRecipes Número mínimo de recetas que deben tener los usuarios.
+	 * @return Lista de objetos de UsuarioEntity que cumplen con la condición.
+	 */
+	
+
+	 @Transactional
+	public List<UsuarioEntity> filterUsuariosByRecipeCount(int minRecipes) {
+		log.info("Filtering usuarios with at least {} recetas", minRecipes);
+		List<UsuarioEntity> usuarios = usuarioRepository.filterUsuariosByRecipeCount(minRecipes);
+		log.info("Found {} usuarios", usuarios.size());
+		return usuarios;
+	}
+ 
+
 }
