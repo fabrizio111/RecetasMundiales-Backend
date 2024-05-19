@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -50,6 +51,23 @@ public class UsuarioController {
 		return modelMapper.map(usuarios, new TypeToken<List<UsuarioDetailDTO>>() {
 		}.getType());
 	}
+
+	/**
+	 * Busca y devuelve todos los usuarios que existen en la aplicacion con un
+	 * número de recetas mayor o igual al que se recibe en el parámetro.
+	 *
+	 * @param minRecipes - El número de recetas que se desea que tengan los usuarios.
+	 * @return JSONArray {@link UsuarioDetailDTO} - Los usuarios encontrados en la
+	 *         aplicación. Si no hay ninguno retorna una lista vacía.
+	 */
+
+    @GetMapping("/filterByRecipeCount")
+	@ResponseStatus(code = HttpStatus.OK)
+	public List<UsuarioDetailDTO> filterUsuariosByRecipeCount(@RequestParam int minRecipes) {
+		List<UsuarioEntity> usuarios = usuarioService.filterUsuariosByRecipeCount(minRecipes);
+		return modelMapper.map(usuarios, new TypeToken<List<UsuarioDetailDTO>>() {}.getType());
+	}
+
 
 	/**
 	 * Busca el usuario con el id asociado recibido en la URL y lo devuelve.
