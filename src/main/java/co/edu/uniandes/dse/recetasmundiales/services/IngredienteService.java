@@ -36,7 +36,7 @@ public class IngredienteService {
 		if (ingredienteEntity.getNombre() == null || ingredienteEntity.getNombre().trim().isEmpty()) {
 			throw new IllegalOperationException("El nombre del ingrediente no puede estar vacío o ser nulo");
 		}
-	
+
 		if (ingredienteEntity.getUrlFoto() == null || ingredienteEntity.getUrlFoto().trim().isEmpty()) {
 			throw new IllegalOperationException("La URL de la foto del ingrediente no puede estar vacía o ser nula");
 		}
@@ -119,5 +119,5 @@ public class IngredienteService {
 		ingredienteRepository.deleteById(ingredienteId);
 		log.info("Termina proceso de borrar el ingrediente con id = {0}", ingredienteId);
 	}
-    
+
 }
