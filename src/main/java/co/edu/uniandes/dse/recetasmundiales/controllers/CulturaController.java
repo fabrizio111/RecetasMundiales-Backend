@@ -7,6 +7,7 @@ import org.modelmapper.TypeToken;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import co.edu.uniandes.dse.recetasmundiales.dto.CulturaDTO;
@@ -41,10 +42,14 @@ public class CulturaController {
      */
     @GetMapping
     @ResponseStatus(code = HttpStatus.OK)
-    public List<CulturaDetailDTO> findAll() {
-        List<CulturaEntity> culturas = culturaService.getCulturas();
-        return modelMapper.map(culturas, new TypeToken<List<CulturaDetailDTO>>() {
-        }.getType());
+    public List<CulturaDetailDTO> findAll(@RequestParam(required = false) String filtro) {
+        List<CulturaEntity> culturas;
+        if (filtro != null && !filtro.isEmpty()) {
+            culturas = culturaService.findCulturasByFilter(filtro);
+        } else {
+            culturas = culturaService.getCulturas();
+        }
+        return modelMapper.map(culturas, new TypeToken<List<CulturaDetailDTO>>() {}.getType());
     }
 
     /**
