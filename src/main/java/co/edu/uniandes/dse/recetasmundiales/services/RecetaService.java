@@ -118,4 +118,9 @@ public class RecetaService {
         recetaRepository.deleteById(recetaId);
         log.info("Termina proceso de borrar el libro con id = {0}", recetaId);
     }
+
+    public List<RecetaEntity> getRecetasByIngrediente(String ingrediente) {
+        log.info("Inicia el proceso de filtrar por ingrediente");
+        return recetaRepository.findByIngrediente(ingrediente);
+    }
 }
