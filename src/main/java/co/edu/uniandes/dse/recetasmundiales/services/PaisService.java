@@ -7,6 +7,7 @@ import javax.transaction.Transactional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Sort;
 
 import co.edu.uniandes.dse.recetasmundiales.entities.CulturaEntity;
 import co.edu.uniandes.dse.recetasmundiales.entities.PaisEntity;
@@ -55,8 +56,10 @@ public class PaisService {
     @Transactional
     public List<PaisEntity> getPaises() {
         log.info("Inicia proceso de consultar todos los paises");
-        return PaisRepository.findAll();
+        Sort sort = Sort.by("nombre").ascending();
+        return PaisRepository.findAll(sort);
     }
+
 
     /**
 	 * Obtiene los datos de una instancia de Pais a partir de su ID.

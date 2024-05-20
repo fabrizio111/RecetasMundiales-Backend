@@ -194,6 +194,21 @@ public class PaisServiceTest {
         }
 
         /**
+         * Prueba para consultar Paises ordenados.
+         */
+        @Test
+        void testGetPaisesOrdenAscendente() {
+            List<PaisEntity> paisesList = paisService.getPaises();
+
+            assertEquals(paisList.size(), paisesList.size());
+    
+            for (int i = 0; i < paisesList.size() - 1; i++) {
+                String nombreActual = paisesList.get(i).getNombre();
+                String nombreSiguiente = paisesList.get(i + 1).getNombre();
+                assertTrue(nombreActual.compareTo(nombreSiguiente) <= 0);
+            }
+        }
+        /**
          * Prueba para consultar un Pais.
          */
         @Test
