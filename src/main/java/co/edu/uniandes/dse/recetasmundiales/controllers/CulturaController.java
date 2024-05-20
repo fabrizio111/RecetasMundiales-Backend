@@ -50,6 +50,7 @@ public class CulturaController {
             culturas = culturaService.getCulturas();
         }
         return modelMapper.map(culturas, new TypeToken<List<CulturaDetailDTO>>() {}.getType());
+    
     }
 
     /**
