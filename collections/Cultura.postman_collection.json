@@ -1,13 +1,29 @@
 {
 	"info": {
-		"_postman_id": "1fd90bf4-9822-47dd-80a6-32c24479ac7b",
+		"_postman_id": "d10cbb6b-bd7d-4749-bb92-654016e45f01",
 		"name": "Cultura",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "32740004"
+		"_exporter_id": "32582857"
 	},
 	"item": [
 		{
 			"name": "Crear una Cultura",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.globals.set(\"cultura_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
 			"request": {
 				"method": "POST",
 				"header": [],
@@ -57,24 +73,39 @@
 					},
 					"status": "Created",
 					"code": 201,
-					"_postman_previewlanguage": null,
-					"header": null,
+					"_postman_previewlanguage": "Text",
+					"header": [],
 					"cookie": [],
-					"body": null
+					"body": ""
 				}
 			]
 		},
 		{
-			"name": "Obtener todas las Culturas",
-			"protocolProfileBehavior": {
-				"disableBodyPruning": true
-			},
+			"name": "Crear una Cultura con nombre nulo",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"El nombre de la cultura no es valido\");\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
 			"request": {
-				"method": "GET",
+				"method": "POST",
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "[\r\n    {\r\n        \"nombre\": \"Cultura Mediterranea\",\r\n        \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n        \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\",\r\n        \"recetas\": [],\r\n        \"paises\": []\r\n    }\r\n]",
+					"raw": "{\r\n    \"descripcion\": \"la cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -91,42 +122,334 @@
 					]
 				}
 			},
-			"response": [
+			"response": []
+		},
+		{
+			"name": "Crear una Cultura con nombre vacío",
+			"event": [
 				{
-					"name": "Obtener todas las Culturas",
-					"originalRequest": {
-						"method": "GET",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "[\r\n    {\r\n        \"id\": 1,\r\n        \"nombre\": \"Cultura Mediterranea\",\r\n        \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n        \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\",\r\n        \"recetas\": [],\r\n        \"paises\": []\r\n    }\r\n]",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{baseUrl}}/culturas",
-							"host": [
-								"{{baseUrl}}"
-							],
-							"path": [
-								"culturas"
-							]
-						}
-					},
-					"status": "OK",
-					"code": 200,
-					"_postman_previewlanguage": null,
-					"header": null,
-					"cookie": [],
-					"body": null
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"El nombre de la cultura no es valido\");\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
 				}
-			]
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"\",\r\n    \"descripcion\": \"la cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear una Cultura con descripcion nula",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"La descripción de la cultura no es valida\");\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear una Cultura con descripción vacía",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"La descripción de la cultura no es valida\");\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear una Cultura con url nula",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"La Url de la foto de la cultura no es valida\");\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"la cultura mediterranea comprende recetas de paises de la zona Mediterranea\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear una Cultura con url vacía",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"La Url de la foto de la cultura no es valida\");\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"la cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear una Cultura con el mismo nombre",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"Ya existe una cultura con ese nombre\");\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"la cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener todas las Culturas",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Number of culturas > ' + 0, function () {\r",
+							"   var data = pm.response.json()\r",
+							"   pm.expect(data.length).to.greaterThan(0)\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/culturas",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"culturas"
+					]
+				}
+			},
+			"response": []
 		},
 		{
 			"name": "Obtener una Cultura",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
@@ -135,7 +458,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "[\r\n    {\r\n        \"nombre\": \"Cultura Mediterranea\",\r\n        \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n        \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\",\r\n        \"recetas\": [],\r\n        \"paises\": []\r\n    }\r\n]",
+					"raw": "",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -153,42 +476,28 @@
 					]
 				}
 			},
-			"response": [
-				{
-					"name": "Obtener una Cultura",
-					"originalRequest": {
-						"method": "GET",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "[\r\n    {\r\n        \"id\" : 1,\r\n        \"nombre\": \"Cultura Mediterranea\",\r\n        \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n        \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\",\r\n        \"recetas\": [],\r\n        \"paises\": []\r\n    }\r\n]",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}",
-							"host": [
-								"{{baseUrl}}"
-							],
-							"path": [
-								"culturas",
-								"{{cultura_id_1}}"
-							]
-						}
-					},
-					"code": 200,
-					"_postman_previewlanguage": null,
-					"header": null,
-					"cookie": [],
-					"body": null
-				}
-			]
+			"response": []
 		},
 		{
 			"name": "Obtener una Cultura que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"No se encontró la cultura con id = 0\");\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
@@ -197,7 +506,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "[\r\n    {\r\n        \"nombre\": \"Cultura Mediterranea\",\r\n        \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n        \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\",\r\n        \"recetas\": [],\r\n        \"paises\": []\r\n    }\r\n]",
+					"raw": "",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -215,56 +524,29 @@
 					]
 				}
 			},
-			"response": [
-				{
-					"name": "Obtener una Cultura que no existe",
-					"originalRequest": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "Content-Type",
-								"name": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:01:09\",\r\n        \"message\": \"The culture with the given Id wasn't found\"\r\n    }\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{baseUrl}}/culturas/0",
-							"host": [
-								"{{baseUrl}}"
-							],
-							"path": [
-								"culturas",
-								"0"
-							]
-						}
-					},
-					"status": "Not Found",
-					"code": 404,
-					"_postman_previewlanguage": null,
-					"header": null,
-					"cookie": [],
-					"body": null
-				}
-			]
+			"response": []
 		},
 		{
 			"name": "Actualizar una Cultura",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
 			"request": {
 				"method": "PUT",
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+					"raw": "{\r\n    \"nombre\": \"Cultura Colombiana\",\r\n    \"descripcion\": \"La cultura colombiana comprende recetas de Colombia\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -282,43 +564,28 @@
 					]
 				}
 			},
-			"response": [
-				{
-					"name": "Actualizar una Cultura",
-					"originalRequest": {
-						"method": "PUT",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"id\" : 1,\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}",
-							"host": [
-								"{{baseUrl}}"
-							],
-							"path": [
-								"culturas",
-								"{{cultura_id_1}}"
-							]
-						}
-					},
-					"status": "OK",
-					"code": 200,
-					"_postman_previewlanguage": null,
-					"header": null,
-					"cookie": [],
-					"body": null
-				}
-			]
+			"response": []
 		},
 		{
 			"name": "Actualizar una Cultura que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"No existe ninguna cultura con ese id0\");\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
 			"request": {
 				"method": "PUT",
 				"header": [],
@@ -342,56 +609,29 @@
 					]
 				}
 			},
-			"response": [
-				{
-					"name": "Actualizar una Cultura que no existe",
-					"originalRequest": {
-						"method": "PUT",
-						"header": [
-							{
-								"key": "Content-Type",
-								"name": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:04:10\",\r\n        \"message\": \"The Culture with the given Id was not found\"\r\n    }\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{baseUrl}}/culturas/0",
-							"host": [
-								"{{baseUrl}}"
-							],
-							"path": [
-								"culturas",
-								"0"
-							]
-						}
-					},
-					"status": "Not Found",
-					"code": 404,
-					"_postman_previewlanguage": null,
-					"header": null,
-					"cookie": [],
-					"body": null
-				}
-			]
+			"response": []
 		},
 		{
 			"name": "Borrar una Cultura",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
 			"request": {
 				"method": "DELETE",
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
+					"raw": "",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -409,98 +649,7 @@
 					]
 				}
 			},
-			"response": [
-				{
-					"name": "Borrar una Cultura",
-					"originalRequest": {
-						"method": "DELETE",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"id\" : 1,\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{baseUrl}}/culturas/{{cultura_id_1}}",
-							"host": [
-								"{{baseUrl}}"
-							],
-							"path": [
-								"culturas",
-								"{{cultura_id_1}}"
-							]
-						}
-					},
-					"status": "No Content",
-					"code": 202,
-					"_postman_previewlanguage": null,
-					"header": null,
-					"cookie": [],
-					"body": null
-				}
-			]
-		},
-		{
-			"name": "Borrar una Cultura que no existe",
-			"request": {
-				"method": "DELETE",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n    \"nombre\": \"Cultura Mediterranea\",\r\n    \"descripcion\": \"La cultura mediterranea comprende recetas de paises de la zona Mediterranea\",\r\n    \"urlFoto\" : \"https://images.hola.com/imagenes/cocina/noticiaslibros/20230727236431/recetas-cocina-mediterranea-verano/1-286-417/ensaladagriegaadob-t.jpg\"\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "{{baseUrl}}/culturas/0",
-					"host": [
-						"{{baseUrl}}"
-					],
-					"path": [
-						"culturas",
-						"0"
-					]
-				}
-			},
-			"response": [
-				{
-					"name": "Borrar una Cultura que no existe",
-					"originalRequest": {
-						"method": "DELETE",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"timestamp\": \"21-02-2023 10:05:19\",\r\n        \"message\": \"The Culture with the given Id was not found\"\r\n    }\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{baseUrl}}/culturas/0",
-							"host": [
-								"{{baseUrl}}"
-							],
-							"path": [
-								"culturas",
-								"0"
-							]
-						}
-					},
-					"_postman_previewlanguage": null,
-					"header": null,
-					"cookie": [],
-					"body": null
-				}
-			]
+			"response": []
 		}
 	]
 }

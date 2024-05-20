@@ -45,7 +45,7 @@ public class CulturaService {
         log.info("Inicia el proceso de creacion de la cultura"); 
         String errName = "El nombre de la cultura no es valido";
         String errDescription = "La descripción de la cultura no es valida"; 
-        String errDuplicated = "Ya existe una receta con ese nombre"; 
+        String errDuplicated = "Ya existe una cultura con ese nombre"; 
         String errUrl = "La Url de la foto de la cultura no es valida";
 
         if(!this.validateStringAttribute(culturaEntity.getNombre()) || culturaEntity.getNombre().isEmpty()){
