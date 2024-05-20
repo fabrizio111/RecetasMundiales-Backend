@@ -173,4 +173,10 @@ public class CulturaService {
 		return !(pAttribute == null || pAttribute.equals(""));
 	}
 
+    @Transactional
+    public List<CulturaEntity> findCulturasByFilter(String filtroNombre) {
+        log.info("Inicia proceso de consultar culturas con filtro");
+        return repository.findByNombreContaining(filtroNombre);
+}
+
 }

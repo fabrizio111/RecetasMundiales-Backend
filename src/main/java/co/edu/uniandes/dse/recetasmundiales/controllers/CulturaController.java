@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -40,12 +41,16 @@ public class CulturaController {
 	 */
     @GetMapping
     @ResponseStatus(code = HttpStatus.OK)
-    public List<CulturaDetailDTO> findAll(){
-        List<CulturaEntity> culturas = culturaService.getCulturas(); 
-        return modelMapper.map(culturas, new TypeToken<List<CulturaDetailDTO>>(){
-        }.getType());
+    public List<CulturaDetailDTO> findAll(@RequestParam(required = false) String filtro) {
+        List<CulturaEntity> culturas;
+        if (filtro != null && !filtro.isEmpty()) {
+            culturas = culturaService.findCulturasByFilter(filtro);
+        } else {
+            culturas = culturaService.getCulturas();
+        }
+        return modelMapper.map(culturas, new TypeToken<List<CulturaDetailDTO>>() {}.getType());
+    
     }
-
 
     /**
 	 * Retrieves a single cultural entity by its ID and maps it to a DTO for the client.

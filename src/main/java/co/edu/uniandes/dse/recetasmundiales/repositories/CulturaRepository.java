@@ -15,5 +15,6 @@ import co.edu.uniandes.dse.recetasmundiales.entities.CulturaEntity;
 public interface CulturaRepository extends JpaRepository<CulturaEntity, Long> {
 
     List<CulturaEntity> findByNombre(String nombre);
+    List<CulturaEntity> findByNombreContaining(String nombre);
 }
 
